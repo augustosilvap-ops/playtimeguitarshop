@@ -88,7 +88,8 @@ pages.append(f'''<section class="pg lt"><div style="position:absolute;left:24mm;
 <div class="hr" style="margin-top:3mm"></div>{tab}
 <div style="margin-top:14mm;display:grid;grid-template-columns:1fr 1fr;column-gap:12mm;row-gap:8mm">{''.join(f'<div><div class="cap">{k}</div><div class="tx" style="margin-top:2mm;opacity:.85">{v}</div></div>' for k, v in cond)}</div></div>{folio(n)}</section>'''); n += 1
 # política para lojistas
-pol = [('Preço mínimo de revenda', f'As peças RUAH são vendidas a partir de R$ {REVENDA}, na loja física e na internet, inclusive em promoções.'),
+pol = [('Preço mínimo de revenda', f'Fora das campanhas oficiais, as peças RUAH são vendidas a partir de R$ {REVENDA}, na loja física e na internet.'),
+       ('Promoções', 'Seguem o calendário da marca: a RUAH define as datas e o preço de cada campanha e avisa os lojistas com antecedência. Promoções por conta própria não são permitidas.'),
        ('Imagem da marca', 'Use as fotos oficiais que enviamos. As estampas e a logo não podem ser alteradas, recortadas ou redesenhadas.'),
        ('Exposição', 'Exponha as peças junto de marcas e produtos de mesmo padrão, dobradas ou em cabide, sempre limpas e passadas.'),
        ('Sem consignação', 'Trabalhamos somente com pedido pago, sem consignação.'),
