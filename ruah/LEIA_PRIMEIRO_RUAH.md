@@ -40,7 +40,7 @@
 - **Etiqueta estampada** por dentro, que não coça.
 - **Etiqueta da marca na barra** (símbolo | RUAH). Fica na barra, não na manga.
 - Tag "WE CARRY THE SPIRIT".
-- **Versículo por dentro da peça:** 1 Coríntios 6:19.
+- **Versículo por dentro da peça:** cada estampa tem um versículo diferente (corrigido pelo Augusto em 29/11 — não citar 1 Coríntios 6:19 como versículo de todas).
 - Embalagem: saquinho zip transparente de 23 × 35 cm, com a logo, feito para ser reutilizado no dia a dia ("Não é lixo. É bolsa.").
 
 ---

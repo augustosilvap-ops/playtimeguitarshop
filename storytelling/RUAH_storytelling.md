@@ -37,7 +37,7 @@ O sopro representa **vida, movimento, transformação e liberdade**. A marca esc
 As quatro formam um arco: **origem → identidade → convicção → convite**. Use essa ordem em carrosséis, lançamentos e na vitrine da loja.
 
 ## 5. A peça (o que se vê) e só afirmações aprovadas
-Camiseta oversized, **100% algodão**, **feita no Brasil**, estampa em **DTF** (grande nas costas, RUAH com o sopro no peito), gola canelada, **etiqueta estampada que não coça**, etiqueta da marca na barra, tag WE CARRY THE SPIRIT, **versículo por dentro** (1 Coríntios 6:19) e embalagem reutilizável: "Não é lixo. É bolsa."
+Camiseta oversized, **100% algodão**, **feita no Brasil**, estampa em **DTF** (grande nas costas, RUAH com o sopro no peito), gola canelada, **etiqueta estampada que não coça**, etiqueta da marca na barra, tag WE CARRY THE SPIRIT, **versículo por dentro** (um diferente em cada estampa) e embalagem reutilizável: "Não é lixo. É bolsa."
 
 ## 6. O futuro: para onde o movimento vai (1 ano)
 1. Consolidar a RUAH como **streetwear cristão com identidade própria**.

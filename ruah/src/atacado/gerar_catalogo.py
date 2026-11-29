@@ -53,7 +53,7 @@ pages.append(f'''<section class="pg lt"><div style="position:absolute;left:0;rig
 # 03 a peça (detalhes)
 det = ''.join(f'<div><img src="{FX}/{d}/{d[:2]}_5_detalhe.jpg" style="width:100%;height:72mm;object-fit:cover;display:block"></div>' for d, *_ in P)
 specs = [('Modelagem', 'Oversized'), ('Tecido', '100% algodão'), ('Origem', 'Feita no Brasil'), ('Estampa', 'DTF · costas e RUAH com o sopro no peito'),
-         ('Gola', 'Canelada'), ('Etiqueta', 'Estampada por dentro, não coça · marca na barra'), ('Por dentro', 'Versículo 1 Coríntios 6:19 · tag “We carry the spirit”'),
+         ('Gola', 'Canelada'), ('Etiqueta', 'Estampada por dentro, não coça · marca na barra'), ('Por dentro', 'Um versículo diferente em cada estampa · tag “We carry the spirit”'),
          ('Embalagem', 'Saquinho zip com a logo, feito para reutilizar')]
 pages.append(f'''<section class="pg lt"><div style="position:absolute;left:18mm;right:18mm;top:22mm"><div class="cap mut">A peça</div>
 <div class="ti" style="margin-top:7mm;font-size:30pt">O mesmo padrão em todas.</div></div>
@@ -77,7 +77,7 @@ for i, (d, nome, cor, bg, txt) in enumerate(P, 1):
 G = 'display:grid;grid-template-columns:1fr 38mm 30mm 34mm;align-items:baseline'
 tab = ''.join(f'<div style="{G};padding:5mm 0;border-bottom:.3mm solid rgba(128,120,110,.28)"><span style="font:500 12pt CG">{q}</span><span style="font:300 20pt CG;text-align:right">R$ {v}</span><span class="tx" style="text-align:right;opacity:.75">R$ {REVENDA}</span><span class="tx" style="text-align:right;opacity:.75">R$ {m}</span></div>' for q, v, m in FAIXAS)
 cond = [('Pedido mínimo', '10 peças por pedido, misturando estampas e tamanhos à vontade.'),
-        ('Pagamento', 'Pix ou transferência: 50% para confirmar o pedido e o restante antes do envio.'),
+        ('Pagamento', 'Primeiro pedido: valor integral no fechamento, por Pix ou transferência. A partir do segundo: 50% para confirmar e 50% antes do envio.'),
         ('Envio', 'De Curitiba para todo o Brasil. Frete por conta do lojista, cotado no fechamento.'),
         ('Prazo', 'Combinado no fechamento de cada pedido.'),
         ('Reposição', 'Sem quantidade mínima para repor estampas que já estão na sua loja.'),
