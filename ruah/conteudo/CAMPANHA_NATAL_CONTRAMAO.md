@@ -1,5 +1,7 @@
 # RUAH · Campanha de Natal "Na Contramão" (rascunho, 30/11/2026)
 
+> **30/11, Augusto:** conceito aprovado, artes **sem data**. A promoção começa quando os 2 influenciadores parceiros (2,1 mi e 1 mi de seguidores) estiverem divulgando com as peças. Artes em `ruah/entregas/natal_contramao/` (carrossel 4 telas + story teaser + story lançamento), fonte `ruah/src/natal/natal.html`.
+
 > Pedido do Augusto (30/11): começar a promoção logo que a Black Friday acaba, com a ideia de ir na contramão do mundo. Preço de campanha: **R$ 119,90** (de R$ 149,90).
 > **Atenção à regra de 16/11** ("sem comunicação de Black Friday na RUAH"): aqui a Black Friday é citada só como contraste. A RUAH não faz oferta de BF. O Augusto precisa confirmar essa exceção.
 
@@ -33,7 +35,7 @@ O mundo encerrou a temporada de descontos.
 A gente começa a nossa.
 
 Natal na contramão.
-Todas as peças da Coleção 001 por R$ 119,90, de 1º a 20 de dezembro.
+Todas as peças da Coleção 001 por R$ 119,90, por tempo limitado.
 
 Porque andar na contramão nunca foi sobre preço.
 É sobre o que a gente carrega.
