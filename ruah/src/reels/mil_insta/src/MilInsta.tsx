@@ -274,7 +274,7 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
 
   // som: trilha com abaixamento sob a narração
   const NARR = [[24, 'n1'], [T1 + 6, 'n2'], [T2 + 6, 'n3'], [T3 + 4, 'n4'], [END + 12, 'n5']] as const;
-  const NLEN: Record<string, number> = { n1: 53, n2: 56, n3: 56, n4: 88, n5: 101 };
+  const NLEN: Record<string, number> = { n1: 62, n2: 64, n3: 54, n4: 100, n5: 106 }; // narração: voz Lair, 3 semitons abaixo + tratamento de trailer
   const duck = (t: number) => (NARR.some(([a, n]) => t >= a - 6 && t <= a + NLEN[n] + 6) ? 0.55 : 1);
 
   return (
@@ -348,7 +348,7 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
       {/* som */}
       {bgm && <Audio src={sf('sfx/trilha_impacto.mp3')} volume={(t) => 0.9 * duck(t) * kf(t, [[0, 1], [740, 1], [752, 0]], Easing.linear)} />}
       {NARR.map(([a, n]) => (
-        <Sequence key={n} from={a}><Audio src={sf(`sfx/${n}.mp3`)} volume={1} /></Sequence>
+        <Sequence key={n} from={a}><Audio src={sf(`sfx/${n}.mp3`)} volume={1.1} /></Sequence>
       ))}
       <Sequence from={0}><Audio src={sf('sfx/sopro.mp3')} volume={0.5} /></Sequence>
       <Sequence from={95}><Audio src={sf('sfx/whoosh.mp3')} volume={0.4} /></Sequence>
