@@ -1,0 +1,45 @@
+# Estado atual dos projetos (03/12/2026)
+
+> Atualize este arquivo ao fim de cada sessão: o que ficou pronto e o que está pendente.
+
+## RUAH
+- **Catálogo para lojistas** (`ruah/entregas/atacado/RUAH_catalogo_atacado.pdf`) pronto. Falta o Augusto confirmar:
+  - (a) tamanho P no atacado;
+  - (b) "sem consignação" e "avisar antes de anúncios" na política.
+- **Campanha de Natal "Na Contramão"** (R$ 119,90): carrossel e stories prontos, sem data.
+  - Lança quando os 2 influenciadores (2,1 mi e 1 mi) divulgarem.
+  - Pendente: briefing para os influenciadores, cupom/link de cada um, Reel da campanha, desconto e barra na Shopify (como prévia), aviso aos lojistas.
+  - **Atenção:** preparar estoque e produção para o pico de pedidos.
+- **Vídeo de 1.000 seguidores v2** (filmagem real): aguardando aprovação.
+- **Linha do tempo das camisetas v2:** aguardando aprovação. Duas falas de qualidade ficaram fora, à espera de aprovação: "infinitamente superior" e "gramatura alta".
+- **Anúncios:** recarregar a conta e retomar a campanha de seguidores com R$ 25–30 por dia (análise de 24/11).
+- **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.
+
+## @augustosilva.p
+- **Reel do sistema do espetáculo (Seduca):** v1 pronta (1min58), aguardando avaliação. Opção de versão de 60 s.
+- **Reels de teste com poucas visualizações:** foi oferecida a reescrita dos ganchos e legendas.
+
+## Caos Insano BR
+- **Paulinho o LOKO:** os 10 cortes foram publicados no IG (26–28/11) e enviados ao YouTube, privados até a auditoria da API. Para publicar, o Augusto troca para Público no app.
+- **c08 (pescaria):** enviado em 28/11 às 12h. Até a última conferência ainda não aparecia nos dados; o Augusto deve olhar no perfil.
+- **Pendências:**
+  - próxima live autorizada para novos cortes;
+  - terminar o app do TikTok;
+  - formulário de auditoria do YouTube.
+
+## Nexus
+- **Tarefa agendada "Nexus briefing diário"** (6h38) ativa. O texto dela está desatualizado: fala em 3 posts por dia e em Black Friday. Atualizar quando der.
+
+## Outras frentes
+- Mercado Livre, Pequeninos do Reino, Sales360Pro e Brothers Supply: sem novidades nesta sessão. Ver `OUTRAS_FRENTES.md`.
+
+## Como começar uma sessão nova (copie e cole)
+> Projeto **RUAH**. Leia `CLAUDE.md`, `ruah/LEIA_PRIMEIRO_RUAH.md`, `ruah/NOTAS_CLAUDE_RUAH.md` e a parte da RUAH em `ESTADO_ATUAL.md`. Tarefa: …
+
+Para os outros projetos, troque o nome e o arquivo:
+- **@augustosilva.p:** `augusto/LEIA_PRIMEIRO.md`
+- **Caos Insano:** `gta6/LEIA_PRIMEIRO.md`
+- **Nexus:** `nexus/LEIA_PRIMEIRO.md`
+- **Outras frentes:** `OUTRAS_FRENTES.md`
+
+Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
