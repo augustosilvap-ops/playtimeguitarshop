@@ -19,6 +19,12 @@
 - **Reel do sistema do espetáculo (Seduca):** v1 pronta (1min58), aguardando avaliação. Opção de versão de 60 s.
 - **Reels de teste com poucas visualizações:** foi oferecida a reescrita dos ganchos e legendas.
 
+## Clone do Augusto (ElevenLabs e HeyGen)
+- **ElevenLabs (03/12):** clone instantâneo novo "Augusto · clone 12-2026" (voice_id `lAw44pWAN9E1HCi6ykLT`), feito com ~17 min de fala limpa do áudio do Drive (pasta do clone). Teste enviado ao Augusto junto com o clone antigo (`tdwZLTVcDpynbYPqbrhA`) para comparar. Aguardando escolha.
+- O clone profissional antigo "Augusto" (`DV7irCMRuzzURnZoS2xW`, pregações) falhou 4 vezes na verificação; refazer só pelo app da ElevenLabs, com amostras de fala comum.
+- **HeyGen:** sem chave nem acesso de rede. O avatar (gêmeo digital) é criado no app da HeyGen com vídeo próprio + vídeo de consentimento. Os vídeos do Drive são curtos ou editados com música.
+- Brutos baixados em `/home/user/clone_brutos` (fora do git).
+
 ## Caos Insano BR
 - **Paulinho o LOKO:** os 10 cortes foram publicados no IG (26–28/11) e enviados ao YouTube, privados até a auditoria da API. Para publicar, o Augusto troca para Público no app.
 - **c08 (pescaria):** enviado em 28/11 às 12h. Até a última conferência ainda não aparecia nos dados; o Augusto deve olhar no perfil.
