@@ -1,15 +1,9 @@
 // Meta Ads e Instagram via API da Windsor. Precisa de WINDSOR_API_KEY.
 // As contas do Instagram são separadas pelo nome (a API REST usa IDs diferentes dos do conector).
 import { ok, deny } from "../lib/auth.js";
+import { windsor } from "../lib/fontes.js";
 const ACC = { "17841452465952355": "ruahwear_", "17841407424879500": "augustosilva.p" };
-async function pull(c, key, fields, preset) {
-  const q = new URLSearchParams({ api_key: key, fields: fields.join(",") });
-  if (preset) q.set("date_preset", preset);
-  const r = await fetch(`https://connectors.windsor.ai/${c}?${q}`);
-  const j = await r.json().catch(() => null);
-  if (!r.ok || !j || !Array.isArray(j.data)) throw new Error(`windsor ${r.status}`);
-  return j.data;
-}
+const pull = (c, key, fields, preset) => windsor(c, fields, preset);
 export async function GET(req) {
   if (!ok(req)) return deny();
   const key = process.env.WINDSOR_API_KEY;
