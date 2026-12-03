@@ -1,5 +1,20 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
+## Legenda para postar (v9)
+Mais de mil carregando o mesmo sopro.
+
+Não é sobre o que vestimos.
+É sobre o que carregamos.
+
+Começou com uma ideia, uma estampa e um sopro. Hoje somos 1.059.
+Obrigado a cada um que segue com a gente, compartilha, veste e leva a mensagem adiante.
+
+Isso é só o começo.
+
+We carry the spirit. 🤍
+
+#ruah #streetwearcristão #modacristã #wecarrythespirit #1000seguidores
+
 ## v9 (03/12/2026): sem celular e sem vídeos reais; o feed vira motion
 - O sopro pousa e a tela do perfil abre em círculo a partir da foto, em tela cheia (sem moldura de celular).
 - A câmera desce do contador de seguidores até o feed e mergulha num post (modelo de camiseta preta em fundo claro).
