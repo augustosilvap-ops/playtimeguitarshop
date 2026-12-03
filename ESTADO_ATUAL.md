@@ -28,7 +28,10 @@
   - formulário de auditoria do YouTube.
 
 ## Nexus
-- **Tarefa agendada "Nexus briefing diário"** (6h38) ativa. O texto dela está desatualizado: fala em 3 posts por dia e em Black Friday. Atualizar quando der.
+- **Rotina diária sem IA (03/12):** a rotina agendada da Vercel (`/api/cron`, 6h de Brasília) grava o briefing com notícias, pedidos e faturamento da RUAH, Meta Ads, seguidores, tarefas e alertas (envio atrasado, estoque baixo, anúncios parados, tarefa parada há 7 dias). Está na `main`.
+- A tarefa agendada "Nexus briefing diário" (que gastava tokens) foi **desligada**, não apagada. O Nexus dentro do Claude deixou de receber briefing; o site recebe.
+- Pendente com o Augusto, na Vercel: criar `CRON_SECRET` e dar `read_products` ao app da Shopify (alerta de estoque).
+- Próxima etapa: relatório semanal e fila de publicação com aprovação.
 
 ## Outras frentes
 - Mercado Livre, Pequeninos do Reino, Sales360Pro e Brothers Supply: sem novidades nesta sessão. Ver `OUTRAS_FRENTES.md`.
