@@ -227,6 +227,36 @@ const Fonts = () => (
   `}</style>
 );
 
+// ---------- fundo de estúdio atrás do celular ----------
+const Backdrop: React.FC<{ f: number; spot: number }> = ({ f, spot }) => (
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg, #121212 0%, #0B0B0B 55%, #050505 100%)', overflow: 'hidden' }}>
+    {/* textura de concreto (granulado fino) */}
+    <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.22, mixBlendMode: 'overlay' }}>
+      <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={7} /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="100%" height="100%" filter="url(#g)" />
+    </svg>
+    {/* marca d'água gigante RUAH, em leve deriva */}
+    <Img src={sf('img/logo-bone.png')} style={{
+      position: 'absolute', left: '50%', top: 560, width: 1500, objectFit: 'contain', opacity: 0.06 * spot,
+      transform: `translateX(calc(-50% + ${kf(f, [[0, 60], [DIVE1, -60]], Easing.linear)}px))`,
+    }} />
+    {/* fachos de luz vindos do alto */}
+    {[[-14, 0.10], [14, 0.07]].map(([r, o], i) => (
+      <div key={i} style={{
+        position: 'absolute', left: 540 - 260, top: -200, width: 520, height: 2000, transformOrigin: '50% 0%',
+        transform: `rotate(${r + Math.sin(f / 60 + i) * 1.5}deg)`, opacity: (o as number) * spot,
+        background: 'linear-gradient(180deg, rgba(238,234,225,0.9) 0%, rgba(238,234,225,0.25) 45%, rgba(238,234,225,0) 85%)',
+        clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)', filter: 'blur(30px)',
+      }} />
+    ))}
+    {/* halo central e brilho de chão */}
+    <div style={{ position: 'absolute', inset: 0, opacity: spot, background: 'radial-gradient(55% 38% at 50% 46%, rgba(238,234,225,0.16) 0%, rgba(238,234,225,0.04) 50%, rgba(0,0,0,0) 78%)' }} />
+    <div style={{ position: 'absolute', left: 90, width: 900, top: 1640, height: 260, opacity: spot, background: 'radial-gradient(50% 50% at 50% 50%, rgba(238,234,225,0.14) 0%, rgba(0,0,0,0) 70%)' }} />
+    {/* vinheta */}
+    <AbsoluteFill style={{ background: 'radial-gradient(85% 65% at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%)' }} />
+  </AbsoluteFill>
+);
+
 // ---------- tipografia cinética (sem narração) ----------
 // cada palavra sobe de dentro de uma máscara, em cascata; o bloco sai com desfoque
 const Kin: React.FC<{ f: number; a: number; b: number; lines: string[][]; st?: number; style?: React.CSSProperties; big?: string[] }> = ({ f, a, b, lines, st = 4, style, big = [] }) => {
@@ -297,11 +327,10 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
   const sry = interpolate(fly, [0, 1], [kf(f, [[0, -52], [80, 16]]), 0]) + Math.cos(f / 22) * 6 * bob;
   const sop = kf(f, [[0, 0], [14, 1]]);
 
-  const blur = kf(f, [[0, 16], [50, 0]]);
   const phoneOp = kf(f, [[DIVE1 + 2, 1], [DIVE1 + 12, 0]]);
   const vidIn = kf(f, [[DIVE1 - 10, 0], [DIVE1 + 2, 1]]);
   const dark = kf(f, [[DIVE1 + 6, 0], [DIVE1 + 40, 0.5], [END - 10, 0.5], [END + 20, 0.72]]);
-  const spot = kf(f, [[40, 0], [140, 1]]);
+  const spot = kf(f, [[0, 0.35], [140, 1]]);
 
   // contagem final 0 → 1.059 no golpe da trilha
   const cnt = Math.round(kf(f, [[T3 - 14, 0], [T3, 1059]], Easing.bezier(0.2, 0, 0.1, 1)));
@@ -310,10 +339,10 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
   return (
     <AbsoluteFill style={{ background: BLACK }}>
       <Fonts />
-      <AbsoluteFill style={{ opacity: spot, background: 'radial-gradient(60% 45% at 50% 48%, rgba(238,234,225,0.10) 0%, rgba(238,234,225,0.03) 45%, rgba(0,0,0,0) 75%)' }} />
+      <AbsoluteFill style={{ opacity: phoneOp }}><Backdrop f={f} spot={spot} /></AbsoluteFill>
 
       {/* palco 3D */}
-      <AbsoluteFill style={{ filter: `blur(${blur}px)`, opacity: phoneOp }}>
+      <AbsoluteFill style={{ opacity: phoneOp }}>
         <div style={{ position: 'absolute', inset: 0, perspective: 3200, perspectiveOrigin: '50% 45%' }}>
           <div style={{
             position: 'absolute', left: 540, top: 960, transformStyle: 'preserve-3d',
@@ -338,7 +367,7 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
           return (
             <Sequence key={i} from={c.from} durationInFrames={c.to - c.from}>
               <AbsoluteFill style={{ opacity: i === 0 ? 1 : k, transform: `scale(${kf(f, [[c.from, 1.0], [c.to, 1.08]], Easing.linear)})` }}>
-                <OffthreadVideo src={sf(c.src)} startFrom={c.skip ?? 0} muted style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.75) contrast(1.08)' }} />
+                <OffthreadVideo src={sf(c.src)} startFrom={c.skip ?? 0} muted style={{ width: '100%', height: '100%', objectFit: 'cover'}} />
               </AbsoluteFill>
             </Sequence>
           );
