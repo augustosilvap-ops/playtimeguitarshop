@@ -14,7 +14,7 @@
 - **Linha do tempo das camisetas v2:** aguardando aprovação. Duas falas de qualidade ficaram fora, à espera de aprovação: "infinitamente superior" e "gramatura alta".
 - **Anúncios:** recarregar a conta e retomar a campanha de seguidores com R$ 25–30 por dia (análise de 24/11).
 - **Loja repaginada (03/12):** tema de prévia "RUAH — Animações e compra (prévia)" (ID 191794446616, NÃO publicado), cópia do tema no ar. Usa só as mockups aprovadas, sem recorte e sem modelos.
-  - Nova seção "RUAH · Vitrine animada" (`sections/x-vitrine.liquid`) logo após a abertura: troca de peça ao rolar, cor de fundo por peça, desfoque na troca, próxima peça apagada à direita, tamanhos, botão "Comprar agora" que abre a sacola, e miniaturas com setas.
+  - Nova seção "RUAH · Vitrine animada" (`sections/x-vitrine.liquid`) logo após a abertura. SEM animação de rolagem (o Augusto não gosta): troca de peça só por setas, miniaturas ou deslizar no celular, cor de fundo por peça, desfoque na troca, próxima peça apagada à direita, tamanhos, botão "Comprar agora" que abre a sacola, e miniaturas com setas.
   - Cards da coleção com botão de compra mais forte. Barra "Comprar" fixa agora também no computador.
   - Falta: o Augusto aprovar a prévia e publicar ele mesmo.
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.

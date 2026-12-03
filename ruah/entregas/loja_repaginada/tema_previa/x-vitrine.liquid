@@ -8,8 +8,8 @@
 -%}
 {%- if n > 0 -%}
 <style>
-.xv{position:relative;height:calc(var(--n) * 100svh);background:var(--bg0)}
-.xv-pin{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg);transition:background-color 1s var(--x-slow),color .6s ease}
+.xv{position:relative;background:var(--bg0)}
+.xv-pin{position:relative;height:100svh;min-height:640px;max-height:980px;overflow:hidden;color:var(--ink);background:var(--bg);transition:background-color 1s var(--x-slow),color .6s ease}
 .xv-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto 1fr auto;gap:0 3vw;padding:96px 4vw 28px}
 .xv-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;opacity:.75}
 .xv-top b{font-size:13px;letter-spacing:.2em}
@@ -59,7 +59,7 @@
 .xv-th:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transition:transform .6s var(--x-slow)}
 .xv-th.on{opacity:1;transform:translateY(-4px)}
 .xv-th.on:after{transform:none}
-.xv-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:.5;transform-origin:left;transform:scaleX(0)}
+.xv-bar{display:none;position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:.5;transform-origin:left;transform:scaleX(0)}
 @media (max-width:860px){
   .xv-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:0;padding:78px 18px calc(14px + env(safe-area-inset-bottom))}
   .xv-stage{grid-row:2;margin:4px -18px 0}
@@ -176,7 +176,7 @@
   function prog(){var r=s.getBoundingClientRect(),t=s.offsetHeight-innerHeight;return t>0?Math.min(1,Math.max(0,-r.top/t)):0}
   var tick=false;
   function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var p=prog();bar.style.transform='scaleX('+p+')';set(Math.min(n-1,Math.floor(p*n*.9999)))})}
-  function go(i){i=(i+n)%n;var t=s.offsetHeight-innerHeight,top=s.getBoundingClientRect().top+scrollY+t*((i+.5)/n);scrollTo({top:top,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  function go(i){set((i+n)%n)}
   G('[data-step]').forEach(function(b){b.onclick=function(){go(Math.max(cur,0)+(+b.dataset.step))}});
   ths.forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
   buys.forEach(function(B){
@@ -191,8 +191,8 @@
       if(ok){T.openDrawer?T.openDrawer():location.href='/cart'}
     };
   });
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-  set(0);onScroll();
+  var x0=null;pin.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});pin.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(cur+(d<0?1:-1));x0=null},{passive:true});
+  set(0);
 })();
 </script>
 {%- endif -%}
@@ -202,7 +202,7 @@
   "tag": "div",
   "settings": [
     { "type": "text", "id": "anchor", "label": "Âncora (link #)", "default": "vitrine" },
-    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "Drop 001 — Role para ver cada peça" },
+    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "Drop 001 — Escolha a sua" },
     { "type": "text", "id": "size_label", "label": "Rótulo dos tamanhos", "default": "Tamanho" },
     { "type": "text", "id": "buy_label", "label": "Botão de compra", "default": "Comprar agora" },
     { "type": "text", "id": "more_label", "label": "Link de detalhes", "default": "Ver detalhes da peça" }
