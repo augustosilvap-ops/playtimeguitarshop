@@ -1,6 +1,23 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
-## v3 (03/12, nova proposta): RUAH_1000_seguidores_v3_instagram.mp4 (18 s)
+## v4 (03/12, pedido do Augusto sobre a v3): RUAH_1000_seguidores_v4.mp4 (28 s)
+Mudanças pedidas: perfil igual ao real (1.059 seguidores, 11 posts, 20 seguindo, verificado), feed real, fundo preto, logo do sopro no lugar da camiseta, vídeo de adoração, mensagem forte, agradecimento, trilha e narração impactantes.
+1. O sopro (símbolo) em 3D, close macro no escuro. Narração: "Tudo começou com um sopro."
+2. O celular sobe e o sopro voa até a foto de perfil.
+3. Os seguidores sobem de 0 até 1.059 e os posts de 0 até 11, enquanto o feed se monta. A câmera fecha nos números quando passa de 1.000.
+4. Mergulho num post do feed (um quadro do vídeo de adoração), que vira o vídeo em tela cheia, no momento em que entra a bateria.
+5. Tela escura com o vídeo ao fundo:
+   - "NÃO É SOBRE O QUE VESTIMOS." / "É SOBRE O QUE CARREGAMOS." (frase da marca, também narrada)
+   - No impacto da trilha: "1.059 SEGUIDORES · carregando o mesmo sopro." Narração: "Hoje, mais de mil pessoas carregam com a gente."
+6. "OBRIGADO a cada um que segue com a gente." + logo + @RUAHWEAR_ + WE CARRY THE SPIRIT. Narração: "Obrigado por seguir com a gente. We carry the spirit."
+
+Perfil copiado do print de 03/12: bio, "Vestuário (marca)", WhatsApp, "Seu painel · 83,8 mil visualizações nos últimos 30 dias", Editar/Compartilhar perfil/Contato.
+Feed: os 3 posts fixados são recortes do print; os seguintes são quadros dos vídeos da marca. O 5º quadro é o vídeo de adoração (não é um post real).
+Vídeos de adoração: Pexels (ver ruah/CREDITOS_VIDEOS.md). Trilha nova (ElevenLabs, em seções cronometradas) e narração com a voz "Beto" (ElevenLabs).
+Textos novos para aprovar: "carregando o mesmo sopro.", "a cada um que segue com a gente." e as falas da narração.
+Versão sem trilha (narração e efeitos): RUAH_1000_seguidores_v4_sem_trilha.mp4.
+
+## v3 (03/12, primeira proposta 3D): RUAH_1000_seguidores_v3_instagram.mp4 (18 s)
 É o efeito do vídeo de referência ("seu produto em 3D"), mas o objeto é um post da RUAH e o celular mostra o Instagram da loja. Fundo bone e peça preta.
 1. Close macro do post "O INVISÍVEL MOVE" girando no ar, com foco que se ajusta.
 2. O celular sobe com o perfil @ruahwear_ e o post mergulha no 1º quadro da grade.
