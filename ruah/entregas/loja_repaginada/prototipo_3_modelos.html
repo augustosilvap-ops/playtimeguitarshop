@@ -52,8 +52,8 @@ button{font:inherit;cursor:pointer}
 .m1s{height:420svh;position:relative}
 .stage{position:sticky;top:44px;height:calc(100svh - 44px);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
 .stage .nome{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(64px,13vw,230px);z-index:0;padding:0 2vw;transition:color .6s}
-.stage .mod{position:absolute;left:50%;bottom:0;height:86%;transform:translateX(-50%);z-index:1}
-.stage .mod img{height:100%;width:auto;max-width:none;position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .7s ease}
+.stage .mod{position:absolute;left:50%;bottom:13%;height:60%;transform:translateX(-50%);z-index:1}
+.stage .mod img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 30px 28px rgba(0,0,0,.28));position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .7s ease}
 .stage .mod img.on{opacity:1}
 .stage .info{position:absolute;left:max(5vw,16px);bottom:6%;z-index:2;max-width:300px}
 .stage .info p{margin:0 0 4px}
@@ -62,7 +62,7 @@ button{font:inherit;cursor:pointer}
 .dots span{opacity:.4}.dots span.on{opacity:1;font-weight:700}
 .m1p{display:grid;grid-template-columns:1fr 1.15fr .95fr;gap:clamp(20px,3vw,48px);padding-block:clamp(36px,5vw,72px);align-items:center}
 .m1p h2{font-size:clamp(34px,4vw,56px);line-height:1.02;margin:12px 0 18px}
-.m1p .ped{position:relative;aspect-ratio:4/5;display:grid;place-items:end center}
+.m1p .ped{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
 .m1p .ped img{max-height:100%;width:auto}
 .vira{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .vira button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font-size:14px}
@@ -75,7 +75,7 @@ button{font:inherit;cursor:pointer}
 .look{position:relative;overflow:hidden;border:0;padding:0;text-align:left;display:block;height:100%}
 .claro .mais{background:rgba(238,234,225,.92)}.escuro .mais{background:rgba(8,8,8,.86)}
 .mais{padding:14px;border-radius:14px}
-.look img{position:absolute;bottom:0;left:50%;transform:translateX(-50%) scale(.92);transform-origin:bottom center;height:88%;width:auto;max-width:none;transition:transform .6s ease,opacity .4s}
+.look img{position:absolute;bottom:24%;left:50%;transform:translateX(-50%) scale(.9);transform-origin:center;height:auto;width:86%;max-width:440px;filter:drop-shadow(0 22px 20px rgba(0,0,0,.25));transition:transform .6s ease,opacity .4s}
 .look[aria-pressed=true] img{transform:translateX(-50%) scale(1)}
 .look .cap{position:absolute;top:18px;left:18px;right:18px;z-index:2;font-size:13px}
 .look .cap b{display:block;font-family:Cinzel,serif;font-size:clamp(16px,1.6vw,22px);line-height:1.1}
@@ -94,14 +94,14 @@ button{font:inherit;cursor:pointer}
 /* ---------- modelo 3 ---------- */
 .m3h{position:relative;min-height:min(92svh,900px);display:grid;align-content:start;overflow:hidden}
 .m3h .nome{position:absolute;left:0;right:0;top:12%;text-align:center;font-size:clamp(56px,13.5vw,230px);color:var(--bone);z-index:0}
-.m3h .mod{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:82%;z-index:1}
-.m3h .mod img{height:100%;width:auto}
+.m3h .mod{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);height:58%;z-index:1}
+.m3h .mod img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))}
 .m3h .cta{position:absolute;z-index:2;left:max(5vw,16px);bottom:8%;max-width:330px}
 .m3h .cta p{font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0 0 18px}
 .m3h .lado{position:absolute;z-index:2;right:max(5vw,16px);bottom:8%;text-align:right;font-size:14px}
 .m3p{display:grid;grid-template-columns:1fr 1.1fr .9fr;gap:clamp(20px,3vw,44px);padding-block:clamp(40px,5vw,72px);align-items:end}
 .m3p .gr{font-size:clamp(44px,5.4vw,88px);margin:0 0 18px}
-.m3p .ped{aspect-ratio:4/5;display:grid;place-items:end center}
+.m3p .ped{aspect-ratio:1/1;display:grid;place-items:center}
 .m3p .ped img{max-height:100%;width:auto}
 .ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .ig img{aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -114,7 +114,7 @@ button{font:inherit;cursor:pointer}
 .amostra{font-size:13px;color:var(--cinza);padding-block:10px;border-bottom:1px solid var(--linha)}
 @media(max-width:760px){
  .hd nav span:not(:last-child){display:none}
- .stage .mod{height:64%}
+ .stage .mod{height:40%;bottom:20%}
  .stage .nome{align-items:start;padding-top:14svh;font-size:clamp(52px,17vw,120px)}
  .stage .info{bottom:3%;right:max(5vw,16px);max-width:none;display:flex;justify-content:space-between;align-items:end;gap:12px}
  .stage .info .btn{margin:0;padding:12px 18px}
@@ -123,8 +123,9 @@ button{font:inherit;cursor:pointer}
  .m1p .ped{order:-1}
  .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:72svh}
  .look{flex:0 0 78vw;scroll-snap-align:center}
+ .look img{bottom:34%;width:76%}
  .look .mais{opacity:1;transform:none;left:18px;right:18px;width:auto}
- .m3h{min-height:86svh}.m3h .nome{top:8%}.m3h .mod{height:66%}
+ .m3h{min-height:86svh}.m3h .nome{top:8%}.m3h .mod{height:40%;bottom:26%}
  .m3h .cta{bottom:4%;right:max(5vw,16px);max-width:none;background:color-mix(in srgb,var(--preto) 70%,transparent);padding:14px;border-radius:14px}
  .m3h .lado{display:none}
  .ig{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -166,7 +167,7 @@ button{font:inherit;cursor:pointer}
  <div class="m3h escuro">
   <header class="hd gut"><img src="img/logo-bone.png" alt="RUAH"><nav><span>Coleção</span><span>Founders</span><span>Trocas</span><span>Sacola (0)</span></nav></header>
   <div class="nome disp">We carry<br>the spirit.</div>
-  <div class="mod"><img src="img/02_1.webp" alt="Modelo vestindo a camiseta WE CARRY THE SPIRIT off-white"></div>
+  <div class="mod"><img src="img/04_2.webp" alt="Camiseta WHAT DO YOU CARRY? branca, vista de costas"></div>
   <div class="cta"><p class="fr">Não é sobre o que vestimos. É sobre o que carregamos.</p><button class="btn" onclick="document.getElementById('fila3').scrollIntoView({behavior:'smooth'})">Ver a coleção →</button></div>
   <div class="lado">Coleção 001 · CARRY<br>R$ 149,90</div>
  </div>
@@ -180,7 +181,7 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <footer class="gut"><div class="ft"><div><b>RUAH</b>Curitiba/PR · envio para todo o Brasil</div><div><b>Atendimento</b>contato@useruah.com<br>WhatsApp (41) 98861-1035</div><div><b>Trocas</b>1ª troca de tamanho grátis em até 7 dias após o recebimento</div><div><b>Pagamento</b>Pix ou cartão em até 12x</div></div>
-<p class="amostra">Protótipo de visual. Fotos oficiais da Coleção 001; textos e preços da loja atual. A versão final sobe como tema não publicado.</p></footer>
+<p class="amostra">Protótipo de visual. Mockups oficiais da Coleção 001 (sem modelos); textos e preços da loja atual. A versão final sobe como tema não publicado.</p></footer>
 
 <script>
 {
@@ -201,7 +202,7 @@ const $=id=>document.getElementById(id);
 
 /* modelo 1: palco que troca a peça e o fundo */
 const st=$('st');
-$('stMod').innerHTML=P.map((p,i)=>`<img src="img/${p.id}_1.webp" alt="Modelo vestindo a camiseta ${p.nome}" class="${i?'':'on'}">`).join('');
+$('stMod').innerHTML=P.map((p,i)=>`<img src="img/${p.id}_2.webp" alt="Camiseta ${p.nome}, costas" class="${i?'':'on'}">`).join('');
 $('stDots').innerHTML=P.map((p,i)=>`<span>${String(i+1).padStart(2,'0')}</span>`).join('');
 let cur=-1;
 const m1=i=>{if(i===cur)return;cur=i;const p=P[i];
@@ -218,25 +219,25 @@ const onScroll=()=>{const r=sc.getBoundingClientRect(),tot=sc.offsetHeight-inner
 addEventListener('scroll',onScroll,{passive:true});
 function pdp1(i){const p=P[i],el=$('p1');el.className='m1p gut tr '+fundo(p);
  el.innerHTML=`<div><p class="nota">Página do produto</p><h2 class="fr">Não é sobre o que vestimos. É sobre o que carregamos.</h2><ul style="padding-left:18px;margin:0;display:grid;gap:6px">${CL.map(c=>`<li>${c}</li>`).join('')}</ul></div>
- <div><div class="ped"><img id="p1img" src="img/${p.id}_1.webp" alt="${p.nome} de frente"></div><div class="vira" role="group" aria-label="Lado"><button aria-pressed="true" data-l="1"><span>Frente</span></button><button aria-pressed="false" data-l="2"><span>Costas</span></button></div></div>${compra(p)}`;
+ <div><div class="ped"><img id="p1img" src="img/${p.id}_2.webp" alt="${p.nome} de costas" style="filter:drop-shadow(0 26px 24px rgba(0,0,0,.3))"></div><div class="vira" role="group" aria-label="Lado"><button aria-pressed="true" data-l="2"><span>Costas</span></button><button aria-pressed="false" data-l="1"><span>Frente</span></button></div></div>${compra(p)}`;
  el.querySelectorAll('.vira button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.vira button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('p1img').src=`img/${p.id}_${b.dataset.l}.webp`;$('p1img').alt=p.nome+(b.dataset.l==='1'?' de frente':' de costas');});
  tam(el);}
 
 /* modelos 2 e 3: vitrine de looks */
 function fila(id,pdp){const f=$(id);
- f.innerHTML=P.map((p,i)=>`<button class="look ${fundo(p)}" aria-pressed="false" data-i="${i}"><span class="cap"><b>${p.nome}</b>${p.cor} · R$ 149,90</span><img src="img/${p.id}_1.webp" alt="Modelo vestindo ${p.nome}"><span class="mais"><span class="fr" style="font-size:20px;display:block">${p.v} Estampa nas costas, sopro no peito.</span><span class="btn ${p.clara?'':'esc'}">Ver detalhes e comprar →</span></span></button>`).join('');
+ f.innerHTML=P.map((p,i)=>`<button class="look ${fundo(p)}" aria-pressed="false" data-i="${i}"><span class="cap"><b>${p.nome}</b>${p.cor} · R$ 149,90</span><img src="img/${p.id}_2.webp" alt="Camiseta ${p.nome}, costas"><span class="mais"><span class="fr" style="font-size:20px;display:block">${p.v} Estampa nas costas, sopro no peito.</span><span class="btn ${p.clara?'':'esc'}">Ver detalhes e comprar →</span></span></button>`).join('');
  const pick=i=>{f.classList.add('sel');f.querySelectorAll('.look').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));f.style.setProperty('--cols',P.map((_,k)=>k===i?'2.2fr':'.8fr').join(' '));pdp(i);};
- f.querySelectorAll('.look').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(id==='fila2'?0:1);}
-function pdp2(i){const p=P[i],el=$('p2');const L=[['1','Frente'],['2','Costas'],['3','Mockup frente'],['4','Mockup costas'],['5','Detalhe']];
+ f.querySelectorAll('.look').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(id==='fila2'?0:2);}
+function pdp2(i){const p=P[i],el=$('p2');const L=[['2','Costas'],['1','Frente'],['5','Detalhe']];
  el.innerHTML=`<div><p class="nota">Página do produto</p><h2 class="disp gr">${p.nome.replace(' THE ',' THE<br>').replace(' DO ',' DO<br>')}</h2><p class="fr" style="font-size:22px;line-height:1.2;margin:14px 0 0">${p.v} Camiseta oversized, 100% algodão, feita no Brasil.</p></div>
- <div><div class="palco"><img id="p2img" src="img/${p.id}_1.webp" alt="${p.nome} de frente"></div><div class="thumbs">${L.map((l,k)=>`<button aria-pressed="${!k}" data-l="${l[0]}" aria-label="${l[1]}"><img src="img/${p.id}_${l[0]}.webp" alt=""></button>`).join('')}</div></div>${compra(p)}`;
- el.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const im=$('p2img');im.src=`img/${p.id}_${b.dataset.l}.webp`;im.className=+b.dataset.l>2?'foto':'';im.alt=p.nome+' · '+b.getAttribute('aria-label');});
+ <div><div class="palco"><img id="p2img" src="img/${p.id}_2.webp" alt="${p.nome} de costas"></div><div class="thumbs">${L.map((l,k)=>`<button aria-pressed="${!k}" data-l="${l[0]}" aria-label="${l[1]}"><img src="img/${p.id}_${l[0]}.webp" alt=""></button>`).join('')}</div></div>${compra(p)}`;
+ el.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const im=$('p2img');im.src=`img/${p.id}_${b.dataset.l}.webp`;im.className=b.dataset.l==='5'?'foto':'';im.alt=p.nome+' · '+b.getAttribute('aria-label');});
  tam(el);}
 function pdp3(i){const p=P[i],el=$('p3');el.className='m3p gut '+fundo(p);
  el.innerHTML=`<div><p class="nota">Página do produto</p><h2 class="disp gr">${p.v}</h2><p>Camiseta oversized, 100% algodão, feita no Brasil. Estampa grande nas costas em DTF e RUAH com o sopro no peito. Gola canelada, etiqueta estampada que não coça e um versículo por dentro, diferente em cada estampa.</p></div>
- <div class="ped"><img src="img/${p.id}_2.webp" alt="${p.nome} de costas"></div>${compra(p)}`;tam(el);}
+ <div class="ped"><img src="img/${p.id}_2.webp" alt="${p.nome} de costas" style="filter:drop-shadow(0 26px 24px rgba(0,0,0,.3))"></div>${compra(p)}`;tam(el);}
 fila('fila2',pdp2);fila('fila3',pdp3);
-$('ig').innerHTML=['01_5','02_4','03_2','04_5','01_4','03_5'].map(n=>`<img src="img/${n}.webp" alt="" loading="lazy">`).join('');
+$('ig').innerHTML=['01_5','02_4','03_4','04_5','01_4','03_5'].map(n=>`<img src="img/${n}.webp" alt="" loading="lazy">`).join('');
 
 /* troca de modelo pelo endereço */
 const show=()=>{const m=(location.hash.match(/modelo-(\d)/)||[])[1]||'1';
