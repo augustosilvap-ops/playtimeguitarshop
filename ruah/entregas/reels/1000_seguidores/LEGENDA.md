@@ -1,5 +1,10 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
+## v8 (03/12/2026): fundo de estúdio no celular e vídeos novos
+- Fundo atrás do celular: preto com textura de concreto, fachos de luz, marca RUAH em marca d'água e brilho no chão.
+- Tirados o desfoque de entrada e o filtro de cor dos vídeos.
+- Vídeos (Pexels): zoom/feed no 7653862 (rapaz de óculos e corrente orando); fundo com o 8334850 (mãos erguidas, braço tatuado) e o 19315136 (jovem cantando no terraço da cidade).
+
 ## v7 (03/12/2026): sem narração, tipografia cinética
 - Narração removida. As mensagens entram palavra por palavra no ritmo da trilha, com efeitos sonoros nos golpes.
 - "1.059" é uma contagem que bate no golpe da trilha.

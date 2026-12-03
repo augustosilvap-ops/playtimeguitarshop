@@ -329,7 +329,7 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
 
   const phoneOp = kf(f, [[DIVE1 + 2, 1], [DIVE1 + 12, 0]]);
   const vidIn = kf(f, [[DIVE1 - 10, 0], [DIVE1 + 2, 1]]);
-  const dark = kf(f, [[DIVE1 + 6, 0], [DIVE1 + 40, 0.5], [END - 10, 0.5], [END + 20, 0.72]]);
+  const dark = kf(f, [[DIVE1 + 2, 0], [T1, 0.55], [END - 10, 0.55], [END + 20, 0.72]]);
   const spot = kf(f, [[0, 0.35], [140, 1]]);
 
   // contagem final 0 → 1.059 no golpe da trilha

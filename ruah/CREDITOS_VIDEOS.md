@@ -10,3 +10,6 @@
 
 ## 1.000 seguidores v7
 - Pexels 7519138, 39499295 e 33743585 (licença Pexels). Trilha: ElevenLabs Music. Sem narração.
+
+## 1.000 seguidores v8
+- Pexels 7653862, 8334850 e 19315136 (licença Pexels). Trilha: ElevenLabs Music. Sem narração.
