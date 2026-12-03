@@ -1,5 +1,9 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
+## v5 (03/12): RUAH_1000_seguidores_v5.mp4 (28 s)
+É igual à v4, com a narração trocada ("queria algo mais grave e impactante"): voz Lair (ElevenLabs), mais lenta, 3 semitons abaixo, graves reforçados, compressão e eco curto de trailer. O tom médio caiu de 130 Hz (Beto) para cerca de 95 Hz.
+Versão sem trilha: RUAH_1000_seguidores_v5_sem_trilha.mp4.
+
 ## v4 (03/12, pedido do Augusto sobre a v3): RUAH_1000_seguidores_v4.mp4 (28 s)
 Mudanças pedidas: perfil igual ao real (1.059 seguidores, 11 posts, 20 seguindo, verificado), feed real, fundo preto, logo do sopro no lugar da camiseta, vídeo de adoração, mensagem forte, agradecimento, trilha e narração impactantes.
 1. O sopro (símbolo) em 3D, close macro no escuro. Narração: "Tudo começou com um sopro."
