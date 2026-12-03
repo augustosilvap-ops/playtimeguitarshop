@@ -227,20 +227,51 @@ const Fonts = () => (
   `}</style>
 );
 
-// ---------- textos sobre o vídeo ----------
-const Line: React.FC<{ f: number; a: number; b: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ f, a, b, children, style }) => {
-  const k = kf(f, [[a, 0], [a + 18, 1], [b - 12, 1], [b, 0]], out);
+// ---------- tipografia cinética (sem narração) ----------
+// cada palavra sobe de dentro de uma máscara, em cascata; o bloco sai com desfoque
+const Kin: React.FC<{ f: number; a: number; b: number; lines: string[][]; st?: number; style?: React.CSSProperties; big?: string[] }> = ({ f, a, b, lines, st = 4, style, big = [] }) => {
+  const outK = kf(f, [[b - 12, 0], [b, 1]], out);
+  let n = 0;
   return (
-    <div style={{ opacity: k, filter: `blur(${(1 - k) * 10}px)`, transform: `translateY(${(1 - k) * 26}px)`, letterSpacing: `${0.06 + 0.06 * (1 - k)}em`, ...style }}>
-      {children}
+    <div style={{ opacity: 1 - outK, filter: `blur(${outK * 12}px)`, transform: `scale(${1 + outK * 0.06})`, ...style }}>
+      {lines.map((ws, li) => (
+        <div key={li} style={{ display: 'flex', justifyContent: 'center', gap: '0.28em' }}>
+          {ws.map((w) => {
+            const t0 = a + n++ * st;
+            const k = kf(f, [[t0, 0], [t0 + 14, 1]], out);
+            const isBig = big.includes(w);
+            const pop = isBig ? kf(f, [[t0 + 8, 1.22], [t0 + 22, 1]], out) : 1;
+            return (
+              <span key={w + li} style={{ display: 'inline-block', overflow: 'hidden', padding: '0.06em 0.02em', lineHeight: 1.05 }}>
+                <span style={{
+                  display: 'inline-block', transform: `translateY(${(1 - k) * 110}%) rotate(${(1 - k) * 6}deg) scale(${pop})`,
+                  letterSpacing: isBig ? `${0.02 + 0.12 * (1 - kf(f, [[t0, 0], [t0 + 30, 1]], out))}em` : undefined,
+                  fontSize: isBig ? '1.12em' : undefined, color: isBig ? '#FFFFFF' : undefined,
+                  textShadow: isBig ? `0 0 ${40 * (1 - k * 0.6)}px rgba(255,255,255,0.35)` : undefined,
+                }}>{w}</span>
+              </span>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 };
 
+// letras que se aproximam (tracking fecha) e acendem uma a uma
+const Spell: React.FC<{ f: number; a: number; text: string; st?: number; style?: React.CSSProperties }> = ({ f, a, text, st = 2, style }) => (
+  <div style={{ display: 'flex', justifyContent: 'center', ...style }}>
+    {text.split('').map((c, i) => {
+      const k = kf(f, [[a + i * st, 0], [a + i * st + 16, 1]], out);
+      return <span key={i} style={{ display: 'inline-block', opacity: k, filter: `blur(${(1 - k) * 14}px)`, transform: `translateX(${(1 - k) * (i - text.length / 2) * 22}px) scale(${1.6 - 0.6 * k})`, whiteSpace: 'pre' }}>{c}</span>;
+    })}
+  </div>
+);
+
 const CLIPS: { src: string; from: number; to: number; skip?: number }[] = [
   { src: 'vid/adoracao1.mp4', from: DIVE1 - 8, to: 548 },
   { src: 'vid/adoracao2.mp4', from: 540, to: 640 },
-  { src: 'vid/adoracao1.mp4', from: 632, to: DUR, skip: 150 },
+  { src: 'vid/adoracao3.mp4', from: 632, to: DUR },
 ];
 
 export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
@@ -272,10 +303,9 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
   const dark = kf(f, [[DIVE1 + 6, 0], [DIVE1 + 40, 0.5], [END - 10, 0.5], [END + 20, 0.72]]);
   const spot = kf(f, [[40, 0], [140, 1]]);
 
-  // som: trilha com abaixamento sob a narração
-  const NARR = [[24, 'n1'], [T1 + 6, 'n2'], [T2 + 2, 'n3'], [T3 + 4, 'n4'], [END + 12, 'n5']] as const;
-  const NLEN: Record<string, number> = { n1: 88, n2: 64, n3: 88, n4: 105, n5: 110 }; // narração: voz Beto (ElevenLabs v3, solene), sem mudar o tom
-  const duck = (t: number) => (NARR.some(([a, n]) => t >= a - 6 && t <= a + NLEN[n] + 6) ? 0.55 : 1);
+  // contagem final 0 → 1.059 no golpe da trilha
+  const cnt = Math.round(kf(f, [[T3 - 14, 0], [T3, 1059]], Easing.bezier(0.2, 0, 0.1, 1)));
+  const flash = kf(f, [[T3, 0.55], [T3 + 10, 0]]) + kf(f, [[END, 0.35], [END + 10, 0]]);
 
   return (
     <AbsoluteFill style={{ background: BLACK }}>
@@ -317,39 +347,56 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
         <AbsoluteFill style={{ background: 'radial-gradient(90% 70% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.65) 100%)' }} />
       </AbsoluteFill>
 
-      {/* mensagens */}
-      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: BONE, padding: '0 70px' }}>
-        <div style={{ position: 'absolute', top: 760, width: '100%' }}>
-          <Line f={f} a={T1} b={T2 - 4} style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 86, lineHeight: 1.12 }}>NÃO É SOBRE<br />O QUE VESTIMOS.</Line>
-        </div>
-        <div style={{ position: 'absolute', top: 760, width: '100%' }}>
-          <Line f={f} a={T2} b={T3 - 10} style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 86, lineHeight: 1.12 }}>É SOBRE O QUE<br />CARREGAMOS.</Line>
-        </div>
-        <div style={{ position: 'absolute', top: 640, width: '100%' }}>
-          <Line f={f} a={T3} b={END - 6} style={{}}>
-            <div style={{ fontFamily: 'Cinzel', fontWeight: 900, fontSize: 250, lineHeight: 1, transform: `scale(${kf(f, [[T3, 1.18], [T3 + 16, 1]], out)})` }}>1.059</div>
-            <div style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 34, letterSpacing: 16, marginTop: 26, color: '#E3DED3' }}>SEGUIDORES</div>
-            <div style={{ fontFamily: 'CG', fontStyle: 'italic', fontSize: 66, marginTop: 44 }}>carregando o mesmo sopro.</div>
-          </Line>
-        </div>
-        <div style={{ position: 'absolute', top: 600, width: '100%' }}>
-          <Line f={f} a={END} b={DUR + 30} style={{}}>
-            <div style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 132, lineHeight: 1 }}>OBRIGADO</div>
-            <div style={{ fontFamily: 'CG', fontStyle: 'italic', fontSize: 62, marginTop: 34 }}>a cada um que segue com a gente.</div>
-          </Line>
-          <Line f={f} a={END + 30} b={DUR + 30} style={{ marginTop: 120 }}>
-            <Img src={sf('img/logo-bone.png')} style={{ height: 96, objectFit: 'contain' }} />
-            <div style={{ fontFamily: 'Inter', fontWeight: 600, fontSize: 32, letterSpacing: 8, marginTop: 26 }}>@RUAHWEAR_</div>
-            <div style={{ fontFamily: 'Inter', fontWeight: 400, fontSize: 24, letterSpacing: 12, marginTop: 18, color: '#9A9893' }}>WE CARRY THE SPIRIT.</div>
-          </Line>
-        </div>
+      <AbsoluteFill style={{ background: '#FFFFFF', opacity: flash, mixBlendMode: 'overlay' }} />
+
+      {/* mensagens: tipografia cinética */}
+      <AbsoluteFill style={{ color: BONE, textAlign: 'center' }}>
+        {f >= T1 && f < T2 && (
+          <div style={{ position: 'absolute', top: 740, width: '100%' }}>
+            <Kin f={f} a={T1} b={T2} lines={[['NÃO', 'É', 'SOBRE'], ['O', 'QUE'], ['VESTIMOS.']]} big={['VESTIMOS.']} st={5}
+              style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 84 }} />
+          </div>
+        )}
+        {f >= T2 && f < T3 && (
+          <div style={{ position: 'absolute', top: 740, width: '100%' }}>
+            <Kin f={f} a={T2} b={T3 - 6} lines={[['É', 'SOBRE'], ['O', 'QUE'], ['CARREGAMOS.']]} big={['CARREGAMOS.']} st={6}
+              style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 84 }} />
+          </div>
+        )}
+        {f >= T3 - 14 && f < END && (
+          <div style={{ position: 'absolute', top: 620, width: '100%', opacity: kf(f, [[T3 - 14, 0], [T3 - 6, 1], [END - 12, 1], [END, 0]]), filter: `blur(${kf(f, [[END - 12, 0], [END, 12]])}px)` }}>
+            <div style={{ fontFamily: 'Cinzel', fontWeight: 900, fontSize: 260, lineHeight: 1, transform: `scale(${kf(f, [[T3 - 14, 0.8], [T3, 1.25], [T3 + 18, 1]], out)})`, textShadow: `0 0 ${kf(f, [[T3, 90], [T3 + 30, 20]])}px rgba(255,255,255,0.4)` }}>
+              {cnt.toLocaleString('pt-BR')}
+            </div>
+            <Spell f={f} a={T3 + 8} text="SEGUIDORES" st={2} style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 36, letterSpacing: 16, marginTop: 28, color: '#E3DED3' }} />
+            <Kin f={f} a={T3 + 30} b={END + 20} lines={[['carregando', 'o', 'mesmo', 'sopro.']]} st={5}
+              style={{ fontFamily: 'CG', fontStyle: 'italic', fontSize: 66, marginTop: 40 }} />
+          </div>
+        )}
+        {f >= END && (
+          <div style={{ position: 'absolute', top: 600, width: '100%' }}>
+            <Spell f={f} a={END} text="OBRIGADO" st={3} style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 132, lineHeight: 1 }} />
+            <Kin f={f} a={END + 26} b={DUR + 40} lines={[['a', 'cada', 'um', 'que', 'segue'], ['com', 'a', 'gente.']]} st={4}
+              style={{ fontFamily: 'CG', fontStyle: 'italic', fontSize: 62, marginTop: 34 }} />
+            <div style={{ marginTop: 110, opacity: kf(f, [[END + 62, 0], [END + 84, 1]]), transform: `translateY(${kf(f, [[END + 62, 30], [END + 84, 0]], out)}px)` }}>
+              <Img src={sf('img/logo-bone.png')} style={{ height: 96, objectFit: 'contain' }} />
+              <Spell f={f} a={END + 74} text="@RUAHWEAR_" st={2} style={{ fontFamily: 'Inter', fontWeight: 600, fontSize: 32, letterSpacing: 8, marginTop: 26 }} />
+              <Spell f={f} a={END + 92} text="WE CARRY THE SPIRIT." st={1} style={{ fontFamily: 'Inter', fontWeight: 400, fontSize: 24, letterSpacing: 12, marginTop: 18, color: '#9A9893' }} />
+            </div>
+          </div>
+        )}
       </AbsoluteFill>
 
       {/* som */}
-      {bgm && <Audio src={sf('sfx/trilha_impacto.mp3')} volume={(t) => 0.9 * duck(t) * kf(t, [[0, 1], [740, 1], [752, 0]], Easing.linear)} />}
-      {NARR.map(([a, n]) => (
-        <Sequence key={n} from={a}><Audio src={sf(`sfx/${n}.mp3`)} volume={1} /></Sequence>
-      ))}
+      {bgm && <Audio src={sf('sfx/trilha_impacto.mp3')} volume={(t) => 0.95 * kf(t, [[0, 1], [740, 1], [752, 0]], Easing.linear)} />}
+      {/* golpes das letras */}
+      {[T1, T2].map((t) => <Sequence key={t} from={t}><Audio src={sf('sfx/whoosh.mp3')} volume={0.28} /></Sequence>)}
+      <Sequence from={T1 + 22}><Audio src={sf('sfx/hit-weak.mp3')} volume={0.55} /></Sequence>
+      <Sequence from={T2 + 28}><Audio src={sf('sfx/hit-weak.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={T3 - 14} durationInFrames={14}><Audio src={sf('sfx/clock-knob-spin.mp3')} volume={0.22} loop /></Sequence>
+      <Sequence from={T3}><Audio src={sf('sfx/impacto.mp3')} volume={0.5} /></Sequence>
+      <Sequence from={T3 + 8}><Audio src={sf('sfx/brilho.mp3')} volume={0.3} /></Sequence>
+      <Sequence from={END + 74}><Audio src={sf('sfx/sparkle-touch.mp3')} volume={0.3} /></Sequence>
       <Sequence from={0}><Audio src={sf('sfx/sopro.mp3')} volume={0.5} /></Sequence>
       <Sequence from={95}><Audio src={sf('sfx/whoosh.mp3')} volume={0.4} /></Sequence>
       <Sequence from={LAND - 1}><Audio src={sf('sfx/hit-weak.mp3')} volume={0.35} /></Sequence>

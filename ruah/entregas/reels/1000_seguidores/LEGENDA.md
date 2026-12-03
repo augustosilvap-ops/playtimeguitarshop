@@ -1,5 +1,12 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
+## v7 (03/12/2026): sem narração, tipografia cinética
+- Narração removida. As mensagens entram palavra por palavra no ritmo da trilha, com efeitos sonoros nos golpes.
+- "1.059" é uma contagem que bate no golpe da trilha.
+- Vídeos (Pexels): zoom/feed no 7519138 (jovem adorando, nº 14 da folha); fundo com o 39499295 (nº 12) e o 33743585 (nº 5).
+- Arquivos: RUAH_1000_seguidores_v7_instagram.mp4 e _sem_trilha.mp4 (este só com os efeitos).
+- Aguardando aprovação: "carregando o mesmo sopro." e "a cada um que segue com a gente."
+
 ## v6 (03/12): RUAH_1000_seguidores_v6.mp4 (28 s)
 A narração da v5 foi reprovada ("parece algo maligno", por causa do tom rebaixado). Na v6 o tom não é alterado: voz Beto no modelo v3 da ElevenLabs, com instrução de falar sério, grave e solene, e escolhida a versão mais grave de cada fala (112 a 143 Hz). Tratamento leve: calor nos graves, compressão e ambiência curta.
 Versão sem trilha: RUAH_1000_seguidores_v6_sem_trilha.mp4.
