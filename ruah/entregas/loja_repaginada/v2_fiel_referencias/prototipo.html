@@ -1,0 +1,217 @@
+<title>RUAH Loja Protótipo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: loja premium de streetwear, fiel às duas referências do Augusto
+   IDEA vídeo 2 (coleção que troca ao rolar, fundo mudando de cor, página "Cut once") + vídeo 1 (produto grande com nome enorme, miniaturas, vitrine "Try the Look")
+   PICTURE as mockups oficiais inteiras, sem recorte; cada bloco assume a cor de fundo da própria foto, então a foto se funde à página
+   COLOUR fundos das fotos (#cfc2ba, #dfd9d3, #ebeae8...), tinta #15120F, preto #080808, bone #EEEAE1
+   TYPE Cinzel 900 nos nomes, Lato 900 em caixa alta nos rótulos e títulos de seção, Cormorant itálica nas frases
+   LAYOUT laptop: hero de 3 colunas (texto | peça | próxima peça apagada); celular: empilha, peça primeiro depois do título */
+:root{color-scheme:light;--tx:#15120F;--preto:#080808;--bone:#EEEAE1;--cinza:#7d776f;--linha:rgba(21,18,15,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#f3efe8;color:var(--tx);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.bar{background:var(--preto);color:var(--bone);text-align:center;font-size:12px;letter-spacing:.12em;padding:7px 12px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.hd img{height:18px;width:auto}
+.hd nav{display:flex;gap:20px}.hd nav:last-child{justify-content:flex-end}
+.cap{font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:.95}
+.nm{font-family:Cinzel,serif;font-weight:900;line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+.fr{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+.pill{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;background:var(--preto);color:var(--bone)}
+.pill.cl{background:transparent;color:var(--tx);border:1px solid currentColor}
+.nota{font-size:13px;color:var(--cinza)}
+.tile{position:relative;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 72% 76% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 76% at 50% 50%,#000 62%,transparent 100%)}
+.tam{display:flex;gap:8px;flex-wrap:wrap}
+.tam button{min-width:50px;height:44px;border:1px solid var(--linha);background:rgba(255,255,255,.35);border-radius:8px;font-weight:700}
+.tam button[aria-pressed=true]{background:var(--preto);color:var(--bone);border-color:var(--preto)}
+.tam button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+/* ---------- 1. coleção que troca ao rolar (vídeo 2) ---------- */
+.col{height:430svh;position:relative}
+.colst{position:sticky;top:0;height:100svh;transition:background-color .7s ease;display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+.colg{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;min-height:0}
+.colt h1{font-size:clamp(40px,5.2vw,86px);margin:0 0 14px}
+.colt p{max-width:300px;margin:0 0 20px}
+.palco{position:relative;height:min(74svh,760px)}
+.palco .tile{position:absolute;inset:0;opacity:0;transform:scale(.96);filter:blur(10px);transition:opacity .7s ease,transform .7s ease,filter .7s ease;background:inherit}
+.palco .tile.on{opacity:1;transform:none;filter:none}
+.prox{height:min(56svh,560px);opacity:.28;filter:grayscale(.2) blur(1px);transition:opacity .5s}
+.prox .tile{height:100%;background:transparent!important}
+.colrod{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:space-between;align-items:end;font-size:13px;font-weight:700;text-transform:uppercase}
+.colrod .idx span{opacity:.35;margin-right:10px}.colrod .idx span.on{opacity:1}
+/* ---------- 2. produto com nome enorme (vídeo 1) ---------- */
+.vit{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,3vw,48px);padding-block:clamp(40px,6vw,90px) 28px;align-items:center;transition:background-color .6s}
+.vit .tile{aspect-ratio:1/1;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s,opacity .55s}
+.vit .tile.sai{transform:translateX(-6%);filter:blur(14px);opacity:.2}
+.vit h2{font-size:clamp(42px,6vw,104px);margin:0 0 10px;transition:opacity .4s,transform .4s}
+.vit h2.sai{opacity:0;transform:translateY(12px)}
+.preco{font-size:20px;font-weight:900;margin:0 0 18px}
+.vit .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trilho{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding-bottom:12px;flex-wrap:wrap}
+.trilho button.mini{width:74px;height:74px;border-radius:12px;border:2px solid transparent;padding:0;overflow:hidden;background:#fff}
+.trilho button.mini[aria-pressed=true]{border-color:var(--preto)}
+.trilho button.mini img{width:100%;height:100%;object-fit:cover}
+.trilho .seta{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:transparent;font-size:18px}
+/* ---------- 3. vitrine de looks (vídeo 1, "Try the Look") ---------- */
+.look{padding-block:56px 64px;background:#fbf8f3}
+.lookh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.lookh h2{font-size:clamp(34px,4.4vw,64px);margin:0}
+.lookg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch}
+.fila{display:grid;grid-template-columns:var(--cols,1fr 1fr 1fr 1fr);gap:10px;transition:grid-template-columns .6s cubic-bezier(.2,.7,.2,1);height:min(62svh,600px)}
+.fila .tile{border:0;padding:0;border-radius:16px;height:100%}
+.fila .tile img{transition:transform .6s}
+.fila .tile[aria-pressed=false] img{transform:scale(.86)}
+.fila .tile b{position:absolute;left:14px;top:12px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-align:left}
+.painel{border:1px solid var(--linha);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.painel .mini2{display:flex;gap:10px;align-items:center}
+.painel .mini2 img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.painel h3{font-family:Cinzel,serif;margin:0;font-size:22px;line-height:1.1}
+.painel .pill{margin-top:auto}
+/* ---------- 4. mosaico (vídeo 2) ---------- */
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,22vw,320px);gap:8px;padding-block:8px;background:var(--preto)}
+.mos img{width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.mos img.vis{opacity:1;transform:none}
+.mos .g{grid-row:span 2;grid-column:span 2}
+/* ---------- 5. página do produto "Cut once" (vídeo 2) ---------- */
+.pdp{display:grid;grid-template-columns:1fr 1.25fr .95fr;gap:clamp(18px,3vw,44px);padding-block:clamp(40px,6vw,88px);align-items:center;transition:background-color .6s}
+.pdp h2{font-size:clamp(36px,4.2vw,68px);margin:0 0 18px}
+.pdp ul{padding-left:18px;margin:0;display:grid;gap:6px;font-size:15px}
+.pdpc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.pdpc .thumbs{display:grid;gap:10px}
+.pdpc .thumbs button{width:64px;height:80px;border-radius:10px;overflow:hidden;padding:0;border:2px solid transparent;background:#fff}
+.pdpc .thumbs button[aria-pressed=true]{border-color:var(--preto)}
+.pdpc .thumbs img{width:100%;height:100%;object-fit:cover}
+.pdpc .tile{aspect-ratio:4/5}
+.buy h3{font-family:Cinzel,serif;font-size:clamp(22px,2vw,28px);margin:0;line-height:1.1}
+.buy .pill{width:100%;margin-top:14px}
+.buy ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:14px}
+.buy li{border-top:1px solid var(--linha);padding-top:8px}
+.fnd{margin-top:14px;border:1px solid var(--tx);border-radius:12px;padding:12px 14px;font-size:14px}
+.ft{background:var(--preto);color:#9A9893;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding-block:44px;font-size:14px}
+.ft b{color:var(--bone);display:block;margin-bottom:6px}
+.amostra{background:var(--preto);color:#9A9893;font-size:13px;padding-block:0 18px;margin:0}
+@media(max-width:820px){
+ .hd nav:first-child{display:none}.hd{grid-template-columns:auto 1fr}.hd nav:last-child span:not(:last-child){display:none}
+ .colg{grid-template-columns:1fr;align-content:start}
+ .colt{order:-1;padding-top:6px}.colt h1{font-size:clamp(34px,10vw,52px);margin-bottom:6px}.colt p{display:none}
+ .colt .pill{display:none}
+ .palco{height:52svh}.prox{display:none}
+ .vit,.pdp{grid-template-columns:1fr}
+ .lookg{grid-template-columns:1fr}
+ .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:56svh}
+ .fila .tile{flex:0 0 72vw;scroll-snap-align:center}
+ .mos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pdpc{grid-template-columns:1fr}.pdpc .thumbs{grid-auto-flow:column;justify-content:start;order:2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="bar">COLEÇÃO 001 DISPONÍVEL · FRETE GRÁTIS A PARTIR DE R$ 250* · FOUNDERS · 28 VAGAS</div>
+
+<!-- 1 · coleção que troca ao rolar -->
+<section class="col">
+ <div class="colst" id="colst">
+  <header class="hd gut"><nav><span>Coleção</span><span>Founders</span></nav><img src="img/logo-preto.png" alt="RUAH"><nav><span>Trocas</span><span>Sacola (0)</span></nav></header>
+  <div></div>
+  <div class="colg gut">
+   <div class="colt"><h1 class="cap">Coleção<br>001<br>Carry</h1><p class="fr" style="font-size:22px;line-height:1.2">Não é sobre o que vestimos. É sobre o que carregamos.</p><button class="pill" onclick="document.getElementById('vit').scrollIntoView({behavior:'smooth'})">Ver a coleção →</button></div>
+   <div class="palco" id="palco"></div>
+   <div class="prox" id="prox"></div>
+  </div>
+  <div class="colrod gut"><span class="idx" id="idx"></span><span id="colnm"></span></div>
+ </div>
+</section>
+
+<!-- 2 · produto com nome enorme -->
+<section class="vit gut" id="vit">
+ <div class="tile" id="vimg"></div>
+ <div><p class="nota" id="vcor"></p><h2 class="nm" id="vnm"></h2><p class="preco">R$ 149,90 <span class="nota" style="font-weight:400">· Pix ou cartão em até 12x</span></p>
+  <div class="tam" id="vtam"></div>
+  <div class="acoes"><button class="pill">Adicionar à sacola</button><button class="pill cl" onclick="document.getElementById('pdp').scrollIntoView({behavior:'smooth'})">Ver detalhes</button></div></div>
+ <div class="trilho" id="trilho"></div>
+</section>
+
+<!-- 3 · vitrine de looks -->
+<section class="look gut">
+ <div class="lookh"><h2 class="cap">Vista a mensagem.</h2><p class="nota">Toque em uma peça para ver de perto.</p></div>
+ <div class="lookg"><div class="fila" id="fila"></div><aside class="painel" id="painel"></aside></div>
+</section>
+
+<!-- 4 · mosaico -->
+<section class="mos" id="mos"></section>
+
+<!-- 5 · página do produto -->
+<section class="pdp gut" id="pdp"></section>
+
+<footer><div class="ft gut"><div><b>RUAH</b>Curitiba/PR · envio para todo o Brasil</div><div><b>Atendimento</b>contato@useruah.com<br>WhatsApp (41) 98861-1035</div><div><b>Trocas</b>1ª troca de tamanho grátis em até 7 dias após o recebimento</div><div><b>Pagamento</b>Pix ou cartão em até 12x</div></div>
+<p class="amostra gut">Protótipo de visual com as mockups oficiais, sem recorte. A versão final sobe como tema não publicado.</p></footer>
+
+<script>
+{
+const P=[
+ {id:'01',nome:'RUACH',cor:'Preta',v:'Origem.',bg:{3:'#cfc2ba',4:'#f6f1ed',5:'#0d0d0d'}},
+ {id:'02',nome:'WE CARRY THE SPIRIT',cor:'Off-white',v:'Identidade.',bg:{3:'#dfd9d3',4:'#e1d9d4',5:'#d3c9be'}},
+ {id:'03',nome:'INVISÍVEL MOVE',cor:'Preta',v:'Convicção.',bg:{3:'#cfc2ba',4:'#d0c5c0',5:'#212120'}},
+ {id:'04',nome:'WHAT DO YOU CARRY?',cor:'Branca',v:'Convite.',bg:{3:'#ebeae8',4:'#eae6e3',5:'#d9d4cd'}}];
+const $=id=>document.getElementById(id);
+const img=(p,n,alt)=>`<img src="img/${p.id}_${n}.webp" alt="${alt||p.nome+(n==4?', costas':n==3?', frente':', detalhe')}">`;
+const tile=(p,n,cls='',extra='')=>`<div class="tile ${cls}" style="background:${p.bg[n]}" ${extra}>${img(p,n)}</div>`;
+const quebra=s=>s.replace(' THE ',' THE<br>').replace(' DO ',' DO<br>').replace('INVISÍVEL ','INVISÍVEL<br>');
+const tamHTML=()=>`<button disabled title="Esgotado">P</button><button aria-pressed="true">M</button><button aria-pressed="false">G</button><button aria-pressed="false">GG</button>`;
+const tamOn=el=>el.querySelectorAll('.tam button:not(:disabled)').forEach(b=>b.onclick=()=>b.parentNode.querySelectorAll('button:not(:disabled)').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+
+/* 1 · coleção */
+$('palco').innerHTML=P.map((p,i)=>tile(p,4,i?'':'on')).join('');
+$('idx').innerHTML=P.map((_,i)=>`<span>0${i+1}</span>`).join('');
+let ci=-1;const colst=$('colst'),col=document.querySelector('.col');
+const setCol=i=>{if(i===ci)return;ci=i;const p=P[i],q=P[(i+1)%4];
+ colst.style.backgroundColor=p.bg[4];
+ [...$('palco').children].forEach((t,k)=>t.classList.toggle('on',k===i));
+ [...$('idx').children].forEach((t,k)=>t.classList.toggle('on',k===i));
+ $('prox').innerHTML=tile(q,4);$('colnm').textContent=p.nome+' · R$ 149,90';};
+const onScroll=()=>{const r=col.getBoundingClientRect(),tot=col.offsetHeight-innerHeight;setCol(Math.min(3,Math.floor(Math.max(0,-r.top)/Math.max(1,tot)*4)));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* 2 · produto com nome enorme + trilho de miniaturas */
+let vi=0;$('vtam').innerHTML=tamHTML();tamOn($('vit'));
+const setVit=(i,first)=>{vi=(i+4)%4;const p=P[vi],t=$('vimg'),h=$('vnm');
+ const go=()=>{t.style.background=p.bg[3];t.innerHTML=img(p,3);h.innerHTML=quebra(p.nome);$('vcor').textContent=`Coleção 001 · ${p.cor} · 0${vi+1}/04`;$('vit').style.backgroundColor=p.bg[3];t.classList.remove('sai');h.classList.remove('sai');};
+ document.querySelectorAll('#trilho .mini').forEach((b,k)=>b.setAttribute('aria-pressed',k===vi));
+ if(first)return go();t.classList.add('sai');h.classList.add('sai');setTimeout(go,280);};
+$('trilho').innerHTML=`<button class="seta" aria-label="Anterior" data-d="-1">←</button>`+P.map((p,i)=>`<button class="mini" aria-pressed="${!i}" aria-label="${p.nome}" data-i="${i}">${img(p,3,'')}</button>`).join('')+`<button class="seta" aria-label="Próxima" data-d="1">→</button>`;
+$('trilho').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.d?setVit(vi+ +b.dataset.d):setVit(+b.dataset.i);};
+addEventListener('keydown',e=>{const r=$('vit').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')setVit(vi+1);if(e.key==='ArrowLeft')setVit(vi-1);}});
+setVit(0,true);
+
+/* 3 · vitrine de looks */
+const pick=i=>{const p=P[i];
+ document.querySelectorAll('#fila .tile').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('fila').style.setProperty('--cols',P.map((_,k)=>k===i?'2.4fr':'.75fr').join(' '));
+ $('painel').innerHTML=`<p class="nota" style="margin:0">A peça · ${p.cor}</p><h3>${p.nome}</h3><p class="fr" style="font-size:20px;margin:0;line-height:1.2">${p.v} Estampa grande nas costas, RUAH com o sopro no peito.</p>
+ <div class="mini2">${[3,4,5].map(n=>`<img src="img/${p.id}_${n}.webp" alt="">`).join('')}</div><p class="preco" style="margin:0">R$ 149,90</p><div class="tam">${tamHTML()}</div><button class="pill">Adicionar à sacola</button>`;tamOn($('painel'));};
+$('fila').innerHTML=P.map((p,i)=>`<button class="tile" aria-pressed="false" data-i="${i}" style="background:${p.bg[4]}">${img(p,4)}<b>${p.nome}</b></button>`).join('');
+$('fila').onclick=e=>{const b=e.target.closest('.tile');if(b)pick(+b.dataset.i);};pick(1);
+
+/* 4 · mosaico que entra ao rolar */
+$('mos').innerHTML=[['01_5','g'],['02_4',''],['04_5',''],['03_4',''],['02_5',''],['03_5','g'],['04_4',''],['01_4','']].map(([n,c])=>`<img class="${c}" src="img/${n}.webp" alt="" loading="lazy">`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.15});
+[...$('mos').children].forEach((im,k)=>{im.style.transitionDelay=(k%4)*90+'ms';io.observe(im);});
+
+/* 5 · página do produto "Cut once" */
+const pdp=i=>{const p=P[i],el=$('pdp');el.style.backgroundColor=p.bg[3];
+ el.innerHTML=`<div><p class="nota">Página do produto · ${p.cor}</p><h2 class="cap">Não é sobre o que vestimos.</h2><p class="fr" style="font-size:22px;line-height:1.2;margin:0 0 16px">É sobre o que carregamos.</p>
+ <ul><li>Camiseta oversized, 100% algodão, feita no Brasil</li><li>Estampa grande nas costas em DTF; RUAH com o sopro no peito</li><li>Gola canelada e etiqueta estampada que não coça</li><li>Versículo por dentro da peça, diferente em cada estampa</li></ul></div>
+ <div class="pdpc"><div class="thumbs">${[3,4,5].map((n,k)=>`<button aria-pressed="${!k}" data-n="${n}" aria-label="${n==3?'Frente':n==4?'Costas':'Detalhe'}"><img src="img/${p.id}_${n}.webp" alt=""></button>`).join('')}</div><div id="pimg">${tile(p,3)}</div></div>
+ <div class="buy"><h3>${p.nome}</h3><p class="preco" style="margin:6px 0 2px">R$ 149,90</p><p class="nota" style="margin:0 0 14px">Pix ou cartão em até 12x</p><div class="tam">${tamHTML()}</div><button class="pill">Adicionar à sacola</button>
+ <ul><li>Frete grátis acima de R$ 250 (Sul, Sudeste e Centro-Oeste) ou R$ 380 (Norte e Nordeste)</li><li>Retirada grátis em Curitiba</li><li>1ª troca de tamanho grátis em até 7 dias</li></ul>
+ <div class="fnd"><b>Founders · restam 28 vagas.</b> Os 30 primeiros entram no grupo no WhatsApp.</div></div>`;
+ tamOn(el);el.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=+b.dataset.n;$('pimg').innerHTML=tile(p,n);el.style.backgroundColor=p.bg[n]==='#0d0d0d'||p.bg[n]==='#212120'?p.bg[3]:p.bg[n];});};
+pdp(0);
+}
+</script>
