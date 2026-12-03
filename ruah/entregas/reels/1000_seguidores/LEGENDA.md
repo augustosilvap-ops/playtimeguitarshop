@@ -1,6 +1,19 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
-## v2 (atual): RUAH_1000_seguidores_v2.mp4 (29 s)
+## v3 (03/12, nova proposta): RUAH_1000_seguidores_v3_instagram.mp4 (18 s)
+É o efeito do vídeo de referência ("seu produto em 3D"), mas o objeto é um post da RUAH e o celular mostra o Instagram da loja. Fundo bone e peça preta.
+1. Close macro do post "O INVISÍVEL MOVE" girando no ar, com foco que se ajusta.
+2. O celular sobe com o perfil @ruahwear_ e o post mergulha no 1º quadro da grade.
+3. A câmera se aproxima do perfil e o contador de seguidores roda de 812 até **1.000**, no tempo mais forte da trilha.
+4. A câmera recua, o post sai da tela e flutua na frente do celular. Título: logo RUAH + "Mil pessoas. Um só sopro."
+5. Close macro na estampa e cartão final: "1.000 SEGUIDORES · Obrigado por carregarem com a gente." + logo + @RUAHWEAR_.
+
+Dados reais do perfil (Windsor, 03/12): bio, 11 posts, 20 seguindo, e 1.057 seguidores (o vídeo para no marco de 1.000). A grade usa as fotos oficiais das 4 estampas. A foto de perfil é o símbolo bone em fundo preto: confira se é igual à do perfil.
+Som: trilha_v2 (piano e cello) começando em 1,9 s, para o "1.000" cair no acorde mais forte, mais sopro, whoosh, encaixe do post, giro do contador, impacto e brilho.
+Versão sem trilha (só os efeitos): RUAH_1000_seguidores_v3_instagram_sem_trilha.mp4.
+Fonte: ruah/src/reels/mil_insta/ (Remotion; `npm i` e `npm run render`).
+
+## v2: RUAH_1000_seguidores_v2.mp4 (29 s)
 A v1 em motion foi reprovada ("horrível": cara de motion barato, usar filmagem real, trilha e som ruins).
 A v2 é um filme de bastidor com filmagem real 4K a 120 fps em câmera lenta:
 1. Os transfers de DTF na mesa.
