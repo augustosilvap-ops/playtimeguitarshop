@@ -1,0 +1,247 @@
+<title>RUAH Loja Modelos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: premium streetwear, contido e editorial
+   IDEA a loja se comporta como uma vitrine de grife: a peça muda o ambiente (preta em bone, clara em preto)
+   PICTURE o modelo recortado das fotos oficiais, grande, com o nome da estampa gigante atrás
+   COLOUR preto #080808, bone #EEEAE1, linha #262524, taupe #B9A88C
+   TYPE Cinzel 900 (display) + Cormorant Garamond itálica (frases) + Lato (texto)
+   LAYOUT 3 modelos trocados pela barra de cima; cada um é home + página de produto; no celular tudo empilha */
+:root{color-scheme:light;--preto:#080808;--painel:#141414;--linha:#262524;--bone:#EEEAE1;--bone2:#E3DED3;--cinza:#9A9893;--taupe:#B9A88C;--claro:#F3EFE8;--tx:#15120F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--preto);color:var(--bone);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sw{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid var(--linha);display:flex;gap:6px;align-items:center;padding-block:8px;overflow-x:auto}
+.sw b{font:700 12px Lato;color:var(--cinza);white-space:nowrap;margin-right:6px}
+.sw a{white-space:nowrap;color:var(--bone);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--linha);border-radius:999px}
+.sw a[aria-current=true]{background:var(--bone);color:var(--preto);border-color:var(--bone)}
+.modelo[hidden]{display:none}
+.hd{display:flex;align-items:center;justify-content:space-between;padding-block:18px;position:relative;z-index:3}
+.hd img{height:22px;width:auto}
+.hd nav{display:flex;gap:22px;font-size:14px}
+.hd nav span:last-child{border:1px solid currentColor;padding:4px 12px;border-radius:999px}
+.bar{background:var(--bone);color:var(--preto);text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 12px}
+.disp{font-family:Cinzel,serif;font-weight:900;line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+.fr{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:15px;background:var(--bone);color:var(--preto)}
+.btn.esc{background:var(--preto);color:var(--bone)}
+.btn.lin{background:transparent;color:inherit;border:1px solid currentColor}
+.claro{background:var(--bone);color:var(--tx)}
+.escuro{background:var(--preto);color:var(--bone)}
+.tr{transition:background-color .6s ease,color .6s ease}
+.nota{font-size:13px;color:var(--cinza)}
+/* ---------- compra (compartilhado) ---------- */
+.buy h3{font-family:Cinzel,serif;font-size:clamp(22px,2.4vw,30px);margin:0 0 4px;line-height:1.1}
+.preco{font-size:22px;font-weight:700;margin:4px 0 2px}
+.tam{display:flex;gap:8px;margin:16px 0}
+.tam button{width:52px;height:46px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:10px}
+.tam button[aria-pressed=true]{background:currentColor}
+.tam button[aria-pressed=true] span{filter:invert(1)}
+.tam button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.buy .btn{width:100%;justify-content:center}
+.buy ul{list-style:none;padding:0;margin:18px 0 0;font-size:14px;display:grid;gap:8px}
+.buy li{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:8px}
+.fnd{margin-top:16px;border:1px solid var(--taupe);border-radius:12px;padding:12px 14px;font-size:14px}
+.fnd b{color:var(--taupe)}
+/* ---------- modelo 1 ---------- */
+.m1s{height:420svh;position:relative}
+.stage{position:sticky;top:44px;height:calc(100svh - 44px);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.stage .nome{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(64px,13vw,230px);z-index:0;padding:0 2vw;transition:color .6s}
+.stage .mod{position:absolute;left:50%;bottom:0;height:86%;transform:translateX(-50%);z-index:1}
+.stage .mod img{height:100%;width:auto;max-width:none;position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .7s ease}
+.stage .mod img.on{opacity:1}
+.stage .info{position:absolute;left:max(5vw,16px);bottom:6%;z-index:2;max-width:300px}
+.stage .info p{margin:0 0 4px}
+.stage .info .btn{margin-top:14px}
+.dots{position:absolute;right:max(5vw,16px);bottom:7%;z-index:2;display:grid;gap:10px;font-size:13px}
+.dots span{opacity:.4}.dots span.on{opacity:1;font-weight:700}
+.m1p{display:grid;grid-template-columns:1fr 1.15fr .95fr;gap:clamp(20px,3vw,48px);padding-block:clamp(36px,5vw,72px);align-items:center}
+.m1p h2{font-size:clamp(34px,4vw,56px);line-height:1.02;margin:12px 0 18px}
+.m1p .ped{position:relative;aspect-ratio:4/5;display:grid;place-items:end center}
+.m1p .ped img{max-height:100%;width:auto}
+.vira{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.vira button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font-size:14px}
+.vira button[aria-pressed=true]{background:currentColor}.vira button[aria-pressed=true] span{filter:invert(1)}
+/* ---------- modelo 2 ---------- */
+.m2h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-block:28px 22px}
+.m2h h1{font-size:clamp(40px,6vw,84px);margin:0}
+.m2h p{max-width:340px;margin:0}
+.fila{display:grid;grid-template-columns:var(--cols,1fr 1fr 1fr 1fr);transition:grid-template-columns .6s cubic-bezier(.2,.7,.2,1);height:min(78svh,760px)}
+.look{position:relative;overflow:hidden;border:0;padding:0;text-align:left;display:block;height:100%}
+.claro .mais{background:rgba(238,234,225,.92)}.escuro .mais{background:rgba(8,8,8,.86)}
+.mais{padding:14px;border-radius:14px}
+.look img{position:absolute;bottom:0;left:50%;transform:translateX(-50%) scale(.92);transform-origin:bottom center;height:88%;width:auto;max-width:none;transition:transform .6s ease,opacity .4s}
+.look[aria-pressed=true] img{transform:translateX(-50%) scale(1)}
+.look .cap{position:absolute;top:18px;left:18px;right:18px;z-index:2;font-size:13px}
+.look .cap b{display:block;font-family:Cinzel,serif;font-size:clamp(16px,1.6vw,22px);line-height:1.1}
+.look .mais{position:absolute;right:18px;bottom:18px;z-index:2;opacity:0;transform:translateY(8px);transition:.4s;width:min(270px,80%)}
+.look[aria-pressed=true] .mais{opacity:1;transform:none}
+.mais .btn{width:100%;justify-content:center;margin-top:8px}
+.m2p{display:grid;grid-template-columns:.9fr 1.3fr .8fr;gap:clamp(20px,3vw,40px);padding-block:clamp(36px,5vw,64px);align-items:center}
+.m2p .gr{font-size:clamp(46px,6vw,96px);margin:0}
+.palco{aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+.palco img{max-height:100%;width:auto;filter:drop-shadow(0 28px 22px rgba(0,0,0,.18))}
+.palco img.foto{border-radius:14px;filter:none;max-height:92%}
+.thumbs{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.thumbs button{width:62px;height:78px;padding:0;border:1px solid transparent;border-radius:10px;overflow:hidden;background:var(--bone2)}
+.thumbs button[aria-pressed=true]{border-color:currentColor}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+/* ---------- modelo 3 ---------- */
+.m3h{position:relative;min-height:min(92svh,900px);display:grid;align-content:start;overflow:hidden}
+.m3h .nome{position:absolute;left:0;right:0;top:12%;text-align:center;font-size:clamp(56px,13.5vw,230px);color:var(--bone);z-index:0}
+.m3h .mod{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:82%;z-index:1}
+.m3h .mod img{height:100%;width:auto}
+.m3h .cta{position:absolute;z-index:2;left:max(5vw,16px);bottom:8%;max-width:330px}
+.m3h .cta p{font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0 0 18px}
+.m3h .lado{position:absolute;z-index:2;right:max(5vw,16px);bottom:8%;text-align:right;font-size:14px}
+.m3p{display:grid;grid-template-columns:1fr 1.1fr .9fr;gap:clamp(20px,3vw,44px);padding-block:clamp(40px,5vw,72px);align-items:end}
+.m3p .gr{font-size:clamp(44px,5.4vw,88px);margin:0 0 18px}
+.m3p .ped{aspect-ratio:4/5;display:grid;place-items:end center}
+.m3p .ped img{max-height:100%;width:auto}
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ig img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.igt{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:48px 18px}
+.igt h2{margin:0;font-size:clamp(30px,3.6vw,48px)}
+.fb{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-block:56px;border-top:1px solid var(--linha)}
+.fb h2{font-size:clamp(30px,3.6vw,52px);margin:0}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding-block:40px;border-top:1px solid var(--linha);font-size:14px;color:var(--cinza)}
+.ft b{color:var(--bone);display:block;margin-bottom:6px}
+.amostra{font-size:13px;color:var(--cinza);padding-block:10px;border-bottom:1px solid var(--linha)}
+@media(max-width:760px){
+ .hd nav span:not(:last-child){display:none}
+ .stage .mod{height:64%}
+ .stage .nome{align-items:start;padding-top:14svh;font-size:clamp(52px,17vw,120px)}
+ .stage .info{bottom:3%;right:max(5vw,16px);max-width:none;display:flex;justify-content:space-between;align-items:end;gap:12px}
+ .stage .info .btn{margin:0;padding:12px 18px}
+ .dots{top:74px;bottom:auto;grid-auto-flow:column;gap:12px}
+ .m1p,.m2p,.m3p{grid-template-columns:1fr}
+ .m1p .ped{order:-1}
+ .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:72svh}
+ .look{flex:0 0 78vw;scroll-snap-align:center}
+ .look .mais{opacity:1;transform:none;left:18px;right:18px;width:auto}
+ .m3h{min-height:86svh}.m3h .nome{top:8%}.m3h .mod{height:66%}
+ .m3h .cta{bottom:4%;right:max(5vw,16px);max-width:none;background:color-mix(in srgb,var(--preto) 70%,transparent);padding:14px;border-radius:14px}
+ .m3h .lado{display:none}
+ .ig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fb{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="sw gut" role="navigation" aria-label="Modelos"><b>RUAH · repaginação</b>
+ <a href="#modelo-1" data-m="1">1 · Sopro</a><a href="#modelo-2" data-m="2">2 · Vitrine de looks</a><a href="#modelo-3" data-m="3">3 · Revista + rua</a></div>
+
+<!-- ================= MODELO 1 ================= -->
+<section class="modelo" id="m1">
+ <div class="bar">COLEÇÃO 001 DISPONÍVEL · FRETE GRÁTIS A PARTIR DE R$ 250* · FOUNDERS · 28 VAGAS</div>
+ <div class="m1s">
+  <div class="stage tr claro" id="st">
+   <header class="hd gut"><img id="stLogo" src="img/logo-preto.png" alt="RUAH"><nav><span>Coleção</span><span>Founders</span><span>Trocas</span><span>Sacola (0)</span></nav></header>
+   <div class="nome disp" id="stNome"></div>
+   <div class="mod" id="stMod"></div>
+   <div class="info"><div><p class="nota" id="stCor"></p><p class="fr" style="font-size:24px;line-height:1.1" id="stTit"></p><p><b>R$ 149,90</b></p></div><button class="btn esc" id="stBtn" onclick="document.getElementById('p1').scrollIntoView({behavior:'smooth'})">Ver a peça →</button></div>
+   <div class="dots" id="stDots"></div>
+  </div>
+ </div>
+ <div class="m1p gut tr claro" id="p1"></div>
+</section>
+
+<!-- ================= MODELO 2 ================= -->
+<section class="modelo" id="m2" hidden>
+ <div class="bar">COLEÇÃO 001 DISPONÍVEL · PIX OU CARTÃO EM ATÉ 12X · WE CARRY THE SPIRIT.</div>
+ <header class="hd gut"><img src="img/logo-bone.png" alt="RUAH"><nav><span>Coleção</span><span>Founders</span><span>Trocas</span><span>Sacola (0)</span></nav></header>
+ <div class="m2h gut"><h1 class="disp">Escolha a sua.</h1><p class="fr" style="font-size:22px;line-height:1.2">Quatro estampas. Cada uma carrega uma mensagem. Toque em uma para ver de perto.</p></div>
+ <div class="fila" id="fila2"></div>
+ <div class="m2p gut claro" id="p2"></div>
+</section>
+
+<!-- ================= MODELO 3 ================= -->
+<section class="modelo" id="m3" hidden>
+ <div class="bar">COLEÇÃO 001 DISPONÍVEL · FRETE GRÁTIS A PARTIR DE R$ 250* · FOUNDERS · 28 VAGAS</div>
+ <div class="m3h escuro">
+  <header class="hd gut"><img src="img/logo-bone.png" alt="RUAH"><nav><span>Coleção</span><span>Founders</span><span>Trocas</span><span>Sacola (0)</span></nav></header>
+  <div class="nome disp">We carry<br>the spirit.</div>
+  <div class="mod"><img src="img/02_1.webp" alt="Modelo vestindo a camiseta WE CARRY THE SPIRIT off-white"></div>
+  <div class="cta"><p class="fr">Não é sobre o que vestimos. É sobre o que carregamos.</p><button class="btn" onclick="document.getElementById('fila3').scrollIntoView({behavior:'smooth'})">Ver a coleção →</button></div>
+  <div class="lado">Coleção 001 · CARRY<br>R$ 149,90</div>
+ </div>
+ <div class="m2h gut"><h2 class="disp" style="font-size:clamp(34px,4.6vw,64px);margin:0">Escolha a sua.</h2><p class="fr" style="font-size:20px;line-height:1.2">Toque em uma peça para ver de perto.</p></div>
+ <div class="fila" id="fila3"></div>
+ <div class="m3p gut claro" id="p3"></div>
+ <div class="gut"><div class="igt"><h2 class="disp">@ruahwear_</h2><span class="nota">Galeria do Instagram (no tema real, com as fotos do perfil)</span></div>
+  <div class="ig" id="ig"></div>
+  <div class="fb"><div><p class="nota" style="color:var(--taupe)">Founders Club</p><h2 class="disp">Os 30 primeiros.</h2></div><div><p>Quem chega primeiro entra no grupo dos Founders no WhatsApp e recebe acesso antecipado aos próximos drops.</p><button class="btn">Garantir a minha · restam 28</button></div></div>
+ </div>
+</section>
+
+<footer class="gut"><div class="ft"><div><b>RUAH</b>Curitiba/PR · envio para todo o Brasil</div><div><b>Atendimento</b>contato@useruah.com<br>WhatsApp (41) 98861-1035</div><div><b>Trocas</b>1ª troca de tamanho grátis em até 7 dias após o recebimento</div><div><b>Pagamento</b>Pix ou cartão em até 12x</div></div>
+<p class="amostra">Protótipo de visual. Fotos oficiais da Coleção 001; textos e preços da loja atual. A versão final sobe como tema não publicado.</p></footer>
+
+<script>
+{
+const P=[
+ {id:'01',nome:'RUACH',cor:'Preta',clara:false,v:'Origem.'},
+ {id:'02',nome:'WE CARRY THE SPIRIT',cor:'Off-white',clara:true,v:'Identidade.'},
+ {id:'03',nome:'INVISÍVEL MOVE',cor:'Preta',clara:false,v:'Convicção.'},
+ {id:'04',nome:'WHAT DO YOU CARRY?',cor:'Branca',clara:true,v:'Convite.'}];
+const fundo=p=>p.clara?'escuro':'claro';
+const CL=['Camiseta oversized, 100% algodão, feita no Brasil','Estampa grande nas costas em DTF; RUAH com o sopro no peito','Gola canelada e etiqueta estampada que não coça','Versículo por dentro da peça, diferente em cada estampa'];
+const compra=p=>`<div class="buy"><p class="nota">Coleção 001 · ${p.cor}</p><h3>${p.nome}</h3><p class="preco">R$ 149,90</p><p class="nota" style="margin:0">Pix ou cartão em até 12x</p>
+ <div class="tam" role="group" aria-label="Tamanho"><button disabled title="Esgotado"><span>P</span></button><button aria-pressed="true"><span>M</span></button><button aria-pressed="false"><span>G</span></button><button aria-pressed="false"><span>GG</span></button></div>
+ <button class="btn ${p.clara?'':'esc'}">Adicionar à sacola</button>
+ <ul><li>Frete grátis acima de R$ 250 (Sul, Sudeste e Centro-Oeste) ou R$ 380 (Norte e Nordeste)</li><li>Retirada grátis em Curitiba</li><li>1ª troca de tamanho grátis em até 7 dias</li></ul>
+ <div class="fnd"><b>Founders · restam 28 vagas.</b> Os 30 primeiros entram no grupo no WhatsApp.</div></div>`;
+const tam=root=>root.querySelectorAll('.tam button:not(:disabled)').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button:not(:disabled)').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+const $=id=>document.getElementById(id);
+
+/* modelo 1: palco que troca a peça e o fundo */
+const st=$('st');
+$('stMod').innerHTML=P.map((p,i)=>`<img src="img/${p.id}_1.webp" alt="Modelo vestindo a camiseta ${p.nome}" class="${i?'':'on'}">`).join('');
+$('stDots').innerHTML=P.map((p,i)=>`<span>${String(i+1).padStart(2,'0')}</span>`).join('');
+let cur=-1;
+const m1=i=>{if(i===cur)return;cur=i;const p=P[i];
+ st.className='stage tr '+fundo(p);$('stLogo').src=p.clara?'img/logo-bone.png':'img/logo-preto.png';
+ $('stNome').innerHTML=p.nome.replace(' THE ',' THE<br>').replace(' DO ',' DO<br>').replace('INVISÍVEL ','INVISÍVEL<br>');
+ $('stNome').style.color=p.clara?'#EEEAE1':'#15120F';
+ $('stTit').textContent=p.v;$('stCor').textContent=p.cor+' · 0'+(i+1)+' de 04';
+ $('stBtn').className='btn '+(p.clara?'':'esc');
+ [...$('stMod').children].forEach((im,k)=>im.classList.toggle('on',k===i));
+ [...$('stDots').children].forEach((d,k)=>d.classList.toggle('on',k===i));
+ pdp1(i);};
+const sc=document.querySelector('.m1s');
+const onScroll=()=>{const r=sc.getBoundingClientRect(),tot=sc.offsetHeight-innerHeight;const f=Math.min(.999,Math.max(0,-r.top/Math.max(1,tot)));m1(Math.floor(f*P.length));};
+addEventListener('scroll',onScroll,{passive:true});
+function pdp1(i){const p=P[i],el=$('p1');el.className='m1p gut tr '+fundo(p);
+ el.innerHTML=`<div><p class="nota">Página do produto</p><h2 class="fr">Não é sobre o que vestimos. É sobre o que carregamos.</h2><ul style="padding-left:18px;margin:0;display:grid;gap:6px">${CL.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+ <div><div class="ped"><img id="p1img" src="img/${p.id}_1.webp" alt="${p.nome} de frente"></div><div class="vira" role="group" aria-label="Lado"><button aria-pressed="true" data-l="1"><span>Frente</span></button><button aria-pressed="false" data-l="2"><span>Costas</span></button></div></div>${compra(p)}`;
+ el.querySelectorAll('.vira button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.vira button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('p1img').src=`img/${p.id}_${b.dataset.l}.webp`;$('p1img').alt=p.nome+(b.dataset.l==='1'?' de frente':' de costas');});
+ tam(el);}
+
+/* modelos 2 e 3: vitrine de looks */
+function fila(id,pdp){const f=$(id);
+ f.innerHTML=P.map((p,i)=>`<button class="look ${fundo(p)}" aria-pressed="false" data-i="${i}"><span class="cap"><b>${p.nome}</b>${p.cor} · R$ 149,90</span><img src="img/${p.id}_1.webp" alt="Modelo vestindo ${p.nome}"><span class="mais"><span class="fr" style="font-size:20px;display:block">${p.v} Estampa nas costas, sopro no peito.</span><span class="btn ${p.clara?'':'esc'}">Ver detalhes e comprar →</span></span></button>`).join('');
+ const pick=i=>{f.classList.add('sel');f.querySelectorAll('.look').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));f.style.setProperty('--cols',P.map((_,k)=>k===i?'2.2fr':'.8fr').join(' '));pdp(i);};
+ f.querySelectorAll('.look').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(id==='fila2'?0:1);}
+function pdp2(i){const p=P[i],el=$('p2');const L=[['1','Frente'],['2','Costas'],['3','Mockup frente'],['4','Mockup costas'],['5','Detalhe']];
+ el.innerHTML=`<div><p class="nota">Página do produto</p><h2 class="disp gr">${p.nome.replace(' THE ',' THE<br>').replace(' DO ',' DO<br>')}</h2><p class="fr" style="font-size:22px;line-height:1.2;margin:14px 0 0">${p.v} Camiseta oversized, 100% algodão, feita no Brasil.</p></div>
+ <div><div class="palco"><img id="p2img" src="img/${p.id}_1.webp" alt="${p.nome} de frente"></div><div class="thumbs">${L.map((l,k)=>`<button aria-pressed="${!k}" data-l="${l[0]}" aria-label="${l[1]}"><img src="img/${p.id}_${l[0]}.webp" alt=""></button>`).join('')}</div></div>${compra(p)}`;
+ el.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const im=$('p2img');im.src=`img/${p.id}_${b.dataset.l}.webp`;im.className=+b.dataset.l>2?'foto':'';im.alt=p.nome+' · '+b.getAttribute('aria-label');});
+ tam(el);}
+function pdp3(i){const p=P[i],el=$('p3');el.className='m3p gut '+fundo(p);
+ el.innerHTML=`<div><p class="nota">Página do produto</p><h2 class="disp gr">${p.v}</h2><p>Camiseta oversized, 100% algodão, feita no Brasil. Estampa grande nas costas em DTF e RUAH com o sopro no peito. Gola canelada, etiqueta estampada que não coça e um versículo por dentro, diferente em cada estampa.</p></div>
+ <div class="ped"><img src="img/${p.id}_2.webp" alt="${p.nome} de costas"></div>${compra(p)}`;tam(el);}
+fila('fila2',pdp2);fila('fila3',pdp3);
+$('ig').innerHTML=['01_5','02_4','03_2','04_5','01_4','03_5'].map(n=>`<img src="img/${n}.webp" alt="" loading="lazy">`).join('');
+
+/* troca de modelo pelo endereço */
+const show=()=>{const m=(location.hash.match(/modelo-(\d)/)||[])[1]||'1';
+ ['1','2','3'].forEach(k=>{$('m'+k).hidden=k!==m;document.querySelector(`.sw a[data-m="${k}"]`).setAttribute('aria-current',k===m);});
+ if(m==='1'){cur=-1;onScroll();}};
+addEventListener('hashchange',()=>{show();scrollTo(0,0);});show();
+}
+</script>
