@@ -1,9 +1,9 @@
 import React from 'react';
 import {
-  AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame,
 } from 'remotion';
 
-// RUAH · 1.000 seguidores — v4 (03/12).
+// RUAH · 1.000 seguidores — v9 (03/12): sem celular e sem vídeos reais; o feed vira motion.
 // 1) o sopro (símbolo) em close macro no escuro → 2) o celular sobe e o sopro vira a foto de perfil →
 // 3) seguidores e posts sobem enquanto o feed se monta → 4) mergulho num post: um quadro de adoração que
 // vira o vídeo → 5) tela escura com o vídeo ao fundo e as mensagens → 6) agradecimento a quem segue.
@@ -29,10 +29,10 @@ const T1 = 418, T2 = 482, T3 = 569, END = 690;
 // ---------- feed (3 primeiros = posts fixados reais; o 5º é o quadro de adoração) ----------
 const FEED = [
   'feed/real1.jpg', 'feed/real2.jpg', 'feed/real3.jpg',
-  'feed/v_manifesto.jpg', 'feed/adoracao_tile.jpg', 'feed/v_cristao.jpg',
+  'feed/v_manifesto.jpg', 'img/01_1_modelo_frente.jpg', 'feed/v_cristao.jpg',
   'feed/v_reacoes.jpg', 'feed/v_anatomia.jpg', 'img/03_4_mockup_costas.jpg',
 ];
-const REEL = [false, false, false, true, true, true, true, true, false];
+const REEL = [false, false, false, true, false, true, true, true, false];
 const GRID_TOP = 1629, GAP = 3, TW = (SW - 2 * GAP) / 3, TH = TW * (4 / 3);
 const tileXY = (i: number) => ({ x: (i % 3) * (TW + GAP), y: GRID_TOP + Math.floor(i / 3) * (TH + GAP) });
 const DIVE_TILE = 4;
@@ -198,22 +198,6 @@ const Profile: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const Phone: React.FC<{ f: number }> = ({ f }) => (
-  <div style={{
-    position: 'absolute', left: -SW / 2 - BZ, top: -SH / 2 - BZ, width: SW + 2 * BZ, height: SH + 2 * BZ, borderRadius: 222,
-    background: 'linear-gradient(140deg,#6b6b70 0%,#2a2a2d 18%,#141416 50%,#2c2c30 82%,#5c5c61 100%)',
-    boxShadow: 'inset 0 0 0 4px #8a8a90, inset 0 0 0 11px #0a0a0b, 0 0 120px rgba(238,234,225,0.05)',
-  }}>
-    {[[-9, 560, 150], [-9, 770, 240], [-9, 1050, 240], [SW + 2 * BZ - 5, 870, 360]].map(([x, y, h], i) => (
-      <div key={i} style={{ position: 'absolute', left: x, top: y, width: 14, height: h, borderRadius: 8, background: 'linear-gradient(90deg,#3a3a3e,#77777c)' }} />
-    ))}
-    <div style={{ position: 'absolute', left: BZ, top: BZ, width: SW, height: SH, borderRadius: 178, overflow: 'hidden', background: '#fff' }}>
-      <Profile f={f} />
-      <div style={{ position: 'absolute', top: 38, left: SW / 2 - 190, width: 380, height: 112, borderRadius: 60, background: '#000' }} />
-    </div>
-  </div>
-);
-
 const Fonts = () => (
   <style>{`
     @font-face{font-family:Inter;src:url(${sf('fonts/Inter-Regular.otf')});font-weight:300 400}
@@ -235,11 +219,6 @@ const Backdrop: React.FC<{ f: number; spot: number }> = ({ f, spot }) => (
       <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={7} /><feColorMatrix type="saturate" values="0" /></filter>
       <rect width="100%" height="100%" filter="url(#g)" />
     </svg>
-    {/* marca d'água gigante RUAH, em leve deriva */}
-    <Img src={sf('img/logo-bone.png')} style={{
-      position: 'absolute', left: '50%', top: 560, width: 1500, objectFit: 'contain', opacity: 0.06 * spot,
-      transform: `translateX(calc(-50% + ${kf(f, [[0, 60], [DIVE1, -60]], Easing.linear)}px))`,
-    }} />
     {/* fachos de luz vindos do alto */}
     {[[-14, 0.10], [14, 0.07]].map(([r, o], i) => (
       <div key={i} style={{
@@ -270,13 +249,13 @@ const Kin: React.FC<{ f: number; a: number; b: number; lines: string[][]; st?: n
             const t0 = a + n++ * st;
             const k = kf(f, [[t0, 0], [t0 + 14, 1]], out);
             const isBig = big.includes(w);
-            const pop = isBig ? kf(f, [[t0 + 8, 1.22], [t0 + 22, 1]], out) : 1;
+            const pop = 1;
             return (
-              <span key={w + li} style={{ display: 'inline-block', overflow: 'hidden', padding: '0.06em 0.02em', lineHeight: 1.05 }}>
+              <span key={w + li} style={{ display: 'inline-block', overflow: 'hidden', padding: '0.06em 0.3em', margin: '0 -0.3em', lineHeight: 1.05 }}>
                 <span style={{
                   display: 'inline-block', transform: `translateY(${(1 - k) * 110}%) rotate(${(1 - k) * 6}deg) scale(${pop})`,
-                  letterSpacing: isBig ? `${0.02 + 0.12 * (1 - kf(f, [[t0, 0], [t0 + 30, 1]], out))}em` : undefined,
-                  fontSize: isBig ? '1.12em' : undefined, color: isBig ? '#FFFFFF' : undefined,
+                  letterSpacing: isBig ? `${0.01 + 0.03 * (1 - kf(f, [[t0, 0], [t0 + 30, 1]], out))}em` : undefined,
+                  fontSize: isBig ? '1em' : undefined, color: isBig ? '#FFFFFF' : undefined,
                   textShadow: isBig ? `0 0 ${40 * (1 - k * 0.6)}px rgba(255,255,255,0.35)` : undefined,
                 }}>{w}</span>
               </span>
@@ -298,39 +277,68 @@ const Spell: React.FC<{ f: number; a: number; text: string; st?: number; style?:
   </div>
 );
 
-const CLIPS: { src: string; from: number; to: number; skip?: number }[] = [
-  { src: 'vid/adoracao1.mp4', from: DIVE1 - 8, to: 548 },
-  { src: 'vid/adoracao2.mp4', from: 540, to: 640 },
-  { src: 'vid/adoracao3.mp4', from: 632, to: DUR },
+// ---------- parede de posts: o feed vira o fundo em movimento ----------
+const WALL = [
+  'feed/real1.jpg', 'img/01_1_modelo_frente.jpg', 'feed/v_manifesto.jpg', 'feed/real2.jpg', 'img/03_1_modelo_frente.jpg',
+  'feed/v_cristao.jpg', 'feed/real3.jpg', 'feed/v_manifesto.jpg', 'feed/v_reacoes.jpg', 'feed/v_anatomia.jpg',
+  'img/03_4_mockup_costas.jpg', 'img/01_5_detalhe.jpg',
 ];
+const WW = 500, WH = WW * (4 / 3), WG = 18;
+const Wall: React.FC<{ f: number }> = ({ f }) => {
+  const t = Math.max(0, f - DIVE1);
+  return (
+    <AbsoluteFill style={{ background: BLACK }}>
+      {[-2, -1, 0, 1, 2].map((c) => {
+        const dir = c % 2 === 0 ? -1 : 1;
+        const off = dir * t * 1.6 + (c === 0 ? 0 : c * 140);
+        return [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((r) => {
+          const span = WH + WG;
+          let y = r * span + off;
+          y = ((y + span * 5.5) % (span * 11) + span * 11) % (span * 11) - span * 5.5;
+          const src = c === 0 && r === 0 ? FEED[DIVE_TILE] : WALL[(((r + 11) * 7 + (c + 5) * 3) % WALL.length)];
+          return (
+            <div key={`${c}_${r}`} style={{ position: 'absolute', left: 540 + c * (WW + WG) - WW / 2, top: 960 + y - WH / 2, width: WW, height: WH, overflow: 'hidden', borderRadius: 6 }}>
+              <Img src={sf(src)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </div>
+          );
+        });
+      })}
+    </AbsoluteFill>
+  );
+};
 
 export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
   const f = useCurrentFrame();
+  const Z0 = 1080 / SW; // perfil ocupando a largura da tela
 
-  // câmera: escala e ponto de foco (coordenadas locais do celular)
-  const s = kf(f, [[0, 0.58], [150, 0.58], [200, 0.66], [290, 0.66], [312, 0.95], [DIVE0, 0.95], [DIVE1, 3.5]]);
-  const cx = kf(f, [[0, 0], [150, 0], [200, 0], [290, 0], [312, STATS.x], [DIVE0, STATS.x], [DIVE1, DT.x]]);
-  const cy = kf(f, [[0, 0], [150, 0], [200, -120], [290, -120], [312, STATS.y], [DIVE0, STATS.y], [DIVE1, DT.y]]);
-  const rx = kf(f, [[0, 14], [150, 8], [200, 4], [290, 4], [312, 2], [DIVE0, 2], [DIVE1, 0]]);
-  const ry = kf(f, [[0, -18], [150, -10], [200, -6], [290, -6], [312, -2], [DIVE0, -2], [DIVE1, 0]]);
-  const phoneY = kf(f, [[0, 3600], [55, 3600], [140, 0]], out);
+  // câmera 2D sobre a tela do perfil (ponto focal em coordenadas do perfil + zoom)
+  const DTY = tileXY(DIVE_TILE).y + TH / 2, DTX = tileXY(DIVE_TILE).x + TW / 2;
+  const zc = kf(f, [[LAND - 10, 1.6], [LAND, 1.6], [215, 1.0], [HIT - 20, 1.0], [HIT + 20, Z0], [DIVE0, Z0], [DIVE1, 3.6]]);
+  const px = kf(f, [[LAND, 172], [215, SW / 2], [HIT + 20, SW / 2], [DIVE0, SW / 2], [DIVE1, DTX]]);
+  const py = kf(f, [[LAND, 546], [215, 700], [HIT - 20, 900], [HIT + 20, SH - 960 / Z0], [DIVE0, SH - 960 / Z0 - 30], [DIVE1, DTY]]);
+  const reveal = kf(f, [[LAND - 2, 0], [LAND + 26, 1]], Easing.bezier(0.5, 0, 0.2, 1)); // círculo que abre a partir do avatar
+  const avS = { x: 540 + (172 - px) * zc, y: 960 + (546 - py) * zc };
 
-  // o sopro: close macro → flutua → voa até a foto de perfil
+  // o sopro: close macro no escuro → voa e vira a foto de perfil (pousa no centro da tela)
   const SZ = 520;
   const fly = kf(f, [[95, 0], [LAND, 1]], Easing.bezier(0.6, 0, 0.25, 1));
-  const sx = interpolate(fly, [0, 1], [0, AV.x]);
-  const sy = interpolate(fly, [0, 1], [kf(f, [[0, -40], [90, -260]]), AV.y]);
-  const sz = interpolate(fly, [0, 1], [kf(f, [[0, 1500], [80, 900]]), 3]);
-  const ss = interpolate(fly, [0, 1], [kf(f, [[0, 2.6], [80, 1.25]]), (AV.d * 0.62) / SZ]);
+  const sx = interpolate(fly, [0, 1], [0, 0]);
+  const sy = interpolate(fly, [0, 1], [kf(f, [[0, -40], [90, -120]]), 0]);
+  const sz = interpolate(fly, [0, 1], [kf(f, [[0, 1500], [80, 900]]), 0]);
+  const ss = interpolate(fly, [0, 1], [kf(f, [[0, 2.6], [80, 1.25]]), (AV.d * 0.62 * 1.6) / SZ]);
   const bob = (1 - fly) * kf(f, [[0, 0], [60, 1]]);
   const srx = interpolate(fly, [0, 1], [kf(f, [[0, 24], [80, -6]]), 0]) + Math.sin(f / 18) * 4 * bob;
   const sry = interpolate(fly, [0, 1], [kf(f, [[0, -52], [80, 16]]), 0]) + Math.cos(f / 22) * 6 * bob;
   const sop = kf(f, [[0, 0], [14, 1]]);
-
-  const phoneOp = kf(f, [[DIVE1 + 2, 1], [DIVE1 + 12, 0]]);
-  const vidIn = kf(f, [[DIVE1 - 10, 0], [DIVE1 + 2, 1]]);
-  const dark = kf(f, [[DIVE1 + 2, 0], [T1, 0.55], [END - 10, 0.55], [END + 20, 0.72]]);
   const spot = kf(f, [[0, 0.35], [140, 1]]);
+
+  // a parede de posts: nasce do post em que mergulhamos e recua
+  const wallOp = kf(f, [[DIVE1 - 6, 0], [DIVE1 + 2, 1]]);
+  const wallS = kf(f, [[DIVE1, (TW * 3.6) / WW], [T1 + 10, 1.0], [DUR, 0.92]], Easing.bezier(0.3, 0, 0.1, 1));
+  const wallR = kf(f, [[DIVE1, 0], [T1 + 10, -7]], Easing.bezier(0.3, 0, 0.1, 1));
+  const pulse = kf(f, [[T3, 1.05], [T3 + 20, 1]], out);
+  const dark = kf(f, [[DIVE1 + 2, 0], [T1, 0.72], [END - 10, 0.74], [END + 20, 0.84]]);
+  const wallBlur = kf(f, [[END - 10, 0], [END + 20, 5]]);
 
   // contagem final 0 → 1.059 no golpe da trilha
   const cnt = Math.round(kf(f, [[T3 - 14, 0], [T3, 1059]], Easing.bezier(0.2, 0, 0.1, 1)));
@@ -339,43 +347,36 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
   return (
     <AbsoluteFill style={{ background: BLACK }}>
       <Fonts />
-      <AbsoluteFill style={{ opacity: phoneOp }}><Backdrop f={f} spot={spot} /></AbsoluteFill>
+      {f < LAND + 30 && <Backdrop f={f} spot={spot} />}
 
-      {/* palco 3D */}
-      <AbsoluteFill style={{ opacity: phoneOp }}>
-        <div style={{ position: 'absolute', inset: 0, perspective: 3200, perspectiveOrigin: '50% 45%' }}>
-          <div style={{
-            position: 'absolute', left: 540, top: 960, transformStyle: 'preserve-3d',
-            transform: `translate(${-cx * s}px, ${-cy * s}px) scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg)`,
-          }}>
-            <div style={{ position: 'absolute', transformStyle: 'preserve-3d', transform: `translateY(${phoneY}px)` }}>
-              <Phone f={f} />
-            </div>
-            {f < LAND && (
-              <div style={{ position: 'absolute', transformStyle: 'preserve-3d', opacity: sop, transform: `translate3d(${sx}px, ${sy}px, ${sz}px) rotateX(${srx}deg) rotateY(${sry}deg) scale(${ss})` }}>
-                <Sopro size={SZ} />
-              </div>
-            )}
+      {/* a tela do perfil, em tela cheia, sem celular */}
+      {f >= LAND - 2 && f < DIVE1 + 4 && (
+        <AbsoluteFill style={{ clipPath: reveal < 1 ? `circle(${reveal * 2400}px at ${avS.x}px ${avS.y}px)` : undefined }}>
+          <div style={{ position: 'absolute', left: 0, top: 0, width: SW, height: SH, transformOrigin: '0 0', transform: `translate(${540 - px * zc}px, ${960 - py * zc}px) scale(${zc})` }}>
+            <Profile f={f} />
           </div>
-        </div>
-      </AbsoluteFill>
+        </AbsoluteFill>
+      )}
 
-      {/* o vídeo de adoração ao fundo */}
-      <AbsoluteFill style={{ opacity: vidIn }}>
-        {CLIPS.map((c, i) => {
-          const k = kf(f, [[c.from, 0], [c.from + 10, 1], [c.to - 8, 1], [c.to, i === CLIPS.length - 1 ? 1 : 0]]);
-          return (
-            <Sequence key={i} from={c.from} durationInFrames={c.to - c.from}>
-              <AbsoluteFill style={{ opacity: i === 0 ? 1 : k, transform: `scale(${kf(f, [[c.from, 1.0], [c.to, 1.08]], Easing.linear)})` }}>
-                <OffthreadVideo src={sf(c.src)} startFrom={c.skip ?? 0} muted style={{ width: '100%', height: '100%', objectFit: 'cover'}} />
-              </AbsoluteFill>
-            </Sequence>
-          );
-        })}
-        <AbsoluteFill style={{ background: `rgba(8,8,8,${dark})` }} />
-        <AbsoluteFill style={{ background: 'radial-gradient(90% 70% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.65) 100%)' }} />
-      </AbsoluteFill>
+      {/* o sopro */}
+      {f < LAND + 2 && (
+        <AbsoluteFill style={{ perspective: 3200 }}>
+          <div style={{ position: 'absolute', left: 540, top: 960, transformStyle: 'preserve-3d', opacity: sop, transform: `translate3d(${sx}px, ${sy}px, ${sz}px) rotateX(${srx}deg) rotateY(${sry}deg) scale(${ss})` }}>
+            <Sopro size={SZ} />
+          </div>
+        </AbsoluteFill>
+      )}
 
+      {/* o feed vira fundo: parede de posts em movimento */}
+      {f >= DIVE1 - 6 && (
+        <AbsoluteFill style={{ opacity: wallOp }}>
+          <AbsoluteFill style={{ transform: `scale(${wallS * pulse}) rotate(${wallR}deg)`, filter: wallBlur > 0 ? `blur(${wallBlur}px)` : undefined }}>
+            <Wall f={f} />
+          </AbsoluteFill>
+          <AbsoluteFill style={{ background: `rgba(8,8,8,${dark})` }} />
+          <AbsoluteFill style={{ background: 'radial-gradient(80% 60% at 50% 48%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.8) 100%)' }} />
+        </AbsoluteFill>
+      )}
       <AbsoluteFill style={{ background: '#FFFFFF', opacity: flash, mixBlendMode: 'overlay' }} />
 
       {/* mensagens: tipografia cinética */}
@@ -383,13 +384,13 @@ export const MilInsta: React.FC<{ bgm: boolean }> = ({ bgm }) => {
         {f >= T1 && f < T2 && (
           <div style={{ position: 'absolute', top: 740, width: '100%' }}>
             <Kin f={f} a={T1} b={T2} lines={[['NÃO', 'É', 'SOBRE'], ['O', 'QUE'], ['VESTIMOS.']]} big={['VESTIMOS.']} st={5}
-              style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 84 }} />
+              style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 78 }} />
           </div>
         )}
         {f >= T2 && f < T3 && (
           <div style={{ position: 'absolute', top: 740, width: '100%' }}>
             <Kin f={f} a={T2} b={T3 - 6} lines={[['É', 'SOBRE'], ['O', 'QUE'], ['CARREGAMOS.']]} big={['CARREGAMOS.']} st={6}
-              style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 84 }} />
+              style={{ fontFamily: 'Cinzel', fontWeight: 700, fontSize: 78 }} />
           </div>
         )}
         {f >= T3 - 14 && f < END && (

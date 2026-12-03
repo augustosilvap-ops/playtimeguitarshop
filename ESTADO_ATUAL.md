@@ -11,7 +11,7 @@
   - Pendente: briefing para os influenciadores, cupom/link de cada um, Reel da campanha, desconto e barra na Shopify (como prévia), aviso aos lojistas.
   - **Atenção:** preparar estoque e produção para o pico de pedidos.
 - **Vídeo de 1.000 seguidores v2** (filmagem real): aguardando aprovação.
-- **Vídeo de 1.000 seguidores v8 (sem narração, letras animadas, fundo de estúdio)** (03/12; v4 com narração grave natural — a v5 foi reprovada): perfil real, sopro em 3D, feed, vídeo de adoração (Pexels), trilha e narração da ElevenLabs. `ruah/entregas/reels/1000_seguidores/RUAH_1000_seguidores_v6.mp4` + versão sem trilha. Fonte: `ruah/src/reels/mil_insta/`. Aguardando aprovação dos textos novos e da narração.
+- **Vídeo de 1.000 seguidores v9 (sem celular, sem vídeos reais, feed em motion)** (03/12; v4 com narração grave natural — a v5 foi reprovada): perfil real, sopro em 3D, feed, vídeo de adoração (Pexels), trilha e narração da ElevenLabs. `ruah/entregas/reels/1000_seguidores/RUAH_1000_seguidores_v6.mp4` + versão sem trilha. Fonte: `ruah/src/reels/mil_insta/`. Aguardando aprovação dos textos novos e da narração.
 - **Linha do tempo das camisetas v2:** aguardando aprovação. Duas falas de qualidade ficaram fora, à espera de aprovação: "infinitamente superior" e "gramatura alta".
 - **Anúncios:** recarregar a conta e retomar a campanha de seguidores com R$ 25–30 por dia (análise de 24/11).
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.

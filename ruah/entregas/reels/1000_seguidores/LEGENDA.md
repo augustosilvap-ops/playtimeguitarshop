@@ -1,5 +1,11 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
+## v9 (03/12/2026): sem celular e sem vídeos reais; o feed vira motion
+- O sopro pousa e a tela do perfil abre em círculo a partir da foto, em tela cheia (sem moldura de celular).
+- A câmera desce do contador de seguidores até o feed e mergulha num post (modelo de camiseta preta em fundo claro).
+- O post vira uma parede de posts da RUAH em movimento, escurecida, com as mensagens em tipografia cinética por cima.
+- Sem narração e sem vídeos de banco de imagens.
+
 ## v8 (03/12/2026): fundo de estúdio no celular e vídeos novos
 - Fundo atrás do celular: preto com textura de concreto, fachos de luz, marca RUAH em marca d'água e brilho no chão.
 - Tirados o desfoque de entrada e o filtro de cor dos vídeos.
