@@ -1,6 +1,10 @@
 # RUAH · 1.000 seguidores (03/12/2026)
 
-## v5 (03/12): RUAH_1000_seguidores_v5.mp4 (28 s)
+## v6 (03/12): RUAH_1000_seguidores_v6.mp4 (28 s)
+A narração da v5 foi reprovada ("parece algo maligno", por causa do tom rebaixado). Na v6 o tom não é alterado: voz Beto no modelo v3 da ElevenLabs, com instrução de falar sério, grave e solene, e escolhida a versão mais grave de cada fala (112 a 143 Hz). Tratamento leve: calor nos graves, compressão e ambiência curta.
+Versão sem trilha: RUAH_1000_seguidores_v6_sem_trilha.mp4.
+
+## v5 (03/12, narração reprovada): RUAH_1000_seguidores_v5.mp4 (28 s)
 É igual à v4, com a narração trocada ("queria algo mais grave e impactante"): voz Lair (ElevenLabs), mais lenta, 3 semitons abaixo, graves reforçados, compressão e eco curto de trailer. O tom médio caiu de 130 Hz (Beto) para cerca de 95 Hz.
 Versão sem trilha: RUAH_1000_seguidores_v5_sem_trilha.mp4.
 
