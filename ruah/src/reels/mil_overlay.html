@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cz;font-weight:700;src:url('../../fontes/cinzel700.ttf')}
+@font-face{font-family:CG;font-style:italic;font-weight:300;src:url('../../fontes/cg300i.ttf')}@font-face{font-family:CG;font-weight:500;src:url('../../fontes/cg500n.ttf')}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#t{position:absolute;left:90px;right:90px;top:1470px;text-align:center;font:italic 300 60px/1.2 CG;color:#F4EFE6;text-shadow:0 2px 24px rgba(0,0,0,.75)}
+#end{position:absolute;inset:0;background:rgba(6,6,6,.99);opacity:0}
+#end img{position:absolute;left:50%;top:790px;width:560px;transform:translateX(-50%)}
+#end .a{position:absolute;left:0;right:0;top:1060px;text-align:center;font:700 30px Cz;letter-spacing:.32em;color:#EEEAE1;text-transform:uppercase}
+#end .b{position:absolute;left:0;right:0;top:1130px;text-align:center;font:italic 300 36px CG;color:#B8B2A8}
+</style></head><body><div id="t"></div>
+<div id="end"><img src="../../marca/logos/logo-bone.png"><div class="a">1.000 pessoas carregando junto</div><div class="b">We carry the spirit.</div></div>
+<script>
+const TX=__TX__, END=__END__; const $=id=>document.getElementById(id), cl=x=>Math.min(1,Math.max(0,x));
+function R(t){const c=TX.find(c=>t>=c[0]&&t<c[1]); const el=$('t');
+ if(c){el.textContent=c[2]; const q=cl((t-c[0])/.6)*cl((c[1]-t)/.5); el.style.opacity=q; el.style.filter=`blur(${(1-cl((t-c[0])/.6))*8}px)`; el.style.letterSpacing=(.02-.02*cl((t-c[0])/1.6))+'em'}else el.textContent='';
+ const e=cl((t-END)/.8); $('end').style.opacity=e; const i=$('end').querySelector('img'); const q=cl((t-END-.4)/1.0); i.style.opacity=q; i.style.filter=`blur(${(1-q)*12}px)`;
+ $('end').querySelector('.a').style.opacity=cl((t-END-1.2)/.7); $('end').querySelector('.b').style.opacity=cl((t-END-1.7)/.7);}
+R(0);
+</script></body></html>
