@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;background:#0e0e0e;color:#F2ECE4;font-family:"CG",serif}
+    #abre-sim{position:absolute;left:50%;top:300px;width:74px;margin-left:-37px}
+    #abre-frase{position:absolute;left:0;right:0;top:450px;text-align:center;font-size:120px;line-height:1;font-weight:300}
+    #abre-frase em{font-style:italic}
+    #abre-rot{position:absolute;left:0;right:0;top:640px;text-align:center;font:700 28px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase;opacity:.55}
+  </style>
+  <div id="root" data-composition-id="abre" data-width="1920" data-height="1080">
+    <img id="abre-sim" class="clip" data-start="0" data-duration="2.6" src="assets/simbolo.svg" alt="">
+    <h2 id="abre-frase" class="clip" data-start="0" data-duration="2.6">Vestir é <em>declarar.</em></h2>
+    <p id="abre-rot" class="clip" data-start="0" data-duration="2.6">We carry the spirit.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#abre-sim","#abre-frase","#abre-rot"],{opacity:1},{opacity:1,duration:2.2},0)
+      .to(["#abre-sim","#abre-frase","#abre-rot"],{opacity:0,duration:.35,ease:"power2.in"},2.2);
+    window.__timelines["abre"] = tl;
+  </script>
+</template>

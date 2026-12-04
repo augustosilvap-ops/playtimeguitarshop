@@ -1,0 +1,60 @@
+<template>
+  <style>
+@font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;font-family:"CG",serif;overflow:hidden}
+    .pc{position:absolute;inset:0}
+    .pc .bg{position:absolute;inset:0}
+    .pc.bone .bg{background:#EEE8DF}.pc.black .bg{background:#0e0e0e}
+    .pc.bone{color:#0e0e0e}.pc.black{color:#F2ECE4}
+    .pc .txt{position:absolute;left:90px;right:90px;top:930px;bottom:60px;display:flex;flex-direction:column;justify-content:flex-start}
+    .pc .eb{font:700 28px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase;opacity:.6;margin-bottom:22px}
+    .pc .nm{font-size:96px;line-height:.95;font-weight:300;letter-spacing:-.01em}
+    .pc .nm em{font-style:italic}
+    .pc .sb{font-size:38px;font-style:italic;font-weight:300;margin-top:20px;opacity:.75}
+    .pc .cor{font:700 28px/1 Lato,sans-serif;letter-spacing:.36em;text-transform:uppercase;margin-top:26px;opacity:.55}
+    .pc .fr{position:absolute;left:250px;top:90px;width:580px;height:725px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+    .pc .fr img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+
+  </style>
+  <div id="root" data-composition-id="pecas" data-width="1080" data-height="1350">
+    <div id="pc-ruach" class="pc bone clip" data-start="0.0" data-duration="2.3" style="z-index:1">
+      <div class="bg"></div>
+      <div class="txt"><p class="eb" id="pc-ruach-eb">Declaração 01</p><h2 class="nm" id="pc-ruach-nm">RUACH</h2><p class="sb" id="pc-ruach-sb">Spirit / Breath / Wind</p><p class="cor" id="pc-ruach-cor">Preta</p></div>
+      <div class="fr" id="pc-ruach-fr"><img id="pc-ruach-img" src="assets/ruach.jpg" alt=""></div>
+    </div>
+    <div id="pc-wecarry" class="pc black clip" data-start="2.3" data-duration="2.3" style="z-index:2">
+      <div class="bg"></div>
+      <div class="txt"><p class="eb" id="pc-wecarry-eb">Declaração 02</p><h2 class="nm" id="pc-wecarry-nm">We Carry <em>the Spirit.</em></h2><p class="sb" id="pc-wecarry-sb">Oversized · 100% algodão</p><p class="cor" id="pc-wecarry-cor">Off-white</p></div>
+      <div class="fr" id="pc-wecarry-fr"><img id="pc-wecarry-img" src="assets/wecarry.jpg" alt=""></div>
+    </div>
+    <div id="pc-invisivel" class="pc bone clip" data-start="4.6" data-duration="2.3" style="z-index:3">
+      <div class="bg"></div>
+      <div class="txt"><p class="eb" id="pc-invisivel-eb">Declaração 03</p><h2 class="nm" id="pc-invisivel-nm">O Invisível <em>Move.</em></h2><p class="sb" id="pc-invisivel-sb">Não é sobre o que vestimos.</p><p class="cor" id="pc-invisivel-cor">Preta</p></div>
+      <div class="fr" id="pc-invisivel-fr"><img id="pc-invisivel-img" src="assets/invisivel.jpg" alt=""></div>
+    </div>
+    <div id="pc-whatdo" class="pc black clip" data-start="6.9" data-duration="2.3" style="z-index:4">
+      <div class="bg"></div>
+      <div class="txt"><p class="eb" id="pc-whatdo-eb">Declaração 04</p><h2 class="nm" id="pc-whatdo-nm">What do you <em>carry?</em></h2><p class="sb" id="pc-whatdo-sb">Feita no Brasil</p><p class="cor" id="pc-whatdo-cor">Branca</p></div>
+      <div class="fr" id="pc-whatdo-fr"><img id="pc-whatdo-img" src="assets/whatdo.jpg" alt=""></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pc-ruach",{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:0.001,ease:"power4.inOut"},0.0)
+      .fromTo("#pc-ruach-img",{scale:1.12},{scale:1.0,duration:2.3,ease:"power1.out"},0.0)
+      .fromTo(["#pc-ruach-eb","#pc-ruach-nm","#pc-ruach-sb","#pc-ruach-cor"],{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.06,ease:"power3.out"},0.15);
+    tl.fromTo("#pc-wecarry",{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:0.45,ease:"power4.inOut"},2.3)
+      .fromTo("#pc-wecarry-img",{scale:1.12},{scale:1.0,duration:2.3,ease:"power1.out"},2.3)
+      .fromTo(["#pc-wecarry-eb","#pc-wecarry-nm","#pc-wecarry-sb","#pc-wecarry-cor"],{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.06,ease:"power3.out"},2.45);
+    tl.fromTo("#pc-invisivel",{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:0.45,ease:"power4.inOut"},4.6)
+      .fromTo("#pc-invisivel-img",{scale:1.12},{scale:1.0,duration:2.3,ease:"power1.out"},4.6)
+      .fromTo(["#pc-invisivel-eb","#pc-invisivel-nm","#pc-invisivel-sb","#pc-invisivel-cor"],{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.06,ease:"power3.out"},4.75);
+    tl.fromTo("#pc-whatdo",{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:0.45,ease:"power4.inOut"},6.9)
+      .fromTo("#pc-whatdo-img",{scale:1.12},{scale:1.0,duration:2.3,ease:"power1.out"},6.9)
+      .fromTo(["#pc-whatdo-eb","#pc-whatdo-nm","#pc-whatdo-sb","#pc-whatdo-cor"],{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.06,ease:"power3.out"},7.05);
+    window.__timelines["pecas"] = tl;
+  </script>
+</template>

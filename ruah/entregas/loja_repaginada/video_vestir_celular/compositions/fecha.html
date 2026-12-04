@@ -1,0 +1,25 @@
+<template>
+  <style>
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;background:#0e0e0e;color:#F2ECE4;font-family:"CG",serif}
+    #fecha-sim{position:absolute;left:50%;top:440px;width:74px;margin-left:-37px}
+    #fecha-frase{position:absolute;left:0;right:0;top:590px;text-align:center;font-size:104px;line-height:1;font-weight:300}
+    #fecha-frase em{font-style:italic}
+    #fecha-rot{position:absolute;left:0;right:0;top:760px;text-align:center;font:700 28px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase;opacity:.55}
+  </style>
+  <div id="root" data-composition-id="fecha" data-width="1080" data-height="1350">
+    <img id="fecha-sim" class="clip" data-start="0" data-duration="2.2" src="assets/simbolo.svg" alt="">
+    <h2 id="fecha-frase" class="clip" data-start="0" data-duration="2.2">Vestir é <em>declarar.</em></h2>
+    <p id="fecha-rot" class="clip" data-start="0" data-duration="2.2">We carry the spirit.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fecha-sim",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},0.05)
+      .fromTo("#fecha-frase",{opacity:0,y:30,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},0.05)
+      .fromTo("#fecha-rot",{opacity:0},{opacity:.55,duration:.4},0.2);
+    window.__timelines["fecha"] = tl;
+  </script>
+</template>
