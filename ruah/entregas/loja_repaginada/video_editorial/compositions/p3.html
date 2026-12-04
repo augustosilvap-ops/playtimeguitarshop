@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"CG",serif}
+    .ph{position:absolute;overflow:hidden}
+    .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ey{font:700 22px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+    .mask{overflow:hidden;display:block}
+    .mask>span{display:block}
+    #root{background:#EEEAE1;color:#0E0E0E}
+    #p3-a{left:1056px;top:0;width:864px;height:1080px}
+    #p3-tx{position:absolute;left:120px;top:270px;width:806px}
+    #p3-n{margin:28px 0 0;font-weight:500;font-size:132px;line-height:.98;letter-spacing:-.01em}
+    #p3-s{margin:30px 0 0;font-style:italic;font-weight:400;font-size:46px;line-height:1.2;opacity:.85}
+    #p3-r{width:120px;height:2px;background:currentColor;opacity:.35;margin:54px 0 30px}
+    #p3-sp{opacity:.7;letter-spacing:.3em;white-space:nowrap;font-size:20px}
+  </style>
+  <div id="root" data-composition-id="p3" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="p3-a" class="clip ph" data-start="0" data-duration="2.8" ><img id="p3-ai" src="assets/03_2_costas.jpg" alt=""></div>
+    <div id="p3-tx" class="clip " data-start="0" data-duration="2.8" ><p class="ey mask"><span id="p3-e">Drop 001 · 03 / 04</span></p><h2 id="p3-n" class="mask"><span id="p3-nl">O Invisível Move.</span></h2><p id="p3-s" class="mask"><span id="p3-sl">Camiseta oversized preta</span></p><i id="p3-r" style="display:block"></i><p id="p3-sp" class="ey">Oversized · 100% algodão · Feita no Brasil</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p3-a",{clipPath:"inset(0% 0% 0% 100%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.9,ease:"expo.out"},0)
+      .fromTo("#p3-ai",{scale:1.12},{scale:1.0,duration:2.80,ease:"none"},0)
+      .fromTo("#p3-e",{yPercent:110},{yPercent:0,duration:.7,ease:"power3.out"},.25)
+      .fromTo("#p3-nl",{yPercent:105},{yPercent:0,duration:.85,ease:"power3.out"},.35)
+      .fromTo("#p3-sl",{yPercent:110},{yPercent:0,duration:.75,ease:"power3.out"},.5)
+      .fromTo("#p3-r",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:.8,ease:"power3.out"},.6)
+      .fromTo("#p3-sp",{opacity:0},{opacity:.7,duration:.6},.75);
+    window.__timelines["p3"] = tl;
+  </script>
+</template>

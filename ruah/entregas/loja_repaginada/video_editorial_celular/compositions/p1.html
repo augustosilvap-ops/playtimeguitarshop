@@ -1,0 +1,34 @@
+<template>
+  <style>
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"CG",serif}
+    .ph{position:absolute;overflow:hidden}
+    .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ey{font:700 22px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+    .mask{overflow:hidden;display:block}
+    .mask>span{display:block}
+    #root{background:#0E0E0E;color:#F2ECE4}
+    .ph{left:0;top:0;width:1080px;height:1350px}
+    #p1-c{position:absolute;left:64px;right:64px;bottom:70px;color:#F2ECE4;text-align:center}
+    #p1-n{margin:16px 0 0;font-weight:500;font-size:76px;line-height:1}
+  </style>
+  <div id="root" data-composition-id="p1" data-width="1080" data-height="1350" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="p1-1" class="clip ph" data-start="0" data-duration="0.95"><img id="p1-i1" src="assets/01_1_frente.jpg" alt=""></div>
+    <div id="p1-2" class="clip ph" data-start="0.95" data-duration="0.90"><img id="p1-i2" src="assets/01_2_costas.jpg" alt=""></div>
+    <div id="p1-3" class="clip ph" data-start="1.85" data-duration="0.95"><img id="p1-i3" src="assets/01_5_detalhe.jpg" alt=""></div>
+    <div id="p1-c" class="clip" data-start="0" data-duration="0.95"><p class="ey mask"><span id="p1-e">01 / 04</span></p><h2 id="p1-n" class="mask"><span id="p1-nl">Ruach.</span></h2></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p1-1",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.6,ease:"expo.out"},0)
+      .fromTo("#p1-i1",{scale:1.12},{scale:1.03,duration:0.95,ease:"none"},0)
+      .fromTo("#p1-i2",{scale:1.08},{scale:1.0,duration:0.90,ease:"none"},0.95)
+      .fromTo("#p1-i3",{scale:1.0},{scale:1.1,duration:0.95,ease:"none"},1.85)
+      .fromTo("#p1-e",{yPercent:110},{yPercent:0,duration:.5,ease:"power3.out"},.2)
+      .fromTo("#p1-nl",{yPercent:105},{yPercent:0,duration:.6,ease:"power3.out"},.28);
+    window.__timelines["p1"] = tl;
+  </script>
+</template>

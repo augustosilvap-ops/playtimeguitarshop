@@ -1,0 +1,29 @@
+<template>
+  <style>
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"CG",serif}
+    .ph{position:absolute;overflow:hidden}
+    .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ey{font:700 22px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+    .mask{overflow:hidden;display:block}
+    .mask>span{display:block}
+    #root{background:#0E0E0E;color:#F2ECE4}
+    #fe-s{position:absolute;left:50%;top:525px;width:90px;margin-left:-45px}
+    #fe-t{position:absolute;left:0;right:0;top:665px;text-align:center;font-weight:300;font-size:92px;line-height:1.05}
+    #fe-t em{font-style:italic;font-weight:400}
+  </style>
+  <div id="root" data-composition-id="fecha" data-width="1080" data-height="1350" data-layout-allow-overflow data-layout-allow-overlap>
+    <img id="fe-s" class="clip " data-start="0" data-duration="2.2" src="assets/simbolo.svg" alt="">
+    <h2 id="fe-t" class="clip " data-start="0" data-duration="2.2" ><span class="mask"><span id="fe-l">We carry <em>the spirit.</em></span></span></h2>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fe-s",{opacity:0,y:16},{opacity:1,y:0,duration:.8,ease:"power2.out"},.1)
+      .fromTo("#fe-l",{yPercent:105},{yPercent:0,duration:.9,ease:"power3.out"},.3)
+      .to(["#fe-s","#fe-t"],{opacity:0,duration:.5,ease:"power2.in"},1.60);
+    window.__timelines["fecha"] = tl;
+  </script>
+</template>

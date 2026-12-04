@@ -1,0 +1,37 @@
+<template>
+  <style>
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500;font-style:normal}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"CG",serif}
+    .ph{position:absolute;overflow:hidden}
+    .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ey{font:700 22px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+    .mask{overflow:hidden;display:block}
+    .mask>span{display:block}
+    #root{background:#0E0E0E;color:#F2ECE4}
+    #p2-1{left:0;top:0;width:640px;height:1080px}
+    #p2-2{left:640px;top:0;width:640px;height:1080px}
+    #p2-3{left:1280px;top:0;width:640px;height:1080px}
+    #p2-g{position:absolute;left:0;top:648px;width:640px;height:432px;background:linear-gradient(180deg,rgba(14,14,14,0),rgba(14,14,14,.72))}
+    #p2-c{position:absolute;left:56px;bottom:56px;width:540px;color:#F2ECE4}
+    #p2-n{margin:18px 0 0;font-weight:500;font-size:60px;line-height:1}
+  </style>
+  <div id="root" data-composition-id="p2" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="p2-1" class="clip ph" data-start="0" data-duration="2.8" ><img id="p2-i1" src="assets/02_1_frente.jpg" alt=""></div>
+    <div id="p2-2" class="clip ph" data-start="0" data-duration="2.8" ><img id="p2-i2" src="assets/02_2_costas.jpg" alt=""></div>
+    <div id="p2-3" class="clip ph" data-start="0" data-duration="2.8" ><img id="p2-i3" src="assets/02_5_detalhe.jpg" alt=""></div>
+    <div id="p2-g" class="clip " data-start="0" data-duration="2.8" ></div>
+    <div id="p2-c" class="clip " data-start="0" data-duration="2.8" ><p class="ey mask"><span id="p2-e">02 / 04</span></p><h2 id="p2-n" class="mask"><span id="p2-nl">We Carry The Spirit.</span></h2></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#p2-1","#p2-2","#p2-3"],{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.85,ease:"expo.out",stagger:.12},0)
+      .fromTo(["#p2-i1","#p2-i2","#p2-i3"],{scale:1.14},{scale:1.0,duration:2.80,ease:"none"},0)
+      .fromTo("#p2-g",{opacity:0},{opacity:1,duration:.6},.4)
+      .fromTo("#p2-e",{yPercent:110},{yPercent:0,duration:.6,ease:"power3.out"},.55)
+      .fromTo("#p2-nl",{yPercent:105},{yPercent:0,duration:.8,ease:"power3.out"},.65);
+    window.__timelines["p2"] = tl;
+  </script>
+</template>
