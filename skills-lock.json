@@ -63,6 +63,13 @@
       "source": "greensock/gsap-skills",
       "sourceType": "github"
     },
+    "humanizer": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
     "hyperframes": {
       "commit": "963e7921b6d771c010ab8a7ef464dbf605710630",
       "computedHash": "693cff7e8fe44361384767d47b98356daeccb48c81ee78e4c2bf30f37fe99ef5",
@@ -82,6 +89,13 @@
       "computedHash": "8d9e1402bb396199a727c7bc7507f4fdfea099d082ef0049e1a259545ce98f1f",
       "skillPath": "skills/hyperframes-registry/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "837f3a633eb52df8d0443b8b2cc67e06e8792a4d",
+      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
       "sourceType": "github"
     },
     "media-use": {
