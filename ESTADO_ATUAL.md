@@ -20,6 +20,7 @@
   - Frases de marca com cara de IA mantidas para o Augusto decidir: "Não é sobre o que vestimos...", "Não somos merch...", "Mais que roupa", "Uma coleção que nasce do que não se vê...".
   - 04/12 (pedido do Augusto): Founders removido da loja toda (faixa do topo, menu, rodapé, barra do celular, popup, seção da home, página do produto e sacola), porque mostrava poucas vendas. Home sem repetição: saíram a grade "A coleção" (a vitrine virou a âncora #colecao), as miniaturas da abertura e a seção "Não somos merch".
   - Falta: o Augusto aprovar a prévia e publicar ele mesmo.
+- **Estampas vetorizadas das pretas (04/12):** em `ruah/marca/estampas/`. As frentes (símbolo e logo oficiais) estão boas. As costas (RUACH e INVISÍVEL MOVE) ficaram ruins e NÃO servem para impressão, porque vieram da foto da mockup. Para refazer: (1) arquivo original da gráfica ou do Kittl, ou (2) foto da Shopify (1600 × 2000) com Upscayl 4x, subida no Drive.
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.
 
 ## @augustosilva.p
