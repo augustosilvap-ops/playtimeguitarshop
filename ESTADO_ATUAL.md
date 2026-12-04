@@ -18,6 +18,7 @@
   - Cards da coleção com botão de compra mais forte. Barra "Comprar" fixa agora também no computador.
   - 04/12: revisão com impeccable + UI-UX Pro Max + humanizer. Página do produto agora mostra cor, tamanho e "Comprar agora" logo abaixo do preço (aviso Founders e descrição foram para baixo do botão); botões mostram "Adicionando…"; barra Comprar fixa no computador; textos sem travessão e numeração; vitrine sem máscara radial.
   - Frases de marca com cara de IA mantidas para o Augusto decidir: "Não é sobre o que vestimos...", "Não somos merch...", "Mais que roupa", "Uma coleção que nasce do que não se vê...".
+  - 04/12 (pedido do Augusto): Founders removido da loja toda (faixa do topo, menu, rodapé, barra do celular, popup, seção da home, página do produto e sacola), porque mostrava poucas vendas. Home sem repetição: saíram a grade "A coleção" (a vitrine virou a âncora #colecao), as miniaturas da abertura e a seção "Não somos merch".
   - Falta: o Augusto aprovar a prévia e publicar ele mesmo.
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.
 
