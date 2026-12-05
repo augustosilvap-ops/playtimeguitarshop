@@ -148,12 +148,12 @@ const Footage: React.FC = () => {
   );
 };
 
-// ---------- abertura: GARIMPO DO ZOOM riscado → EVOLUIU ----------
+// ---------- abertura: GARIMPO UZUM riscado → EVOLUIU ----------
 const ColdOpen: React.FC = () => {
   const frame = useCurrentFrame();
   const v = frame / FPS;
   if (v >= INTRO + 0.12) return null;
-  const words = ['O GARIMPO', 'DO ZOOM'];
+  const words = ['GARIMPO', 'UZUM'];
   const ev = slam(frame, 1.4, 1.8);
   const sh = shake(frame, 1.4, 10, 8);
   const exit = interpolate(v, [1.92, INTRO + 0.1], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
@@ -343,7 +343,7 @@ const EndCard: React.FC = () => {
     <AbsoluteFill style={{ background: INK }}>
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', transform: `translate(${sh.x}px,${sh.y}px)` }}>
         <div style={{ fontFamily: LABEL, fontSize: 58, letterSpacing: '0.24em', color: STEEL, opacity: s1, marginBottom: 30 }}>
-          <span style={{ textDecoration: `line-through ${RED} 5px` }}>GARIMPO DO ZOOM</span>  AGORA É
+          <span style={{ textDecoration: `line-through ${RED} 5px` }}>GARIMPO UZUM</span>  AGORA É
         </div>
         <div style={{ fontFamily: DISP, fontSize: 230, lineHeight: 0.9, color: PAPER, transform: `scale(${a.scale})`, opacity: a.opacity }}>BROTHERS</div>
         <div style={{ fontFamily: DISP, fontSize: 268, lineHeight: 0.9, color: RED, transform: `scale(${b.scale})`, opacity: v >= END + 0.12 ? b.opacity : 0 }}>SUPPLY</div>
