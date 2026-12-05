@@ -112,7 +112,7 @@ body.awake .hud{opacity:1;transform:none;pointer-events:auto}
     <div class="seg" role="group" aria-label="Qual tela é esta">
       <button data-m="tela-1">Esta é a Tela 1</button>
       <button data-m="tela-2">Esta é a Tela 2</button>
-      <button data-m="lado-a-lado">As duas telas num computador só</button>
+      <button data-m="lado-a-lado">As duas lado a lado numa tela só</button>
     </div>
     <p class="how" id="how"></p>
 
@@ -138,7 +138,7 @@ const PRESETS = {
 };
 const mk = name => PRESETS[name].map(x => ({ id: x.replace('-', ''), on: x[0] !== '-' }));
 const DEF = { 1: 'Tudo, começando pela Brothers', 2: 'Tudo, começando pela RUAH' };
-const KEY = 'tvfeira-2telas-v1';
+const KEY = 'tvfeira-2telas-v2';
 const $ = id => document.getElementById(id);
 const fmt = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 
@@ -163,8 +163,8 @@ function render() {
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.mode));
   const sc = screensFor(st.mode);
   $('how').innerHTML = st.mode === 'lado-a-lado'
-    ? 'Para <b>um computador ligado nas duas TVs</b>: estenda a área de trabalho para as duas, arraste esta janela para ocupar as duas TVs e comece. A metade da esquerda é a Tela 1, a da direita é a Tela 2. O som sai só da Tela 1.'
-    : `Para <b>um aparelho em cada TV</b> (TV com navegador, notebook ou TV box): abra este mesmo link em cada uma e marque qual tela ela é. Esta aqui vai passar a fila da <b>Tela ${sc[0]}</b>. Deixe o som ligado só em uma das TVs, para os sons não se misturarem.`;
+    ? 'Divide <b>uma única tela</b> ao meio, com a Tela 1 à esquerda e a Tela 2 à direita (o som sai só da Tela 1). Serve para um monitor só ou um telão largo. <b>Para duas TVs, não use este modo:</b> use Tela 1 e Tela 2 em duas janelas, como explicado nas outras opções.'
+    : `Esta janela vai passar a fila da <b>Tela ${sc[0]}</b>.<br><b>Um computador com duas TVs:</b> 1) deixe as telas em <b>Estender</b>, não em Duplicar (no Windows: tecla Windows + P; no Mac: Ajustes › Telas, sem espelhar). 2) Abra este link em <b>duas janelas</b> do navegador e arraste uma para cada TV. 3) Numa janela marque Tela 1, na outra Tela 2, e toque em começar em cada uma: cada janela fica em tela cheia na sua própria TV.<br><b>Um aparelho por TV:</b> abra o link em cada um e marque a tela.<br>Deixe o som ligado só numa das telas; na outra, use "Começar sem som".`;
   $('cols').innerHTML = sc.map(n => {
     const q = st.q[n], on = q.filter(o => o.on);
     return `<div class="queue" data-n="${n}">
