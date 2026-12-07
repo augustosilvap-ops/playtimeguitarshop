@@ -13,8 +13,9 @@ PECAS = [  # (imagem, nome, sub, fundo, tinta)
 STEP = 2.8            # tempo de cada peça na frente
 SWAP = 0.85           # duração da troca
 D1 = STEP * 4 + 0.2   # cena do desfile
-D2 = 3.4              # fecho
-TOTAL = round(D1 + D2, 2)
+DC = 5.6              # chamada para ação (Natal na contramão)
+D2 = 2.6              # fecho
+TOTAL = round(D1 + DC + D2, 2)
 CX, CY, TW = 540, 810, 590   # centro e largura da peça da frente
 # slots: 0 frente, 1 direita, 2 fundo, 3 esquerda
 SLOTS = [
@@ -71,12 +72,64 @@ def desfile():
     .nm p{{margin:10px 0 0;font:400 28px/1.3 Lato,sans-serif;letter-spacing:.04em;opacity:.75}}
     #dots{{position:absolute;left:0;right:0;top:1290px;display:flex;justify-content:center;gap:14px}}
     #dots i{{display:block;width:34px;height:3px;background:currentColor;opacity:.3;transform-origin:50% 50%}}'''
-    body = f'''    <p id="ey" class="clip" data-start="0" data-duration="{D1}">RUAH · Drop 001</p>
+    body = f'''    <p id="ey" class="clip" data-start="0" data-duration="{D1}">Natal na contramão</p>
     <h1 id="hook" class="clip" data-start="0" data-duration="{D1}"><span>Escolha a sua.</span></h1>
 {tees}
 {nomes}
     <div id="dots" class="clip" data-start="0" data-duration="{D1}">{dots}</div>'''
     return tpl('desfile', css, body, '\n'.join(js))
+
+def cta():
+    css = f'''{FONTS}
+    @font-face{{font-family:"CZ";src:url("assets/fonts/cinzel900.ttf");font-weight:900}}
+    #root{{background:{INK};color:{BONE};font-family:"CG",serif}}
+    #bg{{position:absolute;left:{CX-520}px;top:420px;width:1040px;height:1040px;opacity:.06}}
+    #bg img{{width:100%;height:100%;object-fit:contain}}
+    #ey{{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 28px/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase;opacity:.6}}
+    .big{{position:absolute;left:0;right:0;text-align:center;font:900 132px/1 "CZ",serif;letter-spacing:.02em;white-space:nowrap}}
+    #l1{{top:440px;font-size:124px}}
+    #l2{{top:584px;font-size:80px}}
+    #rule{{position:absolute;left:{CX-160}px;top:712px;width:320px;height:2px;background:{BONE};opacity:.5}}
+    #de{{position:absolute;left:0;right:0;top:760px;text-align:center;font:400 48px/1 Lato,sans-serif;opacity:.55}}
+    #de i{{position:absolute;left:{CX-112}px;top:24px;width:224px;height:3px;background:{BONE}}}
+    #por{{position:absolute;left:0;right:0;top:820px;text-align:center;font-weight:500;font-size:190px;line-height:1.05;overflow:hidden}}
+    #por span{{display:block}}
+    #tl{{position:absolute;left:0;right:0;top:1030px;text-align:center;font-style:italic;font-weight:400;font-size:46px;opacity:.85}}
+    #btn{{position:absolute;left:{CX-300}px;top:1112px;width:600px;height:104px;border:2px solid {BONE};overflow:hidden}}
+    #fill{{position:absolute;inset:0;background:{BONE};transform-origin:0 50%}}
+    #bt{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;font:700 32px/1 Lato,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:{INK}}}
+    #arw{{display:inline-block;font-size:40px;letter-spacing:0}}
+    #url{{position:absolute;left:0;right:0;top:1240px;text-align:center;font:400 28px/1 Lato,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.6}}'''
+    d = DC
+    c = lambda tag, id_, inner='', extra='': f'    <{tag} id="{id_}" class="clip" data-start="0" data-duration="{d}"{extra}>{inner}</{tag}>'
+    body = '\n'.join([
+      c('div', 'bg', '<img id="bgi" src="assets/simbolo.svg" alt="">'),
+      c('p', 'ey', 'Coleção 001'),
+      c('h2', 'l1', '<span id="l1s" style="display:inline-block">NATAL</span>', ' class="clip big"').replace('class="clip" data-start="0" data-duration="%s" class="clip big"' % d, 'class="clip big" data-start="0" data-duration="%s"' % d),
+      c('h2', 'l2', '<span id="l2s" style="display:inline-block">NA CONTRAMÃO.</span>', ' class="clip big"').replace('class="clip" data-start="0" data-duration="%s" class="clip big"' % d, 'class="clip big" data-start="0" data-duration="%s"' % d),
+      c('i', 'rule'),
+      c('p', 'de', 'R$ 149,90<i id="strike"></i>'),
+      c('p', 'por', '<span id="pors">R$ 119,90</span>'),
+      c('p', 'tl', 'por tempo limitado'),
+      c('div', 'btn', '<i id="fill"></i><span id="bt">Garanta a sua <b id="arw">→</b></span>'),
+      c('p', 'url', 'useruah.com · link na bio'),
+    ])
+    js = '''    tl.fromTo("#bgi",{rotation:-8,scale:.92},{rotation:6,scale:1.04,duration:%(d)s,ease:"none"},0)
+      .fromTo("#ey",{opacity:0},{opacity:.6,duration:.4},0)
+      .fromTo("#l1s",{x:-700,opacity:0},{x:0,opacity:1,duration:.7,ease:"expo.out"},.05)
+      .fromTo("#l2s",{x:700,opacity:0},{x:0,opacity:1,duration:.7,ease:"expo.out"},.2)
+      .fromTo("#rule",{scaleX:0},{scaleX:1,duration:.6,ease:"power3.out"},.6)
+      .fromTo("#de",{opacity:0,y:12},{opacity:.55,y:0,duration:.45,ease:"power2.out"},1.0)
+      .fromTo("#strike",{scaleX:0,transformOrigin:"0 50%%"},{scaleX:1,duration:.35,ease:"power2.in"},1.45)
+      .fromTo("#pors",{yPercent:110},{yPercent:0,duration:.7,ease:"power4.out"},1.75)
+      .fromTo("#por",{scale:1.08},{scale:1,duration:1.2,ease:"power2.out"},1.75)
+      .fromTo("#tl",{opacity:0},{opacity:.85,duration:.5},2.35)
+      .fromTo("#btn",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},2.7)
+      .fromTo("#fill",{scaleX:0},{scaleX:1,duration:.6,ease:"power3.inOut"},2.95)
+      .fromTo("#url",{opacity:0},{opacity:.6,duration:.5},3.2)
+      .to("#arw",{x:12,duration:.35,ease:"power1.inOut",yoyo:true,repeat:5},3.5)
+      .to("#btn",{scale:1.04,duration:.35,ease:"power1.inOut",yoyo:true,repeat:1},3.6);''' % {'d': d}
+    return tpl('cta', css, body, js)
 
 def fecha():
     css = f'''{FONTS}
@@ -131,9 +184,11 @@ def index():
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
       <div id="desfile" data-composition-id="desfile" data-composition-src="compositions/desfile.html" data-start="0" data-duration="{D1}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
-      <div id="fecha" data-composition-id="fecha" data-composition-src="compositions/fecha.html" data-start="{D1}" data-duration="{D2}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="{D1}" data-duration="{DC}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
+      <div id="fecha" data-composition-id="fecha" data-composition-src="compositions/fecha.html" data-start="{D1+DC:.2f}" data-duration="{D2}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
       <audio id="trilha" class="clip" src="assets/trilha.mp3" data-start="0" data-duration="{TOTAL}" data-track-index="2" data-volume="0.9"></audio>{wh}
       <audio id="wh4" class="clip" src="assets/whoosh.mp3" data-start="{D1-.2:.2f}" data-duration="1.2" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="imp" class="clip" src="assets/impacto.mp3" data-start="{D1+1.7:.2f}" data-duration="2" data-track-index="4" data-volume="0.5"></audio>
     </div>
     <script>
       window.__timelines["main"] = gsap.timeline({{ paused: true }});
@@ -142,7 +197,7 @@ def index():
 </html>
 '''
 
-files = {'index.html': index(), 'compositions/desfile.html': desfile(), 'compositions/fecha.html': fecha()}
+files = {'index.html': index(), 'compositions/desfile.html': desfile(), 'compositions/fecha.html': fecha(), 'compositions/cta.html': cta()}
 for k, v in files.items():
     open(HERE + k, 'w').write(v)
 print('ok', TOTAL)

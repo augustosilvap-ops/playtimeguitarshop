@@ -1,16 +1,20 @@
 # RUAH · Reels de dezembro (07/12/2026) — aguardando aprovação do Augusto
 
-## Ter 08/12 · Reel "Desfile" — desfile/renders/RUAH_reel_desfile.mp4 (14,8 s, 1080×1920)
-Fonte: desfile/gerar.py (recortes das mockups de costas, trilha da marca, whoosh nas trocas).
+## Ter 08/12 · Reel "Desfile + Natal na contramão" — desfile/renders/RUAH_reel_desfile_natal.mp4 (19,6 s, 1080×1920)
+Fonte: desfile/gerar.py (recortes das mockups de costas, preço R$ 119,90, cena de chamada para ação em motion: NATAL NA CONTRAMÃO, R$ 149,90 riscado → R$ 119,90, "por tempo limitado", botão "Garanta a sua"). Sem data, como as artes do Natal.
 
 Legenda:
-Quatro estampas. Uma mensagem.
+Natal na contramão.
+O mundo encerrou a temporada de descontos. A gente começa a nossa.
+
 Ruach, We Carry The Spirit, O Invisível Move e What Do You Carry?
+Toda a Coleção 001 por R$ 119,90, por tempo limitado.
 Camiseta oversized, 100% algodão, feita no Brasil.
 
-Qual é a sua? Comenta aqui 👇
+Qual vai ser a sua? Comenta aqui 👇
 
-Coleção 001 disponível em useruah.com · link na bio
+Garanta a sua em useruah.com · link na bio
+We carry the spirit.
 
 #ruah #streetwearcristão #modacristã #wecarrythespirit #oversized
 
