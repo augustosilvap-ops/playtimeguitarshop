@@ -35,7 +35,7 @@ def desfile():
     tees = '\n'.join(
         f'    <div id="t{i+1}" class="tee"><img src="assets/{p[0]}.png" alt=""></div>' for i, p in enumerate(PECAS))
     nomes = '\n'.join(
-        f'    <div id="n{i+1}" class="nm"><h2><span>{p[1]}</span></h2><p>{p[2]} · R$ 149,90</p></div>' for i, p in enumerate(PECAS))
+        f'    <div id="n{i+1}" class="nm"><h2><span>{p[1]}</span></h2><p>{p[2]} · R$ 119,90</p></div>' for i, p in enumerate(PECAS))
     dots = ''.join(f'<i id="d{i+1}"></i>' for i in range(4))
     js = []
     for i in range(4):  # posição inicial
