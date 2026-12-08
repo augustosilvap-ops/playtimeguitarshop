@@ -6,7 +6,7 @@
 - **Catálogo para lojistas** (`ruah/entregas/atacado/RUAH_catalogo_atacado.pdf`) pronto. Falta o Augusto confirmar:
   - (a) tamanho P no atacado;
   - (b) "sem consignação" e "avisar antes de anúncios" na política.
-- **Campanha de Natal "Na Contramão"** (R$ 119,90): carrossel e stories prontos, sem data.
+- **Campanha de Natal "Na Contramão"** (R$ 119,90, **preço já no ar na loja desde 08/12**): carrossel e stories prontos, sem data.
   - Lança quando os 2 influenciadores (2,1 mi e 1 mi) divulgarem.
   - Pendente: briefing para os influenciadores, cupom/link de cada um, Reel da campanha, desconto e barra na Shopify (como prévia), aviso aos lojistas.
   - **Atenção:** preparar estoque e produção para o pico de pedidos.

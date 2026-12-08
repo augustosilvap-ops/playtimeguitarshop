@@ -1,5 +1,7 @@
 # RUAH · Campanha de Natal "Na Contramão" (rascunho, 30/11/2026)
 
+> **08/12:** o Augusto já mudou o preço na loja para **R$ 119,90** (campanha no ar). Próximo passo: anúncio de vendas na Meta (R$ 30/dia × 7 dias, proposta, aguardando ok e conferência do pixel).
+
 > **30/11, Augusto:** conceito aprovado, artes **sem data**. A promoção começa quando os 2 influenciadores parceiros (2,1 mi e 1 mi de seguidores) estiverem divulgando com as peças. Artes em `ruah/entregas/natal_contramao/` (carrossel 4 telas + story teaser + story lançamento), fonte `ruah/src/natal/natal.html`.
 
 > Pedido do Augusto (30/11): começar a promoção logo que a Black Friday acaba, com a ideia de ir na contramão do mundo. Preço de campanha: **R$ 119,90** (de R$ 149,90).
