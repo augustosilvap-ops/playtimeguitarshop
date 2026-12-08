@@ -13,6 +13,7 @@
 - **Vídeo de 1.000 seguidores v2** (filmagem real): aguardando aprovação.
 - **Linha do tempo das camisetas v2:** aguardando aprovação. Duas falas de qualidade ficaram fora, à espera de aprovação: "infinitamente superior" e "gramatura alta".
 - **Anúncios:** recarregar a conta e retomar a campanha de seguidores com R$ 25–30 por dia (análise de 24/11).
+- **FRETE (08/12):** a partir de agora é sempre pago pelo cliente. O Augusto vai tirar as tarifas grátis no painel. Com a Shopify conectada, falta: cálculo automático pelo CEP (Melhor Envio ou tabela por região), tirar a barra de frete da sacola e do anúncio (tema não publicado + prévia) e atualizar a página "Trocas e envios". A Shopify estava desconectada (login expirado) em 08/12.
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.
 
 ## @augustosilva.p

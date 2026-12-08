@@ -24,7 +24,7 @@
 | Ter | Reel **Mensagem** (motion tipográfico) | caixinha de perguntas |
 | Qua | Foto/Carrossel **Movimento** (cliente/Founder) | contador Founders + link |
 | Qui | Reel **Bastidor** (embalando, unboxing) | bastidor do dia |
-| Sex | Carrossel **Peça** (styling/look) | frete grátis + link |
+| Sex | Carrossel **Peça** (styling/look) | link da coleção (sem frete grátis desde 08/12) |
 | Sáb | Reel **Movimento** (rua, evento, igreja) | repost de clientes |
 | Dom | Post **Mensagem** (frase + estampa) | reflexão curta |
 
@@ -32,7 +32,7 @@
 Com as fotos oficiais, logos e a trilha da marca:
 1. **Carrosséis de peça** no estilo aprovado em 14/11 (estampa em close no fundo + palavra gigante Cinzel passando atrás do modelo).
 2. **Reels de mensagem em motion**: tipografia, sopro animado, estampa em close, versículo implícito.
-3. **Stories prontos**: contador do Founders, frete grátis, enquete das 4 estampas, "escolha a sua", link.
+3. **Stories prontos**: contador do Founders, enquete das 4 estampas, "escolha a sua", link.
 4. **Significado de cada estampa** (série de 4 posts: RUACH, WE CARRY THE SPIRIT, INVISÍVEL MOVE, WHAT DO YOU CARRY?).
 5. **Sem peças de oferta por enquanto**: combo "Leve 2" cancelado e sem comunicação de Black Friday (16/11).
 6. **Legendas e anúncios** com as afirmações aprovadas.

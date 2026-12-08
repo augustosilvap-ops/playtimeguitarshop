@@ -11,7 +11,7 @@
 | 129,90 | 78,85 | 61% | 2,54× | 72,36 |
 | 119,90 | 68,85 | 57% | 2,35× | 62,86 |
 | 149,90 com 10% no Pix (134,91) | 83,86 | 62% | — | — |
-Ainda não descontados: anúncios, frete grátis (acima de R$ 250) e imposto.
+Ainda não descontados: anúncios e imposto. (Desde 08/12 o frete é sempre pago pelo cliente.)
 
 ## Margem no atacado
 | Preço | Lucro | Margem |

@@ -125,7 +125,6 @@
 - `config/settings_data.json`: barra de anúncios, uma linha por anúncio. `{vagas}` é trocado pelo número de vagas restantes:
   ```
   COLEÇÃO 001 DISPONÍVEL
-  FRETE GRÁTIS A PARTIR DE R$ 250*
   PIX OU CARTÃO EM ATÉ 12X
   FOUNDERS · {vagas}
   WE CARRY THE SPIRIT.
@@ -136,11 +135,9 @@
   - os 30 primeiros compradores entram no clube;
   - o contador vem do metafield da loja `ruah.founders_restantes`, que um Flow diminui a cada pedido. Hoje está em **28**;
   - aparece numa seção da home, numa faixa na página do produto e num popup.
-- **Frete grátis:**
-  - acima de **R$ 250** para Sul, Sudeste e Centro-Oeste;
-  - acima de **R$ 380** para Norte e Nordeste;
-  - barra de progresso na sacola;
-  - retirada grátis em Curitiba.
+- **Frete (mudou em 08/12/2026, decisão do Augusto):** **sempre pago pelo cliente**, calculado automaticamente pelo CEP. NÃO existe mais frete grátis: tirar a barra de progresso da sacola e a linha "FRETE GRÁTIS" da barra de anúncios, e não prometer frete grátis em post, story, anúncio ou página.
+  - Continua a retirada grátis em Curitiba.
+  - Pendente (precisa da Shopify conectada): remover as tarifas grátis no painel, instalar o cálculo automático (app Melhor Envio ou tabela por região), tirar a barra de frete grátis do tema (como cópia não publicada, com prévia) e atualizar a página "Trocas e envios".
 - **Avaliações Judge.me:** os blocos de app `judgeme_core` e `cart_drawer_widget`, e o slot `@app` na página do produto.
 - **Verificação do Google** no `<head>`:
   ```

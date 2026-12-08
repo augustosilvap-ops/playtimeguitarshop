@@ -18,7 +18,7 @@
 | Início | 01/12, terça, 00h, um dia depois da Cyber Monday |
 | Fim | 20/12, domingo, 23h59 (sugestão; ver "Prazo" abaixo) |
 | Onde | Site (useruah.com) + lojistas parceiros, que seguem o calendário da marca |
-| Frete | Frete grátis continua a partir de R$ 250. **Atenção:** 2 peças a R$ 119,90 = R$ 239,80, que fica abaixo do frete grátis. Opção: baixar o mínimo para R$ 239 durante a campanha. |
+| Frete | **Pago pelo cliente** e calculado pelo CEP (decisão de 08/12: não há mais frete grátis). ~~Frete grátis continua a partir de R$ 250.~~ **Atenção:** 2 peças a R$ 119,90 = R$ 239,80, que fica abaixo do frete grátis. Opção: baixar o mínimo para R$ 239 durante a campanha. |
 | Sem combo | O "Leve 2" segue cancelado (16/11) |
 | Prazo | Não prometer "chega antes do Natal". Se quiser falar em presente, use uma frase neutra: "Para presentear no Natal, recomendamos pedir até 14/12." (precisa de aprovação, pois é afirmação sobre envio) |
 
