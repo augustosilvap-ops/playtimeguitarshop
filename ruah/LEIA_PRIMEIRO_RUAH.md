@@ -136,7 +136,7 @@
   - os 30 primeiros compradores entram no clube;
   - o contador vem do metafield da loja `ruah.founders_restantes`, que um Flow diminui a cada pedido. Hoje está em **28**;
   - aparece numa seção da home, numa faixa na página do produto e num popup.
-- **Frete grátis:**
+- **Frete grátis: ENCERRADO em 08/12/2026** (Augusto: um envio para Brasília custou R$ 100 e inviabiliza o lucro). Pendente na Shopify: tirar as taxas de frete grátis, a barra de progresso da sacola e a linha "FRETE GRÁTIS" da barra de anúncios; não oferecer frete grátis em posts, anúncios nem legendas. Regra antiga, só para histórico:
   - acima de **R$ 250** para Sul, Sudeste e Centro-Oeste;
   - acima de **R$ 380** para Norte e Nordeste;
   - barra de progresso na sacola;

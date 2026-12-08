@@ -3,6 +3,7 @@
 > Atualize este arquivo ao fim de cada sessão: o que ficou pronto e o que está pendente.
 
 ## RUAH
+- **08/12:** Augusto aprovou o Reel "Natal na contramão" (`ruah/entregas/reels_dez/`) e mandou: (1) preço R$ 119,90 com R$ 149,90 riscado nas 4 camisetas; (2) linha "NATAL NA CONTRAMÃO · TODA A COLEÇÃO POR R$ 119,90" na barra de anúncios; (3) ACABAR com o frete grátis (taxas, barra da sacola e anúncio). Tudo pendente porque o conector da Shopify pediu novo login. Segurar o Reel até o site estar certo.
 - **Catálogo para lojistas** (`ruah/entregas/atacado/RUAH_catalogo_atacado.pdf`) pronto. Falta o Augusto confirmar:
   - (a) tamanho P no atacado;
   - (b) "sem consignação" e "avisar antes de anúncios" na política.
