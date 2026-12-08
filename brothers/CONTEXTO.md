@@ -17,3 +17,8 @@
 - `brothers/reels_rebranding/`: projeto Remotion do Reels do rebranding (Garimpo Uzum → Brothers Supply). Vídeo bruto `IMG_8429.MOV` (HDR, 28 s, Gabriel Uzum + Augusto) fica fora do git; gerar `public/footage.mp4` (SDR, tonemap) e `public/voice.m4a` antes de renderizar.
 - Render: `npx remotion render src/index.ts Reel out/reel_bgm.mp4 --concurrency=3` (e `--props={"bgm":false}` para versão sem trilha); depois normalizar o áudio para -14 LUFS.
 - Versão 1 (ffmpeg + legenda) aprovada; versão 2 "cinematic" com abertura, reveal no drop da trilha e cartela final.
+
+## Parede de sneakers (08/12/2026)
+- Referência: Reels da ascenta.studio ("o futuro dos sites"): parede com prateleiras de LED; o par cresce num pedestal ao tocar.
+- Seção pronta: `brothers/tema/sections/brothers-parede-sneakers.liquid` (CSS/JS em `brothers/tema/previa_parede/`). Usa uma coleção (nota pelas tags nota-s/nota-a/nota-b/novo) ou blocos "Par" com foto recortada.
+- Loja sem produtos publicados em 08/12 (products.json vazio). Instalar em cópia NÃO publicada do tema; o conector Shopify precisa ser autorizado na loja da Brothers.

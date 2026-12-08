@@ -1,0 +1,391 @@
+{%- comment -%}
+  Parede de sneakers — Brothers Supply
+  Prateleiras com LED; ao tocar num par ele voa até um pedestal iluminado, com nota, preço e link.
+  Fonte dos pares: a coleção escolhida (se tiver produtos) ou os blocos "Par" (foto recortada + dados).
+  Nota vem das tags do produto: nota-s, nota-a, nota-b ou novo.
+{%- endcomment -%}
+{%- liquid
+  assign per_row = section.settings.per_row
+  assign use_collection = false
+  if section.settings.collection != blank and section.settings.collection.products_count > 0
+    assign use_collection = true
+  endif
+  assign photo_class = ''
+  if section.settings.photo_style == 'foto'
+    assign photo_class = ' bsw-photo'
+  endif
+-%}
+<section class="bsw{{ photo_class }}" id="bsw-{{ section.id }}" style="--led:{{ section.settings.led }};--wall:{{ section.settings.wall }};--cols:{{ per_row }}" data-cta="{{ section.settings.cta | escape }}" data-label="{{ section.settings.title | escape }}">
+  <header class="bsw-head">
+    {%- if section.settings.eyebrow != blank -%}<p class="bsw-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.title != blank -%}<h2 class="bsw-title">{{ section.settings.title | escape }}</h2>{%- endif -%}
+    {%- if section.settings.subtitle != blank -%}<p class="bsw-sub">{{ section.settings.subtitle | escape }}</p>{%- endif -%}
+  </header>
+  <div class="bsw-wall">
+    {%- if use_collection -%}
+      {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+        {%- liquid
+          assign m = forloop.index0 | modulo: per_row
+          assign m2 = forloop.index | modulo: per_row
+          assign nota = ''
+          for tag in product.tags
+            assign t = tag | downcase
+            if t == 'novo'
+              assign nota = 'Novo'
+            elsif t == 'nota-s' or t == 'nota-a' or t == 'nota-b'
+              assign nota = t | remove: 'nota-' | upcase | prepend: 'Nota '
+            endif
+          endfor
+          assign code = forloop.index | prepend: '000' | slice: -4, 4 | prepend: 'ACHADO Nº '
+          assign img = product.featured_image
+        -%}
+        {%- if m == 0 -%}<div class="bsw-shelf"><ul class="bsw-row">{%- endif -%}
+        <li><button class="bsw-item" type="button" data-img="{{ img | image_url: width: 1400 }}" data-name="{{ product.title | escape }}" data-price="{{ product.price | money | escape }}" data-nota="{{ nota }}" data-code="{{ code }}" data-url="{{ product.url }}" data-desc="{{ product.description | strip_html | truncate: 160 | escape }}" aria-label="Ver de perto: {{ product.title | escape }}"><span class="bsw-glow"></span>{%- if img != blank -%}{{ img | image_url: width: 700 | image_tag: class: 'bsw-shoe', loading: 'lazy', alt: product.title, sizes: '(max-width: 520px) 60vw, (max-width: 900px) 40vw, 260px' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'bsw-shoe' }}{%- endif -%}<span class="bsw-tag"><b>{{ product.title | escape }}</b><span>{{ product.price | money }}</span></span></button></li>
+        {%- if m2 == 0 or forloop.last -%}</ul><div class="bsw-bar"></div></div>{%- endif -%}
+      {%- endfor -%}
+    {%- elsif section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign m = forloop.index0 | modulo: per_row
+          assign m2 = forloop.index | modulo: per_row
+          assign p = block.settings.product
+          assign img = block.settings.image
+          if img == blank and p != blank
+            assign img = p.featured_image
+          endif
+          assign name = block.settings.name
+          if name == blank and p != blank
+            assign name = p.title
+          endif
+          assign price = block.settings.price
+          if price == blank and p != blank
+            assign price = p.price | money
+          endif
+          assign url = block.settings.link
+          if url == blank and p != blank
+            assign url = p.url
+          endif
+          assign code = forloop.index | prepend: '000' | slice: -4, 4 | prepend: 'ACHADO Nº '
+        -%}
+        {%- if m == 0 -%}<div class="bsw-shelf"><ul class="bsw-row">{%- endif -%}
+        <li {{ block.shopify_attributes }}><button class="bsw-item" type="button" data-img="{% if img != blank %}{{ img | image_url: width: 1400 }}{% endif %}" data-name="{{ name | escape }}" data-price="{{ price | escape }}" data-nota="{{ block.settings.nota }}" data-code="{{ code }}" data-url="{{ url }}" data-desc="{{ block.settings.desc | escape }}" aria-label="Ver de perto: {{ name | escape }}"><span class="bsw-glow"></span>{%- if img != blank -%}{{ img | image_url: width: 700 | image_tag: class: 'bsw-shoe', loading: 'lazy', alt: name, sizes: '(max-width: 520px) 60vw, (max-width: 900px) 40vw, 260px' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'bsw-shoe' }}{%- endif -%}<span class="bsw-tag"><b>{{ name | escape }}</b><span>{{ price | escape }}</span></span></button></li>
+        {%- if m2 == 0 or forloop.last -%}</ul><div class="bsw-bar"></div></div>{%- endif -%}
+      {%- endfor -%}
+    {%- elsif request.design_mode -%}
+      <p class="bsw-sub" style="text-align:center">Escolha uma coleção com produtos ou adicione blocos "Par" com a foto recortada do tênis.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+/* Brothers Supply · Parede de sneakers (prateleiras com LED + par no pedestal) */
+.bsw,.bsw-view{--ink:var(--c-text,#F2EFE9);--mute:var(--c-muted,#A8A8A8);--red:var(--c-accent,#D12B2B);
+  --fd:var(--f-display,Anton,Impact,"Arial Narrow",sans-serif);--fl:var(--f-label,"Bebas Neue","Arial Narrow",sans-serif)}
+.bsw{--led:#ff6a1f;--wall:#1b1918;position:relative;overflow:hidden;color:var(--ink);
+  background:radial-gradient(120% 70% at 50% -10%,rgba(255,236,214,.10),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--wall) 82%,#fff 18%) 0%,var(--wall) 55%,color-mix(in srgb,var(--wall) 70%,#000 30%) 100%);
+  padding:clamp(48px,7vw,104px) 0 clamp(56px,8vw,120px)}
+.bsw *{box-sizing:border-box}
+.bsw::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 120px);mix-blend-mode:overlay}
+.bsw-head{position:relative;z-index:1;text-align:center;padding:0 20px;margin:0 auto clamp(28px,4vw,56px);max-width:900px}
+.bsw-eyebrow{font-family:var(--fl);font-size:clamp(16px,1.6vw,20px);letter-spacing:.32em;color:var(--led);margin:0 0 8px}
+.bsw-title{font-family:var(--fd);font-weight:400;font-size:clamp(46px,7vw,96px);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.bsw-sub{color:var(--mute);margin:12px 0 0;font-size:16px}
+
+.bsw-wall{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px);display:grid;gap:clamp(34px,5vw,64px)}
+.bsw-shelf{position:relative}
+.bsw-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:clamp(8px,1.6vw,24px);align-items:end;position:relative;z-index:2}
+.bsw-row li{min-width:0}
+/* prateleira de acrílico + fita de LED + luz rebatida na parede */
+.bsw-bar{position:relative;height:12px;margin-top:-4px;border-radius:2px;z-index:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.06) 2px,#2b2725 3px,#161413 100%);box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.bsw-bar::after{content:"";position:absolute;left:1%;right:1%;bottom:-3px;height:3px;border-radius:3px;background:var(--led);
+  box-shadow:0 0 6px 1px var(--led),0 0 22px 6px color-mix(in srgb,var(--led) 55%,transparent),0 0 70px 18px color-mix(in srgb,var(--led) 22%,transparent)}
+.bsw-bar::before{content:"";position:absolute;left:-6%;right:-6%;top:12px;height:90px;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--led) 30%,transparent),transparent 75%);filter:blur(6px)}
+
+.bsw-item{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;aspect-ratio:1/.82;position:relative;padding:8% 4% 0;-webkit-tap-highlight-color:transparent}
+.bsw-item::before{content:"";position:absolute;inset:-6% 8% 10%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 30%,rgba(255,240,222,.10),transparent 70%);transition:opacity .35s}
+.bsw-shoe{position:relative;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:50% 100%;
+  filter:drop-shadow(0 14px 10px rgba(0,0,0,.55)) drop-shadow(0 2px 2px rgba(0,0,0,.6));
+  transform:translateY(0) rotate(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.9,.25,1.2),filter .35s}
+.bsw-glow{position:absolute;left:18%;right:18%;bottom:-2px;height:10px;border-radius:50%;background:var(--led);opacity:.0;filter:blur(10px);transition:opacity .35s}
+.bsw-tag{position:absolute;left:0;right:0;top:calc(100% + 22px);text-align:center;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.bsw-tag b{display:block;font-family:var(--fl);font-weight:400;font-size:19px;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis}
+.bsw-tag span{font-size:14px;color:var(--mute)}
+.bsw-item:hover .bsw-shoe,.bsw-item:focus-visible .bsw-shoe{transform:translateY(-12px) rotate(-4deg)}
+.bsw-item:hover .bsw-glow,.bsw-item:focus-visible .bsw-glow{opacity:.85}
+.bsw-item:hover .bsw-tag,.bsw-item:focus-visible .bsw-tag{opacity:1;transform:none}
+.bsw-item:focus-visible{outline:2px solid var(--led);outline-offset:6px;border-radius:12px}
+.bsw-item.is-out .bsw-shoe{opacity:0}
+.bsw-photo .bsw-shoe{background:#f2efe9;border-radius:10px;padding:8%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+
+/* visão de perto */
+.bsw-view{--led:#ff6a1f;--wall:#1b1918;position:fixed;inset:0;z-index:2147483000;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;color:var(--ink);font-family:inherit}
+.bsw-view[hidden]{display:none}
+.bsw-view-bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 38% 45%,color-mix(in srgb,var(--wall) 80%,#fff 20%),var(--wall) 60%,#070606 100%);opacity:0;transition:opacity .4s}
+.bsw-view.is-on .bsw-view-bg{opacity:1}
+.bsw-view-bg{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bsw-stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:6vh 2vw 6vh 5vw}
+.bsw-spot{position:absolute;left:50%;top:6%;width:70%;height:70%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 40%,rgba(255,238,220,.16),transparent 70%);pointer-events:none}
+.bsw-ped{position:absolute;left:50%;transform:translateX(-50%);width:min(64%,640px);height:20px;border-radius:3px;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.06) 3px,#2c2826 4px,#141211);box-shadow:0 18px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .4s .1s}
+.bsw-ped::after{content:"";position:absolute;left:2%;right:2%;bottom:-4px;height:4px;border-radius:4px;background:var(--led);
+  box-shadow:0 0 10px 2px var(--led),0 0 40px 10px color-mix(in srgb,var(--led) 55%,transparent),0 0 140px 40px color-mix(in srgb,var(--led) 24%,transparent)}
+.bsw-view.is-on .bsw-ped{opacity:1}
+.bsw-big{position:relative;width:min(80%,760px);max-height:62vh;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6));visibility:hidden}
+.bsw-view.is-on .bsw-big.is-ready{visibility:visible;animation:bsw-bob 4.5s ease-in-out infinite}
+@keyframes bsw-bob{50%{transform:translateY(-10px) rotate(-1.2deg)}}
+.bsw-info{position:relative;padding:0 6vw 0 2vw;max-width:520px;opacity:0;transform:translateX(24px);transition:opacity .4s .15s,transform .5s .15s cubic-bezier(.2,.9,.25,1)}
+.bsw-view.is-on .bsw-info{opacity:1;transform:none}
+.bsw-code{font-family:var(--fl);letter-spacing:.3em;color:var(--led);font-size:18px;margin:0 0 10px}
+.bsw-name{font-family:var(--fd);font-weight:400;font-size:clamp(38px,4.6vw,68px);line-height:.98;margin:0;text-transform:uppercase}
+.bsw-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 26px}
+.bsw-nota{font-family:var(--fl);font-size:18px;letter-spacing:.12em;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px}
+.bsw-nota:empty{display:none}
+.bsw-price{font-family:var(--fd);font-size:clamp(28px,2.6vw,38px);margin:0}
+.bsw-desc{color:var(--mute);margin:0 0 26px;max-width:40ch}
+.bsw-desc:empty{display:none}
+.bsw-cta{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font-family:var(--fl);font-size:22px;letter-spacing:.1em;padding:14px 26px;border-radius:3px;transform:skewX(-8deg);min-height:52px}
+.bsw-cta>span{display:inline-block;transform:skewX(8deg)}
+.bsw-cta:hover{background:#e23434}
+.bsw-cta[hidden]{display:none}
+.bsw-count{color:var(--mute);font-size:14px;margin:22px 0 0}
+.bsw-x,.bsw-nav{all:unset;box-sizing:border-box;position:absolute;z-index:3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(20,18,17,.7);border:1px solid rgba(255,255,255,.22);color:var(--ink);opacity:0;transition:opacity .3s .2s,background .2s}
+.bsw-view.is-on .bsw-x,.bsw-view.is-on .bsw-nav{opacity:1}
+.bsw-x:hover,.bsw-nav:hover{background:rgba(60,55,52,.85)}
+.bsw-x:focus-visible,.bsw-nav:focus-visible,.bsw-cta:focus-visible{outline:2px solid var(--led);outline-offset:3px}
+.bsw-x{top:22px;right:22px}
+.bsw-prev{left:22px;top:50%;margin-top:-26px}
+.bsw-next{right:22px;top:50%;margin-top:-26px}
+.bsw-x svg,.bsw-nav svg{width:22px;height:22px}
+.bsw-fly{position:fixed;z-index:2147483001;pointer-events:none;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.6));will-change:transform}
+html.bsw-lock{overflow:hidden}
+
+@media (max-width:900px){
+  .bsw-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 4px 64px;
+    background:
+      radial-gradient(50% 40px at 50% 0,color-mix(in srgb,var(--led) 28%,transparent),transparent) left calc(100% - 4px) / 100% 44px no-repeat local,
+      linear-gradient(var(--led),var(--led)) left calc(100% - 46px) / 100% 3px no-repeat local,
+      linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.06) 2px,#2b2725 3px,#161413 100%) left calc(100% - 49px) / 100% 12px no-repeat local}
+  .bsw-bar{display:none}
+  .bsw-row::-webkit-scrollbar{display:none}
+  .bsw-row li{scroll-snap-align:center}
+  .bsw-tag{opacity:1;transform:none;top:calc(100% + 22px)}
+  .bsw-tag b{font-size:16px}
+  .bsw-tag span{font-size:13px}
+  .bsw-wall{gap:28px}
+  .bsw-view{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+  .bsw-view-bg{position:fixed}
+  .bsw-stage{flex:none;height:min(48vh,420px);padding:64px 16px 26px;align-items:flex-end}
+  .bsw-big{width:auto;max-width:88%;max-height:100%}
+  .bsw-name{font-size:clamp(34px,10vw,48px)}
+  .bsw-info{padding:0 22px 34px;max-width:none;transform:translateY(20px)}
+  .bsw-prev,.bsw-next{position:fixed;top:min(24vh,210px)}
+  .bsw-x{position:fixed}
+  .bsw-prev{left:10px}.bsw-next{right:10px}
+  .bsw-x,.bsw-nav{width:46px;height:46px}
+}
+@media (max-width:520px){.bsw-row{grid-auto-columns:47%}}
+@media (prefers-reduced-motion:reduce){.bsw-shoe,.bsw-info,.bsw-view-bg{transition:none}.bsw-view.is-on .bsw-big.is-ready{animation:none}}
+
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  const ICON = {
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    l: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>',
+    r: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>',
+  };
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function init(root) {
+    if (root.dataset.bswReady) return;
+    root.dataset.bswReady = '1';
+    const items = [...root.querySelectorAll('.bsw-item')];
+    if (!items.length) return;
+    const view = document.createElement('div');
+    view.className = 'bsw-view';
+    view.hidden = true;
+    view.setAttribute('role', 'dialog');
+    view.setAttribute('aria-modal', 'true');
+    view.setAttribute('aria-label', root.dataset.label || 'Par em destaque');
+    view.style.cssText = root.getAttribute('style') || '';
+    view.innerHTML = `<div class="bsw-view-bg"></div>
+      <div class="bsw-stage"><div class="bsw-spot"></div><img class="bsw-big" alt=""><div class="bsw-ped"></div></div>
+      <div class="bsw-info"><p class="bsw-code"></p><h3 class="bsw-name"></h3>
+        <div class="bsw-meta"><span class="bsw-nota"></span><p class="bsw-price"></p></div>
+        <p class="bsw-desc"></p>
+        <a class="bsw-cta" href="#"><span>${root.dataset.cta || 'Ver o par'} →</span></a>
+        <p class="bsw-count"></p></div>
+      <button class="bsw-nav bsw-prev" aria-label="Par anterior">${ICON.l}</button>
+      <button class="bsw-nav bsw-next" aria-label="Próximo par">${ICON.r}</button>
+      <button class="bsw-x" aria-label="Fechar">${ICON.x}</button>`;
+    view.dataset.for = root.id;
+    document.querySelectorAll('.bsw-view').forEach((v) => { if (v.dataset.for === root.id) v.remove(); });
+    document.body.appendChild(view);
+    const $ = (s) => view.querySelector(s);
+    const big = $('.bsw-big'), ped = $('.bsw-ped');
+    let idx = -1, busy = false, opener = null;
+
+    const fill = (i) => {
+      const d = items[i].dataset;
+      big.src = d.img; big.alt = d.name || '';
+      $('.bsw-code').textContent = d.code || '';
+      $('.bsw-name').textContent = d.name || '';
+      $('.bsw-nota').textContent = d.nota || '';
+      $('.bsw-price').textContent = d.price || '';
+      $('.bsw-desc').textContent = d.desc || '';
+      const a = $('.bsw-cta');
+      if (d.url) { a.href = d.url; a.hidden = false; } else a.hidden = true;
+      $('.bsw-count').textContent = `${i + 1} de ${items.length} na parede`;
+    };
+    const placePed = () => {
+      const r = big.getBoundingClientRect(), s = $('.bsw-stage').getBoundingClientRect();
+      ped.style.top = (r.bottom - s.top - 2) + 'px';
+    };
+    const loaded = (img) => img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok) => { img.onload = img.onerror = () => ok(); });
+    // retângulo real ocupado pela imagem dentro da caixa (object-fit: contain, alinhada embaixo)
+    const box = (img) => {
+      const r = img.getBoundingClientRect(), nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+      const k = Math.min(r.width / nw, r.height / nh), w = nw * k, h = nh * k;
+      return { x: r.left + (r.width - w) / 2, y: r.bottom - h, w, h };
+    };
+    // voo do par: um clone posicionado no destino, animado a partir da origem
+    const fly = (src, from, to, dur, tilt) => {
+      const c = document.createElement('img');
+      c.className = 'bsw-fly'; c.src = src; c.alt = '';
+      Object.assign(c.style, { left: to.x + 'px', top: to.y + 'px', width: to.w + 'px', height: to.h + 'px' });
+      document.body.appendChild(c);
+      const t0 = `translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.w / to.w})`;
+      const frames = tilt
+        ? [{ transform: t0 }, { transform: 'translate(0,-18px) scale(1.02) rotate(-4deg)', offset: 0.72 }, { transform: 'none' }]
+        : [{ transform: t0 }, { transform: 'none' }];
+      frames.forEach((f) => { f.transformOrigin = '0 0'; });
+      return c.animate(frames, { duration: dur, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished.then(() => c);
+    };
+
+    async function open(i) {
+      if (busy) return; busy = true;
+      idx = i; opener = items[i];
+      fill(i);
+      big.classList.remove('is-ready');
+      view.hidden = false;
+      document.documentElement.classList.add('bsw-lock');
+      await loaded(big);
+      placePed();
+      requestAnimationFrame(() => view.classList.add('is-on'));
+      const shoe = items[i].querySelector('.bsw-shoe');
+      if (!reduce()) {
+        items[i].classList.add('is-out');
+        const c = await fly(big.src, box(shoe), box(big), 760, true);
+        big.classList.add('is-ready'); c.remove();
+      } else big.classList.add('is-ready');
+      $('.bsw-x').focus({ preventScroll: true });
+      busy = false;
+    }
+    async function close() {
+      if (busy || idx < 0) return; busy = true;
+      const item = items[idx], shoe = item.querySelector('.bsw-shoe');
+      view.classList.remove('is-on');
+      if (!reduce()) {
+        item.scrollIntoView({ block: 'nearest', inline: 'center' });
+        const from = box(big);
+        big.classList.remove('is-ready');
+        item.classList.add('is-out');
+        const c = await fly(big.src, from, box(shoe), 560, false);
+        item.classList.remove('is-out');
+        c.remove();
+      } else { big.classList.remove('is-ready'); item.classList.remove('is-out'); }
+      view.hidden = true;
+      document.documentElement.classList.remove('bsw-lock');
+      opener?.focus({ preventScroll: true });
+      idx = -1; busy = false;
+    }
+    async function step(dir) {
+      if (busy || idx < 0) return; busy = true;
+      items[idx].classList.remove('is-out');
+      const n = (idx + dir + items.length) % items.length;
+      const out = reduce() ? null : big.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 120}px)`, opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      if (out) await out.finished;
+      idx = n; fill(n); await loaded(big); placePed();
+      items[n].classList.add('is-out');
+      if (!reduce()) await big.animate([{ transform: `translateX(${dir * 120}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished;
+      out?.cancel();
+      busy = false;
+    }
+
+    items.forEach((it, i) => it.addEventListener('click', () => open(i)));
+    $('.bsw-x').addEventListener('click', close);
+    $('.bsw-prev').addEventListener('click', () => step(-1));
+    $('.bsw-next').addEventListener('click', () => step(1));
+    $('.bsw-view-bg').addEventListener('click', close);
+    view.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'Tab') {
+        const f = [...view.querySelectorAll('button,a:not([hidden])')];
+        const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
+    let sx = null;
+    $('.bsw-stage').addEventListener('pointerdown', (e) => { sx = e.clientX; });
+    $('.bsw-stage').addEventListener('pointerup', (e) => { if (sx != null && Math.abs(e.clientX - sx) > 50) step(e.clientX < sx ? 1 : -1); sx = null; });
+    addEventListener('resize', () => { if (idx >= 0) placePed(); });
+  }
+
+  const boot = () => document.querySelectorAll('.bsw').forEach(init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  document.addEventListener('shopify:section:load', boot);
+})();
+
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Parede de sneakers",
+  "tag": "div",
+  "class": "section-bsw",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Chamada pequena", "default": "Garimpo da semana" },
+    { "type": "text", "id": "title", "label": "Título", "default": "A parede" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Toque num par para ver de perto." },
+    { "type": "collection", "id": "collection", "label": "Coleção", "info": "Se a coleção tiver produtos, a parede mostra os produtos dela. Sem coleção, mostra os blocos Par. Use as tags nota-s, nota-a, nota-b ou novo nos produtos." },
+    { "type": "range", "id": "limit", "label": "Máximo de pares", "min": 4, "max": 20, "step": 1, "default": 10 },
+    { "type": "range", "id": "per_row", "label": "Pares por prateleira (computador)", "min": 3, "max": 6, "step": 1, "default": 5 },
+    { "type": "select", "id": "photo_style", "label": "Tipo de foto", "default": "recorte", "options": [
+      { "value": "recorte", "label": "Recortada, sem fundo (PNG)" },
+      { "value": "foto", "label": "Foto com fundo claro" } ] },
+    { "type": "color", "id": "led", "label": "Cor do LED", "default": "#ff6a1f" },
+    { "type": "color", "id": "wall", "label": "Cor da parede", "default": "#1b1918" },
+    { "type": "text", "id": "cta", "label": "Texto do botão", "default": "Ver o par" }
+  ],
+  "blocks": [
+    {
+      "type": "par",
+      "name": "Par",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto recortada (PNG sem fundo)" },
+        { "type": "product", "id": "product", "label": "Produto", "info": "Opcional. Preenche nome, preço e link automaticamente." },
+        { "type": "text", "id": "name", "label": "Nome" },
+        { "type": "text", "id": "price", "label": "Preço", "info": "Ex.: R$ 799,90" },
+        { "type": "select", "id": "nota", "label": "Nota", "default": "", "options": [
+          { "value": "", "label": "Sem nota" },
+          { "value": "Novo", "label": "Novo" },
+          { "value": "Nota S", "label": "Nota S" },
+          { "value": "Nota A", "label": "Nota A" },
+          { "value": "Nota B", "label": "Nota B" } ] },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "textarea", "id": "desc", "label": "Descrição curta" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [ { "name": "Parede de sneakers" } ]
+}
+{% endschema %}
