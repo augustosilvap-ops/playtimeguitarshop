@@ -1,7 +1,7 @@
 # RUAH · Reels de dezembro (07/12/2026) — aguardando aprovação do Augusto
 
 ## Ter 08/12 · Reel "Desfile + Natal na contramão" — desfile/renders/RUAH_reel_desfile_natal.mp4 (26,2 s, 1080×1920)
-Fonte: desfile/gerar.py (abertura em motion: "Você esperava a BLACK FRIDAY?" riscado → "NA CONTRAMÃO até nisso." → "NATAL. para celebrar o nascimento do Salvador."; recortes das mockups de costas, preço R$ 119,90, cena de chamada para ação em motion: NATAL NA CONTRAMÃO, R$ 149,90 riscado → R$ 119,90, "por tempo limitado", botão "Garanta a sua"). Sem data, como as artes do Natal.
+Fonte: desfile/gerar.py (abertura em motion, fundo preto e letras grandes entrando e saindo da tela: "VOCÊ ESPERAVA" → "BLACK FRIDAY?" riscado → "NA CONTRAMÃO ATÉ NISSO." → "NATAL. para celebrar o nascimento do Salvador."; recortes das mockups de costas, preço R$ 119,90, cena de chamada para ação em motion: NATAL NA CONTRAMÃO, R$ 149,90 riscado → R$ 119,90, "por tempo limitado", botão "Garanta a sua"). Sem data, como as artes do Natal.
 
 Legenda:
 Natal na contramão.

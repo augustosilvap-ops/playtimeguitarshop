@@ -6,54 +6,50 @@
     @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
     @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
     @font-face{font-family:"CZ";src:url("assets/fonts/cinzel900.ttf");font-weight:900}
-    #root{background:#EEEAE1;color:#0E0E0E;font-family:"CG",serif}
-    .ln{position:absolute;left:60px;right:60px;text-align:center;overflow:hidden;white-space:nowrap}
-    .it{font-style:italic;font-weight:400;font-size:68px;line-height:1.2}
-    .cz{font:900 96px/1.05 "CZ",serif;letter-spacing:.01em}
+    #root{background:#0E0E0E;color:#EEEAE1;font-family:"CZ",serif}
+    .ln{position:absolute;left:-200px;right:-200px;text-align:center;white-space:nowrap;font:900 150px/1 "CZ",serif}
     .ln>span{display:inline-block}
-    #a1{top:800px} #a2{top:900px}
-    #bf i{display:inline-block;font-style:normal}
-    #st{position:absolute;left:170px;top:948px;width:740px;height:8px;background:#0E0E0E;transform-origin:0 50%}
-    #b1{top:850px} #b2{top:970px}
-    #c1{top:780px;font-size:150px} #c2{top:970px} #c3{top:1052px}
+    #a1{top:700px;font-size:190px} #a2{top:900px;font-size:128px}
+    #b1{top:690px;font-size:210px} #b2{top:910px;font-size:166px}
+    #st{position:absolute;left:110px;top:1000px;width:860px;height:12px;background:#EEEAE1;transform-origin:0 50%}
+    #c1{top:720px;font-size:96px} #c2{top:830px;font-size:124px} #c3{top:990px;font-size:86px;opacity:.7}
+    #e1{top:700px;font-size:220px}
+    #e2,#e3{font:italic 400 60px/1.2 "CG",serif;opacity:.85}
+    #e2{top:960px} #e3{top:1034px}
   </style>
   <div id="root" data-composition-id="abre" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
-    <p id="a1" class="clip ln it" data-start="0" data-duration="2.00"><span id="a1s">Você esperava a</span></p>
-    <p id="a2" class="clip ln cz" data-start="0" data-duration="2.00"><span id="a2s"><span id="bf"><i id="k0">B</i><i id="k1">L</i><i id="k2">A</i><i id="k3">C</i><i id="k4">K</i><i id="k5">&nbsp;</i><i id="k6">F</i><i id="k7">R</i><i id="k8">I</i><i id="k9">D</i><i id="k10">A</i><i id="k11">Y</i><i id="k12">?</i></span></span></p>
-    <i id="st" class="clip" data-start="0" data-duration="2.0" data-layout-allow-occlusion></i>
-    <p id="b1" class="clip ln cz" data-start="2.0" data-duration="1.70"><span id="b1s">NA CONTRAMÃO</span></p>
-    <p id="b2" class="clip ln it" data-start="2.0" data-duration="1.70"><span id="b2s">até nisso.</span></p>
-    <p id="c1" class="clip ln cz" data-start="3.7" data-duration="2.90"><span id="c1s">NATAL.</span></p>
-    <p id="c2" class="clip ln it" data-start="3.7" data-duration="2.90"><span id="c2s">para celebrar o nascimento</span></p>
-    <p id="c3" class="clip ln it" data-start="3.7" data-duration="2.90"><span id="c3s">do Salvador.</span></p>
+    <p id="a1" class="clip ln" data-start="0" data-duration="1.35"><span id="a1s">VOCÊ</span></p>
+    <p id="a2" class="clip ln" data-start="0" data-duration="1.35"><span id="a2s">ESPERAVA</span></p>
+    <p id="b1" class="clip ln" data-start="1.35" data-duration="1.35"><span id="b1s">BLACK</span></p>
+    <p id="b2" class="clip ln" data-start="1.35" data-duration="1.35"><span id="b2s">FRIDAY?</span></p>
+    <i id="st" class="clip" data-start="1.35" data-duration="1.35" data-layout-allow-occlusion></i>
+    <p id="c1" class="clip ln" data-start="2.7" data-duration="1.40"><span id="c1s">NA</span></p>
+    <p id="c2" class="clip ln" data-start="2.7" data-duration="1.40"><span id="c2s">CONTRAMÃO</span></p>
+    <p id="c3" class="clip ln" data-start="2.7" data-duration="1.40"><span id="c3s">ATÉ NISSO.</span></p>
+    <p id="e1" class="clip ln" data-start="4.1" data-duration="2.50"><span id="e1s">NATAL.</span></p>
+    <p id="e2" class="clip ln" data-start="4.1" data-duration="2.50"><span id="e2s">para celebrar o nascimento</span></p>
+    <p id="e3" class="clip ln" data-start="4.1" data-duration="2.50"><span id="e3s">do Salvador.</span></p>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#a1s",{y:10},{y:0,duration:.35,ease:"power3.out"},0)
-      .fromTo("#k0",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.200)
-      .fromTo("#k1",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.245)
-      .fromTo("#k2",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.290)
-      .fromTo("#k3",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.335)
-      .fromTo("#k4",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.380)
-      .fromTo("#k5",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.425)
-      .fromTo("#k6",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.470)
-      .fromTo("#k7",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.515)
-      .fromTo("#k8",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.560)
-      .fromTo("#k9",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.605)
-      .fromTo("#k10",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.650)
-      .fromTo("#k11",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.695)
-      .fromTo("#k12",{opacity:0,y:24},{opacity:1,y:0,duration:.12,ease:"power2.out"},0.740)
-      .fromTo("#st",{scaleX:0},{scaleX:1,duration:.28,ease:"power3.in"},1.25)
-      .to("#bf",{opacity:.35,duration:.2},1.5)
-      .to(["#a1s","#a2s","#st"],{yPercent:-120,opacity:0,duration:.3,ease:"power3.in"},1.72)
-      .fromTo("#b1s",{x:900},{x:0,duration:.55,ease:"expo.out"},2.0)
-      .fromTo("#b2s",{x:-700,opacity:0},{x:0,opacity:1,duration:.55,ease:"expo.out"},2.15)
-      .to(["#b1s","#b2s"],{yPercent:-120,opacity:0,duration:.3,ease:"power3.in"},3.42)
-      .fromTo("#c1s",{yPercent:110},{yPercent:0,duration:.6,ease:"power4.out"},3.7)
-      .fromTo("#c1s",{scale:1.18},{scale:1,duration:1.4,ease:"power3.out"},3.7)
-      .fromTo("#c2s",{yPercent:110},{yPercent:0,duration:.5,ease:"power3.out"},4.0)
-      .fromTo("#c3s",{yPercent:110},{yPercent:0,duration:.5,ease:"power3.out"},4.12)
-      .to(["#c1s","#c2s","#c3s"],{opacity:0,duration:.3},6.25);
+    tl.fromTo("#a1s",{x:-120},{x:0,duration:.5,ease:"expo.out"},0)
+      .fromTo("#a2s",{x:1400},{x:0,duration:.55,ease:"expo.out"},.12)
+      .to("#a1s",{x:-1400,duration:.38,ease:"power3.in"},1.0)
+      .to("#a2s",{x:1400,duration:.38,ease:"power3.in"},1.0)
+      .fromTo("#b1s",{x:1400},{x:0,duration:.5,ease:"expo.out"},1.35)
+      .fromTo("#b2s",{x:-1400},{x:0,duration:.5,ease:"expo.out"},1.43)
+      .fromTo("#st",{scaleX:0},{scaleX:1,duration:.25,ease:"power3.in"},1.95)
+      .to(["#b1s","#b2s"],{opacity:.3,duration:.15},2.1)
+      .to(["#b1s","#b2s"],{x:-1400,duration:.38,ease:"power3.in",stagger:.05},2.32)
+      .to("#st",{x:-1400,duration:.38,ease:"power3.in"},2.32)
+      .fromTo("#c1s",{x:-1400},{x:0,duration:.5,ease:"expo.out"},2.7)
+      .fromTo("#c2s",{x:-1400},{x:0,duration:.55,ease:"expo.out"},2.78)
+      .fromTo("#c3s",{x:-1400,opacity:0},{x:0,opacity:.7,duration:.55,ease:"expo.out"},2.9)
+      .to(["#c1s","#c2s","#c3s"],{x:1400,duration:.38,ease:"power3.in",stagger:.04},3.72)
+      .fromTo("#e1s",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.6,ease:"power4.out"},4.1)
+      .fromTo("#e2s",{y:40,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},4.45)
+      .fromTo("#e3s",{y:40,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},4.57)
+      .to(["#e1s","#e2s","#e3s"],{y:-60,opacity:0,duration:.3,ease:"power3.in"},6.28);
     window.__timelines["abre"] = tl;
   </script>
 </template>

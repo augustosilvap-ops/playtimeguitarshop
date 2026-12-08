@@ -136,43 +136,50 @@ def abre():
     d = D0
     css = f"""{FONTS}
     @font-face{{font-family:"CZ";src:url("assets/fonts/cinzel900.ttf");font-weight:900}}
-    #root{{background:{BONE};color:{INK};font-family:"CG",serif}}
-    .ln{{position:absolute;left:60px;right:60px;text-align:center;overflow:hidden;white-space:nowrap}}
-    .it{{font-style:italic;font-weight:400;font-size:68px;line-height:1.2}}
-    .cz{{font:900 96px/1.05 "CZ",serif;letter-spacing:.01em}}
+    #root{{background:{INK};color:{BONE};font-family:"CZ",serif}}
+    .ln{{position:absolute;left:-200px;right:-200px;text-align:center;white-space:nowrap;font:900 150px/1 "CZ",serif}}
     .ln>span{{display:inline-block}}
-    #a1{{top:800px}} #a2{{top:900px}}
-    #bf i{{display:inline-block;font-style:normal}}
-    #st{{position:absolute;left:170px;top:948px;width:740px;height:8px;background:{INK};transform-origin:0 50%}}
-    #b1{{top:850px}} #b2{{top:970px}}
-    #c1{{top:780px;font-size:150px}} #c2{{top:970px}} #c3{{top:1052px}}"""
-    letters = ''.join(f'<i id="k{i}">{ch if ch != " " else "&nbsp;"}</i>' for i, ch in enumerate('BLACK FRIDAY?'))
-    c = lambda id_, cls, inner, a, b: f'    <p id="{id_}" class="clip ln {cls}" data-start="{a}" data-duration="{b-a:.2f}"><span id="{id_}s">{inner}</span></p>'
+    #a1{{top:700px;font-size:190px}} #a2{{top:900px;font-size:128px}}
+    #b1{{top:690px;font-size:210px}} #b2{{top:910px;font-size:166px}}
+    #st{{position:absolute;left:110px;top:1000px;width:860px;height:12px;background:{BONE};transform-origin:0 50%}}
+    #c1{{top:720px;font-size:96px}} #c2{{top:830px;font-size:124px}} #c3{{top:990px;font-size:86px;opacity:.7}}
+    #e1{{top:700px;font-size:220px}}
+    #e2,#e3{{font:italic 400 60px/1.2 "CG",serif;opacity:.85}}
+    #e2{{top:960px}} #e3{{top:1034px}}"""
+    c = lambda id_, inner, a, b, extra='': f'    <p id="{id_}" class="clip ln" data-start="{a}" data-duration="{b-a:.2f}"{extra}><span id="{id_}s">{inner}</span></p>'
     body = '\n'.join([
-      c('a1', 'it', 'Você esperava a', 0, 2.0),
-      c('a2', 'cz', f'<span id="bf">{letters}</span>', 0, 2.0),
-      '    <i id="st" class="clip" data-start="0" data-duration="2.0" data-layout-allow-occlusion></i>',
-      c('b1', 'cz', 'NA CONTRAMÃO', 2.0, 3.7),
-      c('b2', 'it', 'até nisso.', 2.0, 3.7),
-      c('c1', 'cz', 'NATAL.', 3.7, d),
-      c('c2', 'it', 'para celebrar o nascimento', 3.7, d),
-      c('c3', 'it', 'do Salvador.', 3.7, d),
+      c('a1', 'VOCÊ', 0, 1.35),
+      c('a2', 'ESPERAVA', 0, 1.35),
+      c('b1', 'BLACK', 1.35, 2.7),
+      c('b2', 'FRIDAY?', 1.35, 2.7),
+      '    <i id="st" class="clip" data-start="1.35" data-duration="1.35" data-layout-allow-occlusion></i>',
+      c('c1', 'NA', 2.7, 4.1),
+      c('c2', 'CONTRAMÃO', 2.7, 4.1),
+      c('c3', 'ATÉ NISSO.', 2.7, 4.1),
+      c('e1', 'NATAL.', 4.1, d),
+      c('e2', 'para celebrar o nascimento', 4.1, d),
+      c('e3', 'do Salvador.', 4.1, d),
     ])
-    js = ['    tl.fromTo("#a1s",{y:10},{y:0,duration:.35,ease:"power3.out"},0)']
-    for i in range(13):
-        js.append(f'      .fromTo("#k{i}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.12,ease:"power2.out"}},{.2+i*.045:.3f})')
-    js.append('      .fromTo("#st",{scaleX:0},{scaleX:1,duration:.28,ease:"power3.in"},1.25)')
-    js.append('      .to("#bf",{opacity:.35,duration:.2},1.5)')
-    js.append('      .to(["#a1s","#a2s","#st"],{yPercent:-120,opacity:0,duration:.3,ease:"power3.in"},1.72)')
-    js.append('      .fromTo("#b1s",{x:900},{x:0,duration:.55,ease:"expo.out"},2.0)')
-    js.append('      .fromTo("#b2s",{x:-700,opacity:0},{x:0,opacity:1,duration:.55,ease:"expo.out"},2.15)')
-    js.append('      .to(["#b1s","#b2s"],{yPercent:-120,opacity:0,duration:.3,ease:"power3.in"},3.42)')
-    js.append('      .fromTo("#c1s",{yPercent:110},{yPercent:0,duration:.6,ease:"power4.out"},3.7)')
-    js.append('      .fromTo("#c1s",{scale:1.18},{scale:1,duration:1.4,ease:"power3.out"},3.7)')
-    js.append('      .fromTo("#c2s",{yPercent:110},{yPercent:0,duration:.5,ease:"power3.out"},4.0)')
-    js.append('      .fromTo("#c3s",{yPercent:110},{yPercent:0,duration:.5,ease:"power3.out"},4.12)')
-    js.append('      .to(["#c1s","#c2s","#c3s"],{opacity:0,duration:.3},6.25);')
-    return tpl('abre', css, body, '\n'.join(js))
+    X = 1400
+    js = f"""    tl.fromTo("#a1s",{{x:-120}},{{x:0,duration:.5,ease:"expo.out"}},0)
+      .fromTo("#a2s",{{x:{X}}},{{x:0,duration:.55,ease:"expo.out"}},.12)
+      .to("#a1s",{{x:{-X},duration:.38,ease:"power3.in"}},1.0)
+      .to("#a2s",{{x:{X},duration:.38,ease:"power3.in"}},1.0)
+      .fromTo("#b1s",{{x:{X}}},{{x:0,duration:.5,ease:"expo.out"}},1.35)
+      .fromTo("#b2s",{{x:{-X}}},{{x:0,duration:.5,ease:"expo.out"}},1.43)
+      .fromTo("#st",{{scaleX:0}},{{scaleX:1,duration:.25,ease:"power3.in"}},1.95)
+      .to(["#b1s","#b2s"],{{opacity:.3,duration:.15}},2.1)
+      .to(["#b1s","#b2s"],{{x:{-X},duration:.38,ease:"power3.in",stagger:.05}},2.32)
+      .to("#st",{{x:{-X},duration:.38,ease:"power3.in"}},2.32)
+      .fromTo("#c1s",{{x:{-X}}},{{x:0,duration:.5,ease:"expo.out"}},2.7)
+      .fromTo("#c2s",{{x:{-X}}},{{x:0,duration:.55,ease:"expo.out"}},2.78)
+      .fromTo("#c3s",{{x:{-X},opacity:0}},{{x:0,opacity:.7,duration:.55,ease:"expo.out"}},2.9)
+      .to(["#c1s","#c2s","#c3s"],{{x:{X},duration:.38,ease:"power3.in",stagger:.04}},3.72)
+      .fromTo("#e1s",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:.6,ease:"power4.out"}},4.1)
+      .fromTo("#e2s",{{y:40,opacity:0}},{{y:0,opacity:1,duration:.5,ease:"power3.out"}},4.45)
+      .fromTo("#e3s",{{y:40,opacity:0}},{{y:0,opacity:1,duration:.5,ease:"power3.out"}},4.57)
+      .to(["#e1s","#e2s","#e3s"],{{y:-60,opacity:0,duration:.3,ease:"power3.in"}},6.28);"""
+    return tpl('abre', css, body, js)
 
 def fecha():
     css = f'''{FONTS}
@@ -227,8 +234,10 @@ def index():
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
       <div id="abre" data-composition-id="abre" data-composition-src="compositions/abre.html" data-start="0" data-duration="{D0}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
-      <audio id="sp1" class="clip" src="assets/whoosh.mp3" data-start="1.75" data-duration="1.2" data-track-index="5" data-volume="0.3"></audio>
-      <audio id="sp2" class="clip" src="assets/brilho.mp3" data-start="3.6" data-duration="2" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sp0" class="clip" src="assets/whoosh.mp3" data-start="0" data-duration="1.2" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sp1" class="clip" src="assets/whoosh.mp3" data-start="1.3" data-duration="1.2" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="sp3" class="clip" src="assets/whoosh.mp3" data-start="2.65" data-duration="1.2" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sp2" class="clip" src="assets/impacto.mp3" data-start="4.05" data-duration="2" data-track-index="6" data-volume="0.45"></audio>
       <div id="desfile" data-composition-id="desfile" data-composition-src="compositions/desfile.html" data-start="{D0}" data-duration="{D1}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
       <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="{D0+D1:.2f}" data-duration="{DC}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
       <div id="fecha" data-composition-id="fecha" data-composition-src="compositions/fecha.html" data-start="{D0+D1+DC:.2f}" data-duration="{D2}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
