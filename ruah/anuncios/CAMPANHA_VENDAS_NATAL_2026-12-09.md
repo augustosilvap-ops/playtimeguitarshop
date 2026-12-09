@@ -43,3 +43,11 @@ Criados (pausados) no mesmo conjunto:
 - **Fontes:** `ruah/src/reels/ad_video.py` (roteiros 'fundador' e 'rapido'), `ad_overlay.html` e `ad_estatico.html`.
 - **Ativar só D, E e F.** Os anúncios A, B e C (v1) ficam pausados.
 - **Pendente na loja:** preencher o preço comparativo de R$ 149,90, para o site mostrar o "de/por" que aparece nos anúncios.
+
+## Anúncio G (09/12): cenas de estilo de vida geradas no Higgsfield
+- **ID:** 120250420183690301, pausado.
+- **Vídeo de 15 s:** rua com grafite (costas da We Carry) → amigos na escadaria → chegada na igreja → rua à noite com neon → cartão "R$ 119,90 · COMPRAR".
+- **Cenas:** `ruah/entregas/anuncios/higgsfield/cena_*.mp4`, geradas com Seedance 2.0 Mini (5 créditos cada). Estampas conferidas quadro a quadro: We Carry nas costas e RUAH/sopro no peito idênticos.
+- **Regra aprendida:** a IA só pode ser usada com estampa de letra grande (We Carry) ou com o logo do peito. RUACH e Invisível Move de costas deformam o texto pequeno: não usar.
+- **Pessoas geradas por IA:** são de estilo de vida, nunca apresentadas como clientes ou depoimentos.
+- **Ativar junto:** D, E, F e G.
