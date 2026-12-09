@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(os.pat
 B = '/home/user/ruah_brutos'; C = '/home/user/brutos_camisas/IMG_2863.MOV'
 REND = os.path.join(RAIZ, 'augusto/src/motion/formatos/render_alpha.js'); TRILHA = os.path.join(RAIZ, 'ruah/videos/mil/trilha_v2.mp3')
 def bb(n): return f'{B}/IMG_{n}.MOV'
+H = os.path.join(RAIZ, 'ruah/entregas/anuncios/higgsfield/')
 # (arquivo, início, fim, lentidão, corte_x|None, espelhar, voz(volume), legenda)
 ROT = {
  'fundador': [(bb('2065'), 0.0, 0.9, 2.0, None, False, 0, 'Feita para carregar uma mensagem.'),
@@ -14,6 +15,10 @@ ROT = {
               (C, 247.9, 249.1, 1.0, None, True, 1, 'Gola canelada,'),
               (C, 251.9, 257.3, 1.0, None, True, 1, 'etiqueta estampada e um versículo por dentro.'),
               (C, 257.8, 261.8, 1.0, None, True, 1, 'Essa é a Coleção 001.')],
+ 'ia': [(H+'cena_grafite_a.mp4', 0.0, 3.2, 1.0, None, False, 0, 'Não é sobre o que vestimos.'),
+         (H+'cena_amigos_a.mp4', 0.8, 3.6, 1.0, None, False, 0, 'É sobre o que carregamos.'),
+         (H+'cena_igreja_a.mp4', 0.5, 3.5, 1.0, None, False, 0, 'Na rua. Na igreja. Onde você for.'),
+         (H+'cena_neon_a.mp4', 1.0, 4.0, 1.0, None, False, 0, 'Oversized · 100% algodão')],
  'rapido':   [(bb('2081'), 3.6, 5.6, 1.0, None, False, 0, 'Não é sobre o que vestimos.'),
               (bb('2065'), 0.0, 0.8, 2.0, None, False, 0, 'É sobre o que carregamos.'),
               (bb('2071'), 0.2, 1.2, 1.3, None, False, 0, 'Oversized · 100% algodão'),
