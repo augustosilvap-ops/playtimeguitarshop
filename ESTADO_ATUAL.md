@@ -16,6 +16,8 @@
 - **FRETE (08/12):** a partir de agora é sempre pago pelo cliente. O Augusto vai tirar as tarifas grátis no painel. Com a Shopify conectada, falta: cálculo automático pelo CEP (Melhor Envio ou tabela por região), tirar a barra de frete da sacola e do anúncio (tema não publicado + prévia) e atualizar a página "Trocas e envios". A Shopify estava desconectada (login expirado) em 08/12.
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.
 
+- **Anúncio de vendas (09/12):** campanha criada **pausada**, com 3 criativos. Detalhes: `ruah/anuncios/CAMPANHA_VENDAS_NATAL_2026-12-09.md`. Falta o ok final do Augusto para ativar. Estudo da Biblioteca de Anúncios: `ruah/anuncios/ESTUDO_BIBLIOTECA_META_2026-12-09.md`.
+
 ## @augustosilva.p
 - **Reel do sistema do espetáculo (Seduca):** v1 pronta (1min58), aguardando avaliação. Opção de versão de 60 s.
 - **Reels de teste com poucas visualizações:** foi oferecida a reescrita dos ganchos e legendas.
