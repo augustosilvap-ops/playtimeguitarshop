@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Primor Studio · Catálogo de Atacado 2027</title>
+<style>
+@font-face{font-family:CG;src:url(fontes/cg300n.ttf);font-weight:300}
+@font-face{font-family:CG;src:url(fontes/cg500n.ttf);font-weight:500}
+@font-face{font-family:CG;src:url(fontes/cg300i.ttf);font-weight:300;font-style:italic}
+@font-face{font-family:CG;src:url(fontes/cg400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:Lato;src:url(fontes/lato400.woff2);font-weight:400}
+@font-face{font-family:Lato;src:url(fontes/lato700.woff2);font-weight:700}
+@font-face{font-family:Lato;src:url(fontes/lato900.woff2);font-weight:900}
+:root{
+  --papel:#F4EFE6; --papel2:#EBE3D5; --linha:#D9CCB6;
+  --cafe:#3A2620; --texto:#4A3B33; --suave:#85766A;
+  --oliva:#2E3121; --ouro:#B08A4F; --ouro2:#D9B77A;
+}
+@page{size:952px 1270px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#cfc7ba}
+body{font-family:Lato,sans-serif;color:var(--texto);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:952px;height:1270px;background:var(--papel);position:relative;overflow:hidden;margin:0 auto 24px;page-break-after:always;break-after:page}
+@media print{.pg{margin:0}}
+.in{position:absolute;inset:56px 56px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--linha);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.top b{color:var(--cafe);font-weight:900;letter-spacing:.22em}
+.foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+h1,h2{font-family:CG;font-weight:500;color:var(--cafe);letter-spacing:-.01em;line-height:1}
+h2{font-size:68px;margin-top:14px}
+h2 i{font-weight:300;font-style:italic}
+.lead{font-size:19px;line-height:1.6;color:var(--texto);max-width:700px;margin-top:18px}
+.cap{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin-top:10px}
+.ph{background-size:cover;background-position:center;background-color:var(--papel2)}
+
+/* CAPA */
+.capa{background:var(--oliva)}
+.capa .foto{position:absolute;inset:0;background:url(img/cabide.jpg) center 62%/cover}
+.capa .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,12,.0) 30%,rgba(20,20,12,.55) 62%,rgba(18,18,10,.92) 100%)}
+.capa .faixa{position:absolute;left:0;right:0;top:0;height:230px;background:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.capa .faixa img{width:250px}
+.capa .faixa span{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--suave)}
+.capa .txt{position:absolute;left:64px;right:64px;bottom:64px;color:var(--papel)}
+.capa h1{font-size:92px;color:var(--papel);line-height:.95}
+.capa h1 i{font-weight:300;font-style:italic;color:var(--ouro2)}
+.capa p{font-size:20px;line-height:1.55;margin-top:22px;max-width:620px;color:#E9E1D2}
+.capa .base{display:flex;justify-content:space-between;margin-top:40px;padding-top:18px;border-top:1px solid rgba(233,225,210,.3);font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro2)}
+
+/* SERVIÇOS */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.tres .n{font-family:CG;font-size:54px;color:var(--ouro);line-height:1}
+.tres h3{font-size:19px;font-weight:900;color:var(--cafe);margin:14px 0 8px}
+.tres p{font-size:15.5px;line-height:1.6}
+.quem{margin-top:48px;display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:stretch}
+.quem .ph{height:430px}
+.quem ul{list-style:none;border-top:1px solid var(--linha)}
+.quem li{display:flex;justify-content:space-between;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--linha);font-family:CG;font-size:29px;color:var(--cafe)}
+.quem li small{font-family:Lato;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+
+/* MODELOS */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:38px}
+.mod{background:#fff8ee;border:1px solid var(--linha)}
+.mod .ph{height:300px}
+.mod .c{padding:26px 28px 28px}
+.mod .tag{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.mod h3{font-family:CG;font-weight:500;font-size:35px;color:var(--cafe);margin:8px 0 6px;line-height:1}
+.mod .comp{font-size:15px;color:var(--suave);margin-bottom:16px}
+.mod dl{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--linha)}
+.mod dt,.mod dd{padding:10px 0;border-bottom:1px solid var(--linha);font-size:14.5px}
+.mod dt{font-weight:700;color:var(--cafe);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding-top:12px}
+.nota{font-size:13px;line-height:1.6;color:var(--suave);margin-top:24px}
+
+/* MEDIDAS */
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{background:var(--cafe);color:var(--papel);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:22px 0}
+td{text-align:center;font-size:26px;padding:32px 0;border-bottom:1px solid var(--linha);color:var(--texto)}
+td:first-child{font-family:CG;font-weight:500;font-size:34px;color:var(--cafe)}
+tr:nth-child(even) td{background:var(--papel2)}
+.medir{display:grid;grid-template-columns:420px 1fr;gap:40px;align-items:center;margin-top:64px}
+.medir p{font-size:16px;line-height:1.65}
+.medir p+p{margin-top:12px}
+
+/* PROJETO */
+.proj{display:grid;grid-template-columns:1fr 300px;gap:34px;margin-top:34px}
+.proj .ph{height:760px;background-size:118%;background-position:center 55%}
+.proj aside{display:flex;flex-direction:column;justify-content:space-between}
+.proj .bloco{border-top:1px solid var(--linha);padding:16px 0}
+.proj .bloco b{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cafe);margin-bottom:6px}
+.proj .bloco span{font-size:15px;line-height:1.55}
+.verso{font-family:CG;font-style:italic;font-weight:300;font-size:30px;line-height:1.25;color:var(--cafe)}
+.verso small{display:block;font-family:Lato;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);margin-top:12px}
+
+/* EDITORIAL */
+.ed{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:var(--papel)}
+.ed .ph{position:relative}
+.ed .lbl{position:absolute;left:22px;bottom:20px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.ed .meio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:430px;background:var(--papel);padding:34px 38px;text-align:center;z-index:2}
+.ed .meio h2{font-size:50px;margin:10px 0 12px}
+.ed .meio p{font-size:15.5px;line-height:1.6}
+
+/* PEDIDO */
+.passos{margin-top:34px;border-top:1px solid var(--linha)}
+.passo{display:grid;grid-template-columns:90px 1fr;padding:30px 0;border-bottom:1px solid var(--linha)}
+.passo .n{font-family:CG;font-size:46px;color:var(--ouro);line-height:1}
+.passo h3{font-size:19px;font-weight:900;color:var(--cafe)}
+.passo p{font-size:15.5px;line-height:1.55;margin-top:5px}
+.cta{margin-top:50px;background:var(--cafe);color:var(--papel);padding:50px 44px;display:flex;justify-content:space-between;align-items:center}
+.cta .k{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro2)}
+.cta .tel{font-family:CG;font-weight:500;font-size:58px;line-height:1;margin:12px 0 8px}
+.cta .s{font-size:14px;color:#D8CDBB}
+.cta a{display:inline-block;background:var(--ouro2);color:var(--cafe);text-decoration:none;font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;padding:20px 26px}
+.assin{font-family:CG;font-style:italic;font-weight:300;font-size:40px;color:var(--cafe);margin-top:46px}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="pg capa">
+  <div class="foto"></div><div class="veu"></div>
+  <div class="faixa"><img src="img/logo.png" alt="Primor Studio"><span>Catálogo de atacado · 2027</span></div>
+  <div class="txt">
+    <h1>Camisetas que<br><i>carregam</i> a sua mensagem.</h1>
+    <p>Criação e produção de camisetas personalizadas para igrejas, ministérios, eventos e marcas.</p>
+    <div class="base"><span>Primor Studio</span><span>Atacado · Sob encomenda</span></div>
+  </div>
+</section>
+
+<!-- 2 · O QUE FAZEMOS -->
+<section class="pg"><div class="in">
+  <div class="top"><b>Primor Studio</b><span>01 / O que fazemos</span></div>
+  <div class="eyebrow" style="margin-top:46px">Camisetas personalizadas</div>
+  <h2>Da ideia à <i>peça pronta.</i></h2>
+  <p class="lead">A Primor cria e produz a camiseta da sua igreja, do seu evento ou da sua marca. Você traz o tema, o versículo ou a arte, e a gente cuida do resto.</p>
+  <div class="tres">
+    <div><div class="n">01</div><h3>Criação da arte</h3><p>Desenvolvemos a estampa a partir da sua ideia. Se você já tem a arte, ajustamos para a produção.</p></div>
+    <div><div class="n">02</div><h3>Aprovação no mockup</h3><p>Você vê a camiseta montada, frente e costas, antes de qualquer peça ser produzida.</p></div>
+    <div><div class="n">03</div><h3>Produção em quantidade</h3><p>Modelo, cor e grade de P a GG escolhidos por você, com o mesmo padrão em todas as peças.</p></div>
+  </div>
+  <div class="quem">
+    <div class="ph" style="background-image:url(img/homem_close.jpg);background-position:center 30%"></div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px">Para quem fazemos</div>
+      <ul>
+        <li>Igrejas e ministérios <small>Ano profético, campanhas</small></li>
+        <li>Conferências e congressos <small>Kits e equipe</small></li>
+        <li>Louvor e voluntários <small>Uniforme da equipe</small></li>
+        <li>Retiros e acampamentos <small>Lembrança do encontro</small></li>
+        <li>Marcas e empresas <small>Coleção própria</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Catálogo de atacado 2027</span><span>02 / 07</span></div>
+</div></section>
+
+<!-- 3 · MODELOS -->
+<section class="pg"><div class="in">
+  <div class="top"><b>Primor Studio</b><span>02 / Modelos de camiseta</span></div>
+  <div class="eyebrow" style="margin-top:46px">A base da sua estampa</div>
+  <h2>Dois tecidos, <i>um padrão.</i></h2>
+  <p class="lead">Modelagem oversized nos dois modelos. Escolha o toque que combina com o seu projeto.</p>
+  <div class="mods">
+    <div class="mod">
+      <div class="ph" style="background-image:url(img/tecido_real.png)"></div>
+      <div class="c">
+        <div class="tag">Modelo 01</div>
+        <h3>Oversized Suedine</h3>
+        <div class="comp">50% algodão · 50% poliéster</div>
+        <dl>
+          <dt>Malha</dt><dd>Suedine, toque agradável</dd>
+          <dt>Gramatura</dt><dd>220 g</dd>
+          <dt>Caimento</dt><dd>Amplo e moderno</dd>
+          <dt>Acabamento</dt><dd>Reforço de ombro a ombro</dd>
+          <dt>Tamanhos</dt><dd>P, M, G e GG</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mod">
+      <div class="ph" style="background-image:url(img/gola.png)"></div>
+      <div class="c">
+        <div class="tag">Modelo 02</div>
+        <h3>Oversized Soft Cotton</h3>
+        <div class="comp">96% algodão · 4% elastano</div>
+        <dl>
+          <dt>Toque</dt><dd>Extremamente macio</dd>
+          <dt>Gola</dt><dd>Canelada premium</dd>
+          <dt>Caimento</dt><dd>Oversized moderno</dd>
+          <dt>Uso</dt><dd>Conforto no dia a dia</dd>
+          <dt>Tamanhos</dt><dd>Consulte a grade</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <p class="nota">Foto 01: tecido real. Foto 02: detalhe ilustrativo da gola. As cores podem variar conforme a iluminação e a tela.</p>
+  <div class="foot"><span>Catálogo de atacado 2027</span><span>03 / 07</span></div>
+</div></section>
+
+<!-- 4 · MEDIDAS -->
+<section class="pg"><div class="in">
+  <div class="top"><b>Primor Studio</b><span>03 / Guia de tamanhos</span></div>
+  <div class="eyebrow" style="margin-top:46px">Oversized Suedine</div>
+  <h2>Encontre o <i>caimento ideal.</i></h2>
+  <table>
+    <tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th><th>Mangas</th></tr>
+    <tr><td>P</td><td>52 cm</td><td>71 cm</td><td>24 cm</td></tr>
+    <tr><td>M</td><td>55 cm</td><td>73 cm</td><td>25 cm</td></tr>
+    <tr><td>G</td><td>58 cm</td><td>75 cm</td><td>26 cm</td></tr>
+    <tr><td>GG</td><td>61 cm</td><td>77 cm</td><td>27 cm</td></tr>
+  </table>
+  <div class="medir">
+    <svg viewBox="0 0 420 330" width="420" height="330" fill="none">
+      <path d="M150 30 C175 62 245 62 270 30 L340 52 L400 150 L340 182 L318 140 L318 310 L102 310 L102 140 L80 182 L20 150 L80 52 Z" stroke="#3A2620" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M150 30 C175 62 245 62 270 30" stroke="#3A2620" stroke-width="7" opacity=".25"/>
+      <g stroke="#B08A4F" stroke-width="2"><line x1="102" y1="220" x2="318" y2="220"/><path d="M112 213 L102 220 L112 227 M308 213 L318 220 L308 227"/>
+      <line x1="140" y1="56" x2="140" y2="306"/><path d="M133 66 L140 56 L147 66 M133 296 L140 306 L147 296"/>
+      <line x1="346" y1="64" x2="388" y2="140"/><path d="M344 76 L346 64 L356 70 M376 136 L388 140 L388 128"/></g>
+      <g font-family="Lato" font-size="13" fill="#4A3B33"><text x="210" y="244" text-anchor="middle" font-weight="700">Largura</text><text x="150" y="110">Comprimento</text><text x="370" y="88">Manga</text></g>
+    </svg>
+    <div>
+      <p><b style="color:var(--cafe)">Como medir:</b> estique na mesa uma camiseta que já veste bem e compare com a tabela.</p>
+      <p>Tolerância de fabricação de até 2 cm para mais ou para menos.</p>
+      <p>Medidas da Oversized Soft Cotton: enviamos junto com a proposta.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Catálogo de atacado 2027</span><span>04 / 07</span></div>
+</div></section>
+
+<!-- 5 · PROJETO EM DESTAQUE -->
+<section class="pg"><div class="in">
+  <div class="top"><b>Primor Studio</b><span>04 / Projeto em destaque</span></div>
+  <div class="eyebrow" style="margin-top:46px">Feito pela Primor · 2027</div>
+  <h2>Bondade <i>de Deus.</i></h2>
+  <div class="proj">
+    <div class="ph" style="background-image:url(img/flat.jpg)"></div>
+    <aside>
+      <div>
+        <p style="font-size:16.5px;line-height:1.6">Uma camiseta criada e produzida pela Primor para o Ano Profético 2027. Frente discreta e uma composição de impacto nas costas.</p>
+        <div style="margin-top:26px">
+          <div class="bloco"><b>Frente</b><span>Assinatura pequena no peito, com coroa.</span></div>
+          <div class="bloco"><b>Costas</b><span>Coroa de folhas douradas e Salmos 27:13.</span></div>
+          <div class="bloco"><b>Cor</b><span>Verde oliva.</span></div>
+          <div class="bloco" style="border-bottom:1px solid var(--linha)"><b>Como pedir</b><span>Pronta, como está, ou como ponto de partida para a camiseta da sua igreja.</span></div>
+        </div>
+      </div>
+      <div class="verso">“Viverei até ver a bondade do Senhor na terra.”<small>Salmos 27:13</small></div>
+    </aside>
+  </div>
+  <div class="foot"><span>Catálogo de atacado 2027</span><span>05 / 07</span></div>
+</div></section>
+
+<!-- 6 · EDITORIAL -->
+<section class="pg">
+  <div class="ed">
+    <div class="ph" style="background-image:url(img/homem_andando.jpg);background-position:center 25%"><span class="lbl">Frente</span></div>
+    <div class="ph" style="background-image:url(img/mulher_costas.jpg);background-position:center 30%"><span class="lbl">Costas</span></div>
+    <div class="ph" style="background-image:url(img/mulher_sentada.jpg);background-position:center 30%"></div>
+    <div class="ph" style="background-image:url(img/mulher_costas_rua.jpg);background-position:center 30%"></div>
+    <div class="meio">
+      <div class="eyebrow">05 / Editorial</div>
+      <h2>Fé para o <i>dia a dia.</i></h2>
+      <p>Uma mesma mensagem vestida por toda a igreja, em cultos, conferências, equipes e encontros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · PEDIDO -->
+<section class="pg"><div class="in">
+  <div class="top"><b>Primor Studio</b><span>06 / Pedidos no atacado</span></div>
+  <div class="eyebrow" style="margin-top:46px">Como funciona</div>
+  <h2>Sua mensagem. <i>Sua camiseta.</i></h2>
+  <p class="lead">Cada pedido recebe uma proposta feita para ele, com valores por volume.</p>
+  <div class="passos">
+    <div class="passo"><div class="n">01</div><div><h3>Conte a sua ideia</h3><p>Tema, versículo, arte pronta ou uma camiseta deste catálogo.</p></div></div>
+    <div class="passo"><div class="n">02</div><div><h3>Aprove a arte</h3><p>Enviamos o mockup da peça para você aprovar antes da produção.</p></div></div>
+    <div class="passo"><div class="n">03</div><div><h3>Escolha modelo e grade</h3><p>Suedine ou Soft Cotton, cor e a quantidade de cada tamanho, de P a GG.</p></div></div>
+    <div class="passo"><div class="n">04</div><div><h3>Produção e entrega</h3><p>Combinamos valores, prazo e frete na proposta.</p></div></div>
+  </div>
+  <div class="cta">
+    <div><div class="k">Solicite sua proposta</div><div class="tel">(41) 98490-8232</div><div class="s">WhatsApp comercial da Primor Studio</div></div>
+    <a href="https://wa.me/5541984908232?text=Ol%C3%A1%2C%20vim%20pelo%20cat%C3%A1logo%20da%20Primor%20e%20quero%20uma%20proposta.">Conversar no WhatsApp</a>
+  </div>
+  <div class="assin">Criado com intenção. Feito com primor.</div>
+  <div class="foot"><span>Catálogo de atacado 2027</span><span>07 / 07</span></div>
+</div></section>
+
+</body>
+</html>
