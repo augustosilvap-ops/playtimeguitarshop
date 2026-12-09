@@ -29,3 +29,17 @@ Aprovação do Augusto em 09/12: pixel ok ("Sim") e orçamento de R$ 30/dia por 
   - Pausar o criativo que gastar R$ 30 sem nenhuma adição ao carrinho.
   - Pausar a campanha se o custo por compra passar de R$ 60 depois de R$ 120 gastos.
 - **Na loja, o preço "de" está vazio:** compare_at = 0, então o site não mostra o "de R$ 149,90" que aparece no carrossel C. Sugestão: preencher o preço comparativo com R$ 149,90 na Shopify.
+
+## v2 dos criativos (09/12, depois do "certeza que são os melhores?")
+A crítica da v1: gancho fraco no 1º segundo, preço só no fim, legenda pequena, ninguém mostrando a peça e o carrossel do Natal com muito texto.
+
+Criados (pausados) no mesmo conjunto:
+| ID | Criativo |
+|---|---|
+| 120250419700280301 | **D · Fundador mostrando a coleção** (22 s, voz do Augusto, IMG_2863 desespelhado; preço na tela o tempo todo) |
+| 120250419700830301 | **E · Rápido 12 s** (estampa inteira no 1º segundo, cortes rápidos, preço fixo) |
+| 120250419701090301 | **F · Carrossel de estáticos com preço** (foto oficial + faixa com nome, de/por e COMPRAR) |
+
+- **Fontes:** `ruah/src/reels/ad_video.py` (roteiros 'fundador' e 'rapido'), `ad_overlay.html` e `ad_estatico.html`.
+- **Ativar só D, E e F.** Os anúncios A, B e C (v1) ficam pausados.
+- **Pendente na loja:** preencher o preço comparativo de R$ 149,90, para o site mostrar o "de/por" que aparece nos anúncios.
