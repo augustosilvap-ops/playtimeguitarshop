@@ -69,3 +69,10 @@ Para os outros projetos, troque o nome e o arquivo:
 - **Outras frentes:** `OUTRAS_FRENTES.md`
 
 Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
+
+## Primor Studio — catálogo de atacado 2027 (10/12/2026)
+- Augusto escolheu o **Modelo 1 (Ateliê)**: `primor/catalogo_atacado_2027/modelo1_atelie.html` → `PRIMOR_Catalogo_Atacado_2027.pdf` (render com Playwright, página 952×1270).
+- Só a camiseta Oversized Suedine (50/50, 220 g). Primor só produz; arte e mockup cobrados à parte, só se pedirem.
+- Bondade de Deus no atacado: 10–49 R$ 70,00 · 50–99 R$ 64,90 · 100–299 R$ 59,90 · 300+ R$ 54,90 (loja R$ 99,90). Outras estampas e cores: cotação.
+- Não citar o fornecedor (Zimm) nem os preços de custo dele.
+- Calculadora de DTF (web) adiada: ficar só no PDF por enquanto.
