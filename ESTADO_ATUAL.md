@@ -78,3 +78,11 @@ Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
 - Calculadora de DTF (web) adiada: ficar só no PDF por enquanto.
 
 - 10/12: anúncio 9:16 "Natal na contramão" feito em `ruah/entregas/reels_dez/anuncio_natal/` (render fora do git) + textos em TEXTOS_ANUNCIO.md. Não subir antes do site estar em R$ 119,90. Shopify segue sem login nesta sessão.
+
+## RUAH · Campanha de vendas "Natal na contramão" — ATIVA desde 10/12/2026
+- Conta BM - 01 - RUAH. Campanha 120250439780360301, objetivo Vendas, orçamento R$ 30/dia (CBO); conjunto 120250439782900301 termina 20/12 23:59 (10 dias ≈ R$ 300).
+- Conjunto: Brasil, 18–35 (sugestão; Advantage+ ligado), interesses do público salvo de streetwear, otimização visualizações da página de destino, pixel 1448082116875073.
+- Anúncios: AN 01 vídeo 9:16 (120250439803810301), AN 02 carrossel 6 cards (120250439811910301), AN 03 estático 4:5 (120250439816470301). Botão Comprar agora → useruah.com.
+- Criativos em ruah/entregas/reels_dez/anuncio_natal/estaticos/ (gerar_estaticos.py).
+- PENDENTE: site ainda R$ 149,90 + frete grátis (Shopify desconectado). Ajustar preço para R$ 119,90 o quanto antes.
+- Conferir entrega, CPM e cliques em 12/12; sem mudanças sem ok do Augusto.
