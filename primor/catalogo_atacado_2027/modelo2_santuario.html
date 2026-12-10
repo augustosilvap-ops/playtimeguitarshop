@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Primor · Modelo 2 · Santuário</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--preto:#0F0E0C;--painel:#181611;--ouro:#C9A35F;--ouro2:#E8D19C;--osso:#EDE5D3;--fio:rgba(201,163,95,.35);--suave:rgba(237,229,211,.68)}
+body{font-family:Manrope,sans-serif;color:var(--osso)}
+.pg{background:var(--preto)}
+.pg:before{content:"";position:absolute;inset:26px;border:1px solid var(--fio);pointer-events:none;z-index:5}
+.pg:after{content:"";position:absolute;inset:32px;border:1px solid rgba(201,163,95,.15);pointer-events:none;z-index:5}
+.ins{font-family:Cinzel;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.05}
+.ouro{background:linear-gradient(180deg,#F1DDA8 0%,#C9A35F 45%,#9C7636 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver{font-family:Cormorant;font-style:italic}
+.lb{font-family:Cinzel;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
+.arco{border-radius:999px 999px 0 0;background-size:cover;background-position:center;outline:1px solid var(--fio);outline-offset:10px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ouro);margin:22px 0}
+.orn:before,.orn:after{content:"";width:80px;height:1px;background:var(--fio)}
+.cen{text-align:center}
+.cab{position:absolute;left:70px;right:70px;top:62px;display:flex;justify-content:space-between;font-size:11.5px}
+.rod{position:absolute;left:70px;right:70px;bottom:58px;display:flex;justify-content:space-between;font-size:11.5px;opacity:.75}
+p{font-size:17px;line-height:1.65;color:var(--suave)}
+/* 1 */
+.c1 .logo{position:absolute;left:50%;top:84px;transform:translateX(-50%);width:200px}
+.c1 .arco{position:absolute;left:50%;top:270px;width:560px;height:680px;margin-left:-280px;background-image:url(img/cabide.jpg);background-position:center 45%}
+.c1 h1{position:absolute;left:70px;right:70px;top:1000px;font-size:54px}
+.c1 .s{position:absolute;left:70px;right:70px;top:1080px;font-size:14px;letter-spacing:.3em}
+/* 2 */
+.c2 .t{position:absolute;left:90px;right:90px;top:150px}
+.c2 h2{font-size:54px}
+.c2 .t p{max-width:620px;margin:0 auto}
+.tri{position:absolute;left:90px;right:90px;top:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tri .arco{height:420px;outline-offset:6px}
+.tri h3{font-family:Cinzel;font-weight:600;font-size:19px;letter-spacing:.06em;margin:30px 0 8px;color:var(--ouro2)}
+.tri .lb{font-size:10.5px}
+.tri p{font-size:16px;margin-top:10px}
+/* 3 */
+.c3 .arco{position:absolute;left:90px;top:150px;width:400px;height:620px;background-image:url(img/gola_real.jpg);background-position:center 30%}
+.c3 .tec{position:absolute;left:90px;top:820px;width:400px;height:300px;background:url(img/tecido_real.png) center/cover;outline:1px solid var(--fio);outline-offset:10px}
+.c3 .spec{position:absolute;left:550px;right:90px;top:170px}
+.c3 h2{font-size:44px}
+.c3 dl{margin-top:40px}
+.c3 dt{font-family:Cinzel;font-size:12px;letter-spacing:.24em;color:var(--ouro);margin-top:22px}
+.c3 dd{font-size:18px;padding:8px 0 14px;border-bottom:1px solid var(--fio)}
+.c3 .tam{display:flex;gap:10px;margin-top:40px}
+.c3 .tam span{width:54px;height:54px;border:1px solid var(--ouro);display:grid;place-items:center;font-family:Cinzel;font-size:18px;color:var(--ouro2)}
+/* 4 */
+.c4 h2{position:absolute;left:70px;right:70px;top:170px;font-size:56px}
+.c4 table{position:absolute;left:110px;right:110px;top:380px;width:calc(100% - 220px);border-collapse:collapse;text-align:center}
+.c4 th{font-family:Cinzel;font-weight:400;font-size:12px;letter-spacing:.24em;color:var(--ouro);padding-bottom:20px;border-bottom:1px solid var(--ouro)}
+.c4 td{font-size:24px;padding:32px 0;border-bottom:1px solid var(--fio)}
+.c4 td:first-child{font-family:Cinzel;font-size:34px;color:var(--ouro2)}
+.c4 .n{position:absolute;left:110px;right:110px;top:960px}
+/* 5 */
+.c5 .arco{position:absolute;left:90px;top:120px;width:440px;height:1030px;background-image:url(img/mulher_costas.jpg);background-position:center 28%}
+.c5 .tx{position:absolute;left:580px;right:90px;top:150px}
+.c5 h2{font-size:50px}
+.c5 .verso{font-size:30px;line-height:1.3;margin:34px 0;color:var(--ouro2)}
+.c5 .item{border-top:1px solid var(--fio);padding:14px 0;font-size:16px;color:var(--suave)}
+.c5 .item b{display:block;font-family:Cinzel;font-weight:400;font-size:11.5px;letter-spacing:.2em;color:var(--ouro);margin-bottom:4px}
+.c5 .preco{position:absolute;left:580px;right:90px;bottom:120px}
+.c5 .preco .ins{font-size:60px}
+/* 6 */
+.c6 h2{position:absolute;left:70px;right:70px;top:140px;font-size:52px}
+.tres{position:absolute;left:90px;right:90px;top:320px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tres .arco{height:640px;outline-offset:6px}
+.c6 .ver{position:absolute;left:90px;right:90px;top:1050px;font-size:28px;color:var(--ouro2)}
+/* 7 */
+.c7 h2{position:absolute;left:70px;right:70px;top:150px;font-size:52px}
+.c7 .sub{position:absolute;left:150px;right:150px;top:300px}
+.tab{position:absolute;left:110px;right:110px;top:440px}
+.tab div{display:flex;justify-content:space-between;align-items:baseline;padding:28px 10px;border-bottom:1px solid var(--fio)}
+.tab div:first-child{border-top:1px solid var(--ouro)}
+.tab .q{font-family:Cinzel;font-size:24px;letter-spacing:.06em}
+.tab .v{font-family:Cinzel;font-size:46px;font-weight:600}
+.tab .v small{font-size:16px;margin-right:10px}
+.c7 .obs{position:absolute;left:110px;right:110px;top:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;text-align:center}
+.c7 .obs p{font-size:15px}
+.c7 .obs b{display:block;font-family:Cinzel;font-weight:400;font-size:12px;letter-spacing:.22em;color:var(--ouro);margin-bottom:8px}
+/* 8 */
+.c8 .logo{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:240px}
+.c8 h2{position:absolute;left:70px;right:70px;top:400px;font-size:50px}
+.c8 .ps{position:absolute;left:110px;right:110px;top:560px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px 50px;text-align:left}
+.c8 .ps b{display:block;font-family:Cinzel;font-weight:400;font-size:20px;color:var(--ouro2);margin-bottom:6px}
+.c8 .ps p{font-size:16.5px}
+.c8 .tel{position:absolute;left:70px;right:70px;top:860px;font-size:58px}
+.c8 a{position:absolute;left:50%;top:960px;transform:translateX(-50%);background:linear-gradient(180deg,#E8D19C,#B98F4C);color:#1a160e;text-decoration:none;font-family:Cinzel;font-weight:600;letter-spacing:.2em;font-size:14px;padding:20px 40px}
+.c8 .ver{position:absolute;left:70px;right:70px;top:1100px;font-size:26px;color:var(--ouro)}
+</style></head><body>
+
+<section class="pg c1 cen"><img class="logo" src="img/logo_ouro.png" alt="Primor Studio"><div class="arco"></div>
+<h1 class="ins ouro">Camisetas no atacado</h1><div class="s lb">Catálogo 2027 · Igrejas · Eventos · Marcas</div></section>
+
+<section class="pg c2 cen"><div class="cab lb"><span>Primor Studio</span><span>O que fazemos</span></div>
+<div class="t"><h2 class="ins ouro">Sua mensagem,<br>vestida pela igreja</h2><div class="orn">✦</div><p>A Primor produz camisetas no atacado para igrejas, ministérios, eventos e marcas. Escolha uma estampa nossa ou envie a sua arte.</p></div>
+<div class="tri"><div><div class="arco" style="background-image:url(img/flat.jpg);background-size:220%;background-position:92% 45%"></div><h3>Bondade de Deus</h3><div class="lb">Pronta para pedir</div><p>Preço fechado por quantidade.</p></div>
+<div><div class="arco" style="background-image:url(img/tecido_real.png)"></div><h3>A sua estampa</h3><div class="lb">Sob cotação</div><p>Envie a arte e escolha a cor.</p></div>
+<div><div class="arco" style="background-image:url(img/homem_close.jpg);background-position:center 25%"></div><h3>Arte e mockup</h3><div class="lb">Opcional</div><p>Criamos para você, com valor à parte.</p></div></div>
+<div class="rod lb"><span>Atacado 2027</span><span>II</span></div></section>
+
+<section class="pg c3"><div class="cab lb"><span>Primor Studio</span><span>A camiseta</span></div>
+<div class="arco"></div><div class="tec"></div>
+<div class="spec"><div class="lb">Foto real da peça</div><h2 class="ins ouro" style="margin-top:14px">Oversized<br>Suedine</h2><p style="margin-top:12px">50% algodão · 50% poliéster</p>
+<dl><dt>Malha</dt><dd>Suedine, toque agradável</dd><dt>Gramatura</dt><dd>220 g</dd><dt>Modelagem</dt><dd>Oversized, caimento amplo</dd><dt>Reforço</dt><dd>De ombro a ombro</dd><dt>Gola</dt><dd>Ribana canelada, etiqueta Primor</dd></dl>
+<div class="tam"><span>P</span><span>M</span><span>G</span><span>GG</span></div></div>
+<div class="rod lb"><span>A cor pode variar conforme a tela</span><span>III</span></div></section>
+
+<section class="pg c4 cen"><div class="cab lb"><span>Primor Studio</span><span>Tamanhos</span></div>
+<h2 class="ins ouro">Guia de medidas</h2>
+<table><tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th><th>Manga</th></tr>
+<tr><td>P</td><td>52 cm</td><td>71 cm</td><td>24 cm</td></tr><tr><td>M</td><td>55 cm</td><td>73 cm</td><td>25 cm</td></tr>
+<tr><td>G</td><td>58 cm</td><td>75 cm</td><td>26 cm</td></tr><tr><td>GG</td><td>61 cm</td><td>77 cm</td><td>27 cm</td></tr></table>
+<div class="n"><div class="orn">✦</div><p>Estique na mesa uma camiseta que já veste bem e compare com a tabela.<br>As medidas podem variar até 2 cm para mais ou para menos.</p></div>
+<div class="rod lb"><span>Oversized Suedine</span><span>IV</span></div></section>
+
+<section class="pg c5"><div class="arco"></div>
+<div class="tx"><div class="lb">Projeto Primor · 2027</div><h2 class="ins ouro" style="margin-top:18px">Bondade<br>de Deus</h2>
+<div class="ver verso">“Viverei até ver a bondade do Senhor na terra.”</div>
+<div class="item"><b>Frente</b>Assinatura discreta no peito, com coroa.</div><div class="item"><b>Costas</b>Coroa de folhas douradas e Salmos 27:13.</div><div class="item"><b>Cor</b>Verde oliva.</div></div>
+<div class="preco"><div class="lb">No atacado, a partir de</div><div class="ins ouro">R$ 70,00</div><p>por peça, a partir de 10 peças.</p></div></section>
+
+<section class="pg c6 cen"><h2 class="ins ouro">Fé para o dia a dia</h2>
+<div class="tres"><div class="arco" style="background-image:url(img/homem_frente.jpg);background-position:center 20%"></div><div class="arco" style="background-image:url(img/mulher_costas_rua.jpg);background-position:center 25%"></div><div class="arco" style="background-image:url(img/mulher_sentada.jpg);background-position:center 30%"></div></div>
+<div class="ver">Uma mesma mensagem vestida por toda a igreja.</div>
+<div class="rod lb"><span>Editorial</span><span>VI</span></div></section>
+
+<section class="pg c7 cen"><div class="cab lb"><span>Primor Studio</span><span>Atacado</span></div>
+<h2 class="ins ouro">Bondade de Deus<br>por quantidade</h2>
+<p class="sub">Valor por camiseta, com estampa na frente e nas costas. Na loja, a mesma peça sai por R$ 99,90.</p>
+<div class="tab"><div><span class="q">10 a 49 peças</span><span class="v ouro"><small>R$</small>70,00</span></div><div><span class="q">50 a 99 peças</span><span class="v ouro"><small>R$</small>64,90</span></div><div><span class="q">100 a 299 peças</span><span class="v ouro"><small>R$</small>59,90</span></div><div><span class="q">300 ou mais</span><span class="v ouro"><small>R$</small>54,90</span></div></div>
+<div class="obs"><div><b>Pedido mínimo</b><p>10 peças, na grade que você escolher.</p></div><div><b>Outras estampas</b><p>Outras artes e cores são cotadas antes.</p></div><div><b>À parte</b><p>Frete. Arte e mockup, se você pedir.</p></div></div>
+<div class="rod lb"><span>Valores para 2027</span><span>VII</span></div></section>
+
+<section class="pg c8 cen"><img class="logo" src="img/logo_ouro.png" alt="Primor Studio">
+<h2 class="ins ouro">Faça o seu pedido</h2>
+<div class="ps"><div><b>Escolha a camiseta</b><p>A Bondade de Deus, ou a sua arte para cotação.</p></div><div><b>Monte a grade</b><p>Quantas peças de cada tamanho, mínimo de 10.</p></div><div><b>Confirme</b><p>Valor, prazo e frete pelo WhatsApp.</p></div><div><b>Receba</b><p>Peças no mesmo padrão, no seu endereço.</p></div></div>
+<div class="tel ins ouro">(41) 98490-8232</div>
+<a href="https://wa.me/5541984908232?text=Ol%C3%A1%2C%20vim%20pelo%20cat%C3%A1logo%20da%20Primor%20e%20quero%20uma%20proposta.">Pedir proposta</a>
+<div class="ver">Criado com intenção. Feito com primor.</div></section>
+</body></html>

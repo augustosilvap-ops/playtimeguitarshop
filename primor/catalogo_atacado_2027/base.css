@@ -1,0 +1,21 @@
+@font-face{font-family:'Anton';src:url(fontes/Anton-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Archivo';src:url(fontes/Archivo-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Archivo';src:url(fontes/Archivo-600-normal.woff2);font-weight:600;font-style:normal}
+@font-face{font-family:'Archivo';src:url(fontes/Archivo-800-normal.woff2);font-weight:800;font-style:normal}
+@font-face{font-family:'Bodoni Moda';src:url(fontes/BodoniModa-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:'Bodoni Moda';src:url(fontes/BodoniModa-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Bodoni Moda';src:url(fontes/BodoniModa-500-normal.woff2);font-weight:500;font-style:normal}
+@font-face{font-family:'Cinzel';src:url(fontes/Cinzel-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Cinzel';src:url(fontes/Cinzel-600-normal.woff2);font-weight:600;font-style:normal}
+@font-face{font-family:'Cormorant';src:url(fontes/CormorantGaramond-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:'Cormorant';src:url(fontes/CormorantGaramond-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Cormorant';src:url(fontes/CormorantGaramond-500-normal.woff2);font-weight:500;font-style:normal}
+@font-face{font-family:'Plex';src:url(fontes/IBMPlexMono-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Plex';src:url(fontes/IBMPlexMono-500-normal.woff2);font-weight:500;font-style:normal}
+@font-face{font-family:'Jost';src:url(fontes/Jost-300-normal.woff2);font-weight:300;font-style:normal}
+@font-face{font-family:'Jost';src:url(fontes/Jost-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Jost';src:url(fontes/Jost-500-normal.woff2);font-weight:500;font-style:normal}
+@font-face{font-family:'Manrope';src:url(fontes/Manrope-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:'Manrope';src:url(fontes/Manrope-600-normal.woff2);font-weight:600;font-style:normal}
+@font-face{font-family:'Manrope';src:url(fontes/Manrope-800-normal.woff2);font-weight:800;font-style:normal}
+@page{size:952px 1270px;margin:0}*{box-sizing:border-box;margin:0;padding:0}html,body{background:#888}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{width:952px;height:1270px;position:relative;overflow:hidden;margin:0 auto 24px;break-after:page}@media print{.pg{margin:0}}.ph{background-size:cover;background-position:center}

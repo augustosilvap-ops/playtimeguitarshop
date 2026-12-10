@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Primor · Modelo 3 · Rua</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--osso:#E8E3D6;--oliva:#3A3E29;--preto:#121210;--mostarda:#D9A93F;--cinza:#6F6B60}
+body{font-family:Archivo,sans-serif;color:var(--preto)}
+.pg{background:var(--osso)}
+.A{font-family:Anton;text-transform:uppercase;line-height:.93;letter-spacing:.005em}
+.mono{font-family:Plex;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.fita{position:absolute;left:0;right:0;height:46px;background:var(--preto);color:var(--osso);display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-family:Anton;font-size:22px;letter-spacing:.06em;gap:26px;padding-left:20px}
+.fita span:nth-child(even){color:var(--mostarda)}
+.num{position:absolute;right:48px;top:40px;font-family:Anton;font-size:22px}
+.selo{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--mostarda);color:var(--preto);display:grid;place-items:center;text-align:center;font-family:Anton;font-size:30px;line-height:.95;transform:rotate(-12deg);z-index:4}
+.selo small{display:block;font-family:Plex;font-size:11px;letter-spacing:.1em}
+p{font-size:17.5px;line-height:1.55}
+/* 1 */
+.c1{background:var(--oliva);color:var(--osso)}
+.c1 .ph{position:absolute;right:0;top:0;width:600px;bottom:46px;background-image:url(img/homem_frente.jpg);background-position:center 20%}
+.c1 h1{position:absolute;left:44px;top:250px;font-size:168px;z-index:3;mix-blend-mode:normal}
+.c1 h1 em{font-style:normal;color:var(--mostarda)}
+.c1 .logo{position:absolute;left:44px;top:50px;width:170px}
+.c1 .sub{position:absolute;left:44px;top:1000px;width:300px;font-size:19px;z-index:3}
+.c1 .fita{bottom:0}
+.c1 .selo{right:60px;top:60px}
+/* 2 */
+.c2 h2{position:absolute;left:44px;right:44px;top:80px;font-size:140px}
+.c2 h2 em{font-style:normal;color:var(--oliva)}
+.blocos{position:absolute;left:44px;right:44px;top:500px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.blocos div{background:var(--preto);color:var(--osso);padding:26px 24px;height:270px;position:relative}
+.blocos div:nth-child(1){background:var(--oliva)}
+.blocos .mono{color:var(--mostarda)}
+.blocos h3{font-family:Anton;font-weight:400;font-size:40px;text-transform:uppercase;margin:14px 0 12px;line-height:.95}
+.blocos p{font-size:16px;color:rgba(232,227,214,.85)}
+.c2 .quem{position:absolute;left:44px;right:44px;top:810px;display:flex;flex-wrap:wrap;gap:10px}
+.c2 .quem span{border:2px solid var(--preto);padding:10px 16px;font-family:Anton;font-size:24px;text-transform:uppercase}
+.c2 .fita{bottom:0}
+/* 3 */
+.c3 h2{position:absolute;left:44px;top:80px;font-size:200px;color:var(--oliva)}
+.c3 h2 small{display:block;font-size:50px;color:var(--preto);margin-top:10px}
+.c3 .g{position:absolute;right:44px;top:80px;width:400px;height:520px;background-image:url(img/gola_real.jpg);background-position:center 30%}
+.c3 .t{position:absolute;right:44px;top:610px;width:400px;height:230px;background-image:url(img/tecido_real.png)}
+.c3 .cap{position:absolute;right:44px;top:850px;width:400px}
+.grid{position:absolute;left:44px;width:450px;top:420px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid div{border:2px solid var(--preto);padding:16px 18px;height:130px}
+.grid b{display:block;font-family:Anton;font-weight:400;font-size:40px;text-transform:uppercase;line-height:1;margin-top:10px}
+.grid div.on{background:var(--preto);color:var(--osso)}
+.c3 .tam{position:absolute;left:44px;top:870px;display:flex;gap:10px}
+.c3 .tam span{width:100px;height:100px;background:var(--mostarda);display:grid;place-items:center;font-family:Anton;font-size:46px}
+.c3 .fita{bottom:0}
+/* 4 */
+.c4 h2{position:absolute;left:44px;top:80px;font-size:150px}
+.c4 table{position:absolute;left:44px;right:44px;top:330px;width:calc(100% - 88px);border-collapse:collapse}
+.c4 th{font-family:Plex;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-align:left;padding:14px 0;border-bottom:3px solid var(--preto)}
+.c4 td{font-family:Anton;font-size:64px;padding:20px 0;border-bottom:2px solid var(--preto)}
+.c4 td small{font-family:Plex;font-size:15px;margin-left:6px;color:var(--cinza)}
+.c4 tr:nth-child(odd) td:first-child{color:var(--oliva)}
+.c4 .n{position:absolute;left:44px;right:44px;top:1000px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.c4 .fita{bottom:0}
+/* 5 */
+.c5{background:var(--preto);color:var(--osso)}
+.c5 .ph{position:absolute;left:0;right:0;top:0;height:880px;background-image:url(img/mulher_costas.jpg);background-position:center 30%}
+.c5 h2{position:absolute;left:44px;right:44px;top:905px;font-size:122px;white-space:nowrap;color:var(--mostarda);z-index:2}
+.c5 .info{position:absolute;left:44px;right:44px;top:1060px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px}
+.c5 .info p{font-size:16.5px;color:rgba(232,227,214,.85)}
+.c5 .selo{right:60px;top:60px}
+/* 6 */
+.c6{background:var(--preto)}
+.col{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr;gap:10px;padding:10px}
+.col .ph:first-child{grid-row:1/3}
+.c6 h2{position:absolute;left:30px;bottom:40px;font-size:118px;color:var(--osso);z-index:2;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.c6 h2 em{font-style:normal;color:var(--mostarda)}
+/* 7 */
+.c7 h2{position:absolute;left:44px;top:80px;font-size:130px}
+.c7 .sub{position:absolute;left:44px;top:330px;width:560px}
+.pr{position:absolute;left:44px;right:44px;top:440px}
+.pr div{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;margin-bottom:10px;background:#fff;border:2px solid var(--preto)}
+.pr div.on{background:var(--preto);color:var(--osso)}
+.pr .q{font-family:Anton;font-size:40px;text-transform:uppercase}
+.pr .q small{font-family:Plex;font-size:12.5px;letter-spacing:.1em;margin-left:10px;color:var(--cinza)}
+.pr .v{font-family:Anton;font-size:84px;line-height:1}
+.pr .v small{font-size:30px;margin-right:8px}
+.pr .on .v{color:var(--mostarda)}
+.c7 .selo{right:60px;top:300px}
+.c7 .obs{position:absolute;left:44px;right:44px;top:1010px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.c7 .obs p{font-size:15.5px}
+.c7 .obs b{display:block;font-family:Anton;font-weight:400;font-size:24px;text-transform:uppercase;margin-bottom:4px}
+.c7 .fita{bottom:0}
+/* 8 */
+.c8{background:var(--mostarda)}
+.c8 h2{position:absolute;left:44px;top:80px;font-size:150px}
+.c8 .ps{position:absolute;left:44px;right:44px;top:590px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.c8 .ps div{border-top:4px solid var(--preto);padding-top:12px}
+.c8 .ps b{display:block;font-family:Anton;font-size:30px;font-weight:400;text-transform:uppercase}
+.c8 .ps p{font-size:15.5px;margin-top:6px}
+.c8 .tel{position:absolute;left:44px;right:44px;top:810px;font-size:120px}
+.c8 a{position:absolute;left:44px;top:960px;background:var(--preto);color:var(--osso);text-decoration:none;font-family:Anton;font-size:30px;text-transform:uppercase;padding:18px 32px}
+.c8 .logo{position:absolute;right:44px;top:950px;width:200px}
+.c8 .fita{bottom:0}
+</style></head><body>
+
+<section class="pg c1"><div class="ph"></div><img class="logo" src="img/logo_linho.png" alt="Primor Studio">
+<h1 class="A">Cami<br>setas<br><em>no ata<br>cado</em></h1>
+<p class="sub">Produção para igrejas, ministérios, eventos e marcas.</p>
+<div class="selo">2027<small>Catálogo</small></div>
+<div class="fita"><span>PRIMOR STUDIO</span><span>✦</span><span>ATACADO 2027</span><span>✦</span><span>OVERSIZED SUEDINE</span><span>✦</span><span>BONDADE DE DEUS</span><span>✦</span></div></section>
+
+<section class="pg c2"><span class="num">02</span>
+<h2 class="A">Você escolhe.<br><em>A gente produz.</em></h2>
+<div class="blocos"><div><span class="mono">Pronta para pedir</span><h3>Bondade<br>de Deus</h3><p>Ano Profético 2027, com preço fechado por quantidade.</p></div>
+<div><span class="mono">Sob cotação</span><h3>A sua<br>estampa</h3><p>Envie a arte pronta e escolha a cor. Cotamos antes.</p></div>
+<div><span class="mono">Opcional</span><h3>Arte e<br>mockup</h3><p>Se precisar, criamos para você, com valor à parte.</p></div></div>
+<div class="quem"><span>Igrejas</span><span>Ministérios</span><span>Conferências</span><span>Louvor</span><span>Voluntários</span><span>Retiros</span><span>Acampamentos</span><span>Marcas</span></div>
+<div class="fita"><span>SUA MENSAGEM</span><span>✦</span><span>SUA CAMISETA</span><span>✦</span><span>SUA MENSAGEM</span><span>✦</span><span>SUA CAMISETA</span><span>✦</span></div></section>
+
+<section class="pg c3">
+<h2 class="A">220g<small>Oversized Suedine</small></h2>
+<div class="ph g"></div><div class="ph t"></div><div class="cap mono">Fotos reais · etiqueta Primor e malha</div>
+<div class="grid"><div class="on"><span class="mono">Composição</span><b>50/50</b></div><div><span class="mono">Malha</span><b>Suedine</b></div><div><span class="mono">Modelagem</span><b>Oversized</b></div><div><span class="mono">Reforço</span><b>Ombro a ombro</b></div></div>
+<div class="tam"><span>P</span><span>M</span><span>G</span><span>GG</span></div>
+<div class="fita"><span>50% ALGODÃO</span><span>✦</span><span>50% POLIÉSTER</span><span>✦</span><span>GOLA EM RIBANA</span><span>✦</span><span>TOQUE AGRADÁVEL</span><span>✦</span></div></section>
+
+<section class="pg c4"><span class="num">04</span>
+<h2 class="A">Medidas</h2>
+<table><tr><th>TAMANHO</th><th>LARGURA</th><th>COMPRIMENTO</th><th>MANGA</th></tr>
+<tr><td>P</td><td>52<small>cm</small></td><td>71<small>cm</small></td><td>24<small>cm</small></td></tr><tr><td>M</td><td>55<small>cm</small></td><td>73<small>cm</small></td><td>25<small>cm</small></td></tr>
+<tr><td>G</td><td>58<small>cm</small></td><td>75<small>cm</small></td><td>26<small>cm</small></td></tr><tr><td>GG</td><td>61<small>cm</small></td><td>77<small>cm</small></td><td>27<small>cm</small></td></tr></table>
+<div class="n"><p>Estique na mesa uma camiseta que já veste bem e compare com a tabela.</p><p>As medidas podem variar até 2 cm para mais ou para menos.</p></div>
+<div class="fita"><span>P</span><span>✦</span><span>M</span><span>✦</span><span>G</span><span>✦</span><span>GG</span><span>✦</span><span>OVERSIZED SUEDINE</span><span>✦</span></div></section>
+
+<section class="pg c5"><div class="ph"></div>
+<div class="selo">R$ 70<small>a partir de</small></div>
+<h2 class="A">Bondade de Deus</h2>
+<div class="info"><p>Criada e produzida pela Primor para o Ano Profético 2027. Assinatura no peito e, nas costas, a coroa de folhas douradas com Salmos 27:13. Verde oliva.</p><p class="mono" style="color:var(--mostarda);line-height:1.8">“Viverei até ver a bondade do Senhor na terra.”<br>Salmos 27:13</p></div></section>
+
+<section class="pg c6"><div class="col"><div class="ph" style="background-image:url(img/homem_andando.jpg);background-position:center 20%"></div><div class="ph" style="background-image:url(img/mulher_sentada.jpg);background-position:center 30%"></div><div class="ph" style="background-image:url(img/mulher_costas_rua.jpg);background-position:center 25%"></div></div>
+<h2 class="A">Fé pro<br><em>dia a dia</em></h2></section>
+
+<section class="pg c7"><span class="num">07</span>
+<h2 class="A">Tabela de<br>atacado</h2>
+<p class="sub">Bondade de Deus, com estampa na frente e nas costas. Na loja, a mesma peça sai por R$ 99,90.</p>
+<div class="selo">-30%<small>vs. loja</small></div>
+<div class="pr"><div><span class="q">10 a 49<small>peças</small></span><span class="v"><small>R$</small>70,00</span></div><div><span class="q">50 a 99<small>peças</small></span><span class="v"><small>R$</small>64,90</span></div><div class="on"><span class="q">100 a 299<small>peças</small></span><span class="v"><small>R$</small>59,90</span></div><div><span class="q">300+<small>peças</small></span><span class="v"><small>R$</small>54,90</span></div></div>
+<div class="obs"><div><b>Mínimo 10 peças</b><p>Na grade que você escolher.</p></div><div><b>Outras estampas</b><p>Outras artes e cores são cotadas antes.</p></div><div><b>À parte</b><p>Frete. Arte e mockup, se você pedir.</p></div></div>
+<div class="fita"><span>QUANTO MAIS PEÇAS</span><span>✦</span><span>MENOR O VALOR</span><span>✦</span><span>QUANTO MAIS PEÇAS</span><span>✦</span><span>MENOR O VALOR</span><span>✦</span></div></section>
+
+<section class="pg c8"><span class="num">08</span>
+<h2 class="A">Bora<br>fazer a<br>sua?</h2>
+<div class="ps"><div><b>Escolha</b><p>A Bondade de Deus ou a sua arte, para cotação.</p></div><div><b>Grade</b><p>Quantas peças de cada tamanho. Mínimo de 10.</p></div><div><b>Confirme</b><p>Valor, prazo e frete pelo WhatsApp.</p></div><div><b>Receba</b><p>Tudo no mesmo padrão, no seu endereço.</p></div></div>
+<div class="tel A">(41) 98490-8232</div>
+<a href="https://wa.me/5541984908232?text=Ol%C3%A1%2C%20vim%20pelo%20cat%C3%A1logo%20da%20Primor%20e%20quero%20uma%20proposta.">Chamar no WhatsApp →</a>
+<img class="logo" src="img/logo_preto.png" alt="Primor Studio">
+<div class="fita"><span>CRIADO COM INTENÇÃO</span><span>✦</span><span>FEITO COM PRIMOR</span><span>✦</span><span>CRIADO COM INTENÇÃO</span><span>✦</span><span>FEITO COM PRIMOR</span><span>✦</span></div></section>
+</body></html>
