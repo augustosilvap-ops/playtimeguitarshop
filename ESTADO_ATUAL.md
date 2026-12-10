@@ -76,3 +76,5 @@ Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
 - Bondade de Deus no atacado: 10–49 R$ 70,00 · 50–99 R$ 64,90 · 100–299 R$ 59,90 · 300+ R$ 54,90 (loja R$ 99,90). Outras estampas e cores: cotação.
 - Não citar o fornecedor (Zimm) nem os preços de custo dele.
 - Calculadora de DTF (web) adiada: ficar só no PDF por enquanto.
+
+- 10/12: anúncio 9:16 "Natal na contramão" feito em `ruah/entregas/reels_dez/anuncio_natal/` (render fora do git) + textos em TEXTOS_ANUNCIO.md. Não subir antes do site estar em R$ 119,90. Shopify segue sem login nesta sessão.

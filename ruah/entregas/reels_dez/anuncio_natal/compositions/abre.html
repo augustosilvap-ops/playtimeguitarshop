@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300n.ttf");font-weight:300}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg500n.ttf");font-weight:500}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg300i.ttf");font-weight:300;font-style:italic}
+    @font-face{font-family:"CG";src:url("assets/fonts/cg400i.ttf");font-weight:400;font-style:italic}
+    @font-face{font-family:"CZ";src:url("assets/fonts/cinzel900.ttf");font-weight:900}
+    #root{background:#0E0E0E;color:#EEEAE1;font-family:"CZ",serif}
+    .ln{position:absolute;left:-200px;right:-200px;text-align:center;white-space:nowrap;font:900 150px/1 "CZ",serif}
+    .ln>span{display:inline-block}
+    #a1{top:700px;font-size:190px} #a2{top:900px;font-size:128px}
+    #b1{top:690px;font-size:210px} #b2{top:910px;font-size:166px}
+    #st{position:absolute;left:110px;top:1000px;width:860px;height:12px;background:#EEEAE1;transform-origin:0 50%}
+    #c1{top:720px;font-size:96px} #c2{top:830px;font-size:124px} #c3{top:990px;font-size:86px;opacity:.7}
+    #e1{top:700px;font-size:220px}
+    #e2,#e3{font:italic 400 60px/1.2 "CG",serif;opacity:.85}
+    #e2{top:960px} #e3{top:1034px}
+  </style>
+  <div id="root" data-composition-id="abre" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <p id="a1" class="clip ln" data-start="0" data-duration="0.90"><span id="a1s">VOCÊ</span></p>
+    <p id="a2" class="clip ln" data-start="0" data-duration="0.90"><span id="a2s">ESPERAVA</span></p>
+    <p id="b1" class="clip ln" data-start="0.9" data-duration="0.95"><span id="b1s">BLACK</span></p>
+    <p id="b2" class="clip ln" data-start="0.9" data-duration="0.95"><span id="b2s">FRIDAY?</span></p>
+    <i id="st" class="clip" data-start=".9" data-duration=".95" data-layout-allow-occlusion></i>
+    <p id="e1" class="clip ln" data-start="1.85" data-duration="1.55"><span id="e1s">NATAL.</span></p>
+    <p id="e2" class="clip ln" data-start="1.85" data-duration="1.55"><span id="e2s">para celebrar o nascimento</span></p>
+    <p id="e3" class="clip ln" data-start="1.85" data-duration="1.55"><span id="e3s">do Salvador.</span></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a1s",{x:-120},{x:0,duration:.4,ease:"expo.out"},0)
+      .fromTo("#a2s",{x:1400},{x:0,duration:.45,ease:"expo.out"},.08)
+      .to("#a1s",{x:-1400,duration:.3,ease:"power3.in"},.6)
+      .to("#a2s",{x:1400,duration:.3,ease:"power3.in"},.6)
+      .fromTo("#b1s",{x:1400},{x:0,duration:.4,ease:"expo.out"},.9)
+      .fromTo("#b2s",{x:-1400},{x:0,duration:.4,ease:"expo.out"},.96)
+      .fromTo("#st",{scaleX:0},{scaleX:1,duration:.22,ease:"power3.in"},1.3)
+      .to(["#b1s","#b2s"],{opacity:.3,duration:.12},1.42)
+      .to(["#b1s","#b2s"],{x:-1400,duration:.3,ease:"power3.in",stagger:.04},1.55)
+      .to("#st",{x:-1400,duration:.3,ease:"power3.in"},1.55)
+      .fromTo("#e1s",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:"power4.out"},1.85)
+      .fromTo("#e2s",{y:40,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},2.1)
+      .fromTo("#e3s",{y:40,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},2.2)
+      .to(["#e1s","#e2s","#e3s"],{y:-60,opacity:0,duration:.25,ease:"power3.in"},3.12);
+    window.__timelines["abre"] = tl;
+  </script>
+</template>
