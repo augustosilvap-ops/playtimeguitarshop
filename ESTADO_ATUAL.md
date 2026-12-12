@@ -86,3 +86,7 @@ Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
 - Criativos em ruah/entregas/reels_dez/anuncio_natal/estaticos/ (gerar_estaticos.py).
 - PENDENTE: site ainda R$ 149,90 + frete grátis (Shopify desconectado). Ajustar preço para R$ 119,90 o quanto antes.
 - Conferir entrega, CPM e cliques em 12/12; sem mudanças sem ok do Augusto.
+- 12/12: parcial informada pelo Augusto: CTR 1,81%, R$ 0,25 por visualização da página, 0 carrinho e 0 checkout. Teste no site (celular): botão, tamanho e sacola funcionam. Suspeita de tráfego ruim (Audience Network/Facebook).
+- 12/12 (ok do Augusto): conjunto renomeado "BR 18-35 · streetwear · só Instagram"; posicionamentos só Instagram (feed, stories, Reels, Explorar), só celular. Orçamento mantido em R$ 30/dia.
+- Windsor: leituras bloqueadas (plano gratuito com 9 contas conectadas; limite de 1). Escrita funciona.
+- A fazer pelo Augusto no Shopify: "Comparar com" R$ 149,90 nas 4 peças e faixa do topo de Natal. Reavaliar em 14/12: meta ≥ 1 carrinho a cada 30 visitas.
