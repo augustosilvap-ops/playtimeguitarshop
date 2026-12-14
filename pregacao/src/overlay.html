@@ -8,7 +8,11 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #hook .k{color:#FFD23F}
 #cap{position:absolute;left:60px;right:60px;top:1270px;text-align:center;font:800 76px/1.15 IN;color:#fff;paint-order:stroke fill;-webkit-text-stroke:12px #000;text-shadow:0 6px 18px rgba(0,0,0,.55)}
 #cap .k{color:#FFD23F}
-</style></head><body><div id="fade"></div><div id="hook"></div><div id="cap"></div>
+/* TikTok: abas no topo e botões à direita */
+body.tt #hook{top:250px;left:60px;right:150px;font-size:88px}
+body.tt #fade{height:760px}
+body.tt #cap{left:50px;right:150px;top:1180px;font-size:70px}
+</style></head><body class="__TT__"><div id="fade"></div><div id="hook"></div><div id="cap"></div>
 <script>
 const CAPS=__CAPS__, HOOK=__HOOK__, HD=__HD__; const $=id=>document.getElementById(id), cl=x=>Math.min(1,Math.max(0,x)), ez=x=>1-Math.pow(1-cl(x),3);
 // *palavra* = destaque amarelo

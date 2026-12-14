@@ -61,7 +61,7 @@ def main():
     run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/l.txt', '-c', 'copy', f'{tmp}/base.mov'])
     hp = os.path.join(HERE, f'_ov_{os.getpid()}.html')
     open(hp, 'w').write(open(os.path.join(HERE, 'overlay.html')).read().replace('__CAPS__', json.dumps(caps, ensure_ascii=False))
-                        .replace('__HOOK__', json.dumps(hook, ensure_ascii=False)).replace('__HD__', str(HD)))
+                        .replace('__HOOK__', json.dumps(hook, ensure_ascii=False)).replace('__HD__', str(HD)).replace('__TT__', 'tt' if os.environ.get('PERFIL') == 'tiktok' else ''))
     try: run(['node', REND, hp, f'{tmp}/ov', f'{total:.2f}', '30'])
     finally: os.remove(hp)
     fc = ("[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v];"
