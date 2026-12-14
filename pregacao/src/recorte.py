@@ -6,24 +6,24 @@ import numpy as np
 import sys, os, json, subprocess, tempfile, shutil, re
 HERE = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(os.path.join(HERE, '../..'))
 REND = os.path.join(RAIZ, 'augusto/src/motion/formatos/render_alpha.js')
-GAP, PAD, HD = 0.6, 0.18, 2.8
-ZOOM, YC = 1.65, 0.52
-def xexpr(track, s0, d):
+GAP, PAD, HD = 0.6, 0.18, 3.2
+ZOOM, YC = 2.5, 0.455   # 2,5x: pregador de cabeça às canelas; cabeça ~30% da tela
+def xcmds(track, s0, d, path):
+    """Enquadramento que segue o pregador: x por quadro via sendcmd (sem limite de expressão)."""
     if not track: return None
     W, H, xs = track['W'], track['H'], np.array(track['xs'])
     from statistics import median
     v = xs[:, 1].copy(); n = len(v)
-    v = np.array([median(v[max(0, i - 3):i + 4]) for i in range(n)])  # mediana ~2,6 s
-    for i in range(1, n): v[i] = v[i - 1] + 0.3 * (v[i] - v[i - 1])  # suavização
-    cw = round(W / ZOOM / 2) * 2
-    ks = [(t, min(max(x - cw / 2, 0), W - cw)) for t, x in zip(xs[:, 0], v) if s0 - 1 <= t <= s0 + d + 1]
-    if not ks: return None
-    ks = ks[::4] + ([ks[-1]] if (len(ks) - 1) % 4 else [])
-    e = f'{ks[-1][1]:.0f}'
-    for (t0, x0), (t1, x1) in reversed(list(zip(ks, ks[1:]))):
-        e = f'if(lt(t+{s0:.2f},{t1:.2f}),{x0:.0f}+({x1:.0f}-{x0:.0f})*(t+{s0:.2f}-{t0:.2f})/{t1 - t0:.2f},{e})'
-    ch = round(cw * 16 / 9 / 2) * 2; y = min(max(H * YC - ch / 2, 0), H - ch)
-    return f"crop={cw}:{ch}:'{e}':{y:.0f},"
+    v = np.array([median(v[max(0, i - 2):i + 3]) for i in range(n)])  # mediana ~1 s
+    for i in range(1, n): v[i] = v[i - 1] + 0.4 * (v[i] - v[i - 1])  # suavização ida
+    for i in range(n - 2, -1, -1): v[i] = v[i + 1] + 0.4 * (v[i] - v[i + 1])  # e volta (sem atraso)
+    cw = round(W / ZOOM / 2) * 2; ch = round(cw * 16 / 9 / 2) * 2
+    y = min(max(H * YC - ch / 2, 0), H - ch)
+    fr = np.arange(round(d * 30)) / 30
+    x = np.interp(s0 + fr, xs[:, 0], v) - cw / 2
+    x = np.clip(x, 0, W - cw)
+    open(path, 'w').write(''.join(f'{t:.4f} crop x {xx:.0f};\n' for t, xx in zip(fr, x)))
+    return f"sendcmd=f='{path}',crop={cw}:{ch}:{x[0]:.0f}:{y:.0f},"
 def run(c): subprocess.run(c, check=True)
 def main():
     src, wj, a, b, hook, out = sys.argv[1:7]; a, b = float(a), float(b)
@@ -39,7 +39,7 @@ def main():
         s0, s1 = max(s0, a), min(s1, b)
         if s1 - s0 < .25: continue
         n = round((s1 - s0) * 30); d = n / 30; p = f'{tmp}/p{i:03d}.mov'
-        run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{s0:.3f}', '-i', src, '-vf', (xexpr(track, s0, d) or '') + 'fps=30,scale=1080:1920:flags=lanczos,format=yuv420p',
+        run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{s0:.3f}', '-i', src, '-vf', (xcmds(track, s0, d, f'{tmp}/c{i:03d}.txt') or '') + 'fps=30,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,format=yuv420p',
              '-af', f'aresample=48000,apad,atrim=0:{d:.4f},afade=t=in:d=0.02,afade=t=out:st={max(0, d - .02):.4f}:d=0.02', '-frames:v', str(n), '-ac', '2',
              '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-c:a', 'pcm_s16le', p])
         lst.append(p)
@@ -59,7 +59,7 @@ def main():
     for k in range(len(caps) - 1): caps[k][1] = min(caps[k][1], caps[k + 1][0])
     open(f'{tmp}/l.txt', 'w').write(''.join(f"file '{p}'\n" for p in lst))
     run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/l.txt', '-c', 'copy', f'{tmp}/base.mov'])
-    hp = os.path.join(HERE, '_ov.html')
+    hp = os.path.join(HERE, f'_ov_{os.getpid()}.html')
     open(hp, 'w').write(open(os.path.join(HERE, 'overlay.html')).read().replace('__CAPS__', json.dumps(caps, ensure_ascii=False))
                         .replace('__HOOK__', json.dumps(hook, ensure_ascii=False)).replace('__HD__', str(HD)))
     try: run(['node', REND, hp, f'{tmp}/ov', f'{total:.2f}', '30'])
