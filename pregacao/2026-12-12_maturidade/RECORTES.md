@@ -20,8 +20,8 @@
 | 11 | 58:16 | 58:53 | ~37 s | "Como você reage quando não escolhem você?" | Perguntas finais que tocam; ótimo para encerrar a série |
 | 12 | 43:39 | 44:07 | ~28 s | "Esse é o meu jeito." "Então muda." | Bem curto, bom para Reel de teste |
 
-## Evitar
-- **01:55:** palavrão.
+## Evitar (fora de contexto podem gerar comentário negativo)
+(Correção 14/12: no 01:55 não há palavrão. Foi erro da transcrição; o Augusto disse "culto de terça".)
 - **27:50–28:36:** trecho dos pedintes e do corote. Pode soar ofensivo fora de contexto.
 - **18:37–19:02:** "marido ensinar a mulher a fazer comida". Pode virar polêmica fora de contexto.
 
