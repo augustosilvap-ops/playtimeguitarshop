@@ -14,7 +14,7 @@ Mas é responsável pelo que vai fazer com isso.
 Justificar a origem de um comportamento não justifica a permanência nele.
 #maturidade #cura #pregação #fé
 
-## 05_maturidade_idade.mp4 (1:46)
+## 05_maturidade_idade.mp4 (1:22)
 Maturidade não tem a ver com idade.
 As marcas da idade vêm com o tempo. A maturidade, não: ela está 100% ligada às nossas decisões.
 #maturidade #decisões #pregação #fé
