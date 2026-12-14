@@ -18,6 +18,7 @@ def xexpr(track, s0, d):
     cw = round(W / ZOOM / 2) * 2
     ks = [(t, min(max(x - cw / 2, 0), W - cw)) for t, x in zip(xs[:, 0], v) if s0 - 1 <= t <= s0 + d + 1]
     if not ks: return None
+    ks = ks[::4] + ([ks[-1]] if (len(ks) - 1) % 4 else [])
     e = f'{ks[-1][1]:.0f}'
     for (t0, x0), (t1, x1) in reversed(list(zip(ks, ks[1:]))):
         e = f'if(lt(t+{s0:.2f},{t1:.2f}),{x0:.0f}+({x1:.0f}-{x0:.0f})*(t+{s0:.2f}-{t0:.2f})/{t1 - t0:.2f},{e})'
