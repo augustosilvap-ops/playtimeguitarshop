@@ -3,22 +3,24 @@
 > Atualize este arquivo ao fim de cada sessão: o que ficou pronto e o que está pendente.
 
 ## RUAH
-- **Catálogo para lojistas** (`ruah/entregas/atacado/RUAH_catalogo_atacado.pdf`) pronto. Falta o Augusto confirmar:
+- **Catálogo para lojistas** (EM PAUSA por decisão do Augusto em 15/12; `ruah/entregas/atacado/RUAH_catalogo_atacado.pdf`) pronto. Falta o Augusto confirmar:
   - (a) tamanho P no atacado;
   - (b) "sem consignação" e "avisar antes de anúncios" na política.
 - **Campanha de Natal "Na Contramão"** (R$ 119,90, **preço já no ar na loja desde 08/12**): carrossel e stories prontos, sem data.
   - Lança quando os 2 influenciadores (2,1 mi e 1 mi) divulgarem.
   - Pendente: briefing para os influenciadores, cupom/link de cada um, Reel da campanha, desconto e barra na Shopify (como prévia), aviso aos lojistas.
   - **Atenção:** preparar estoque e produção para o pico de pedidos.
-- **Vídeo de 1.000 seguidores v2** (filmagem real): aguardando aprovação.
-- **Linha do tempo das camisetas v2:** aguardando aprovação. Duas falas de qualidade ficaram fora, à espera de aprovação: "infinitamente superior" e "gramatura alta".
+- **Vídeo de 1.000 seguidores v2 e linha do tempo v2: REPROVADOS** pelo Augusto em 15/12 ("não gostei desses vídeos").
+- (linha do tempo: ver acima) Duas falas de qualidade ficaram fora, à espera de aprovação: "infinitamente superior" e "gramatura alta".
 - **Anúncios:** recarregar a conta e retomar a campanha de seguidores com R$ 25–30 por dia (análise de 24/11).
 - **FRETE (08/12):** a partir de agora é sempre pago pelo cliente. O Augusto vai tirar as tarifas grátis no painel. Com a Shopify conectada, falta: cálculo automático pelo CEP (Melhor Envio ou tabela por região), tirar a barra de frete da sacola e do anúncio (tema não publicado + prévia) e atualizar a página "Trocas e envios". A Shopify estava desconectada (login expirado) em 08/12.
 - **Shopify:** preencher o "Custo por item" (R$ 51,05) quando o Augusto autorizar.
 
 - **Anúncio de vendas (15/12): ATIVO.** Conjunto novo otimizando para Adicionar ao carrinho, R$ 30/dia até 24/12, anúncios D, E, F, G. A campanha antiga "Natal na contramão" (só visitas, levava para a home) foi pausada. Detalhes: `ruah/anuncios/CAMPANHA_VENDAS_NATAL_2026-12-09.md`.
   - **Feito pelo Augusto em 15/12:** preço comparativo de R$ 149,90 e tamanho P disponível.
-  - **Pendente:** banner do Natal na home (`ruah/entregas/natal_contramao/banner_home_*.jpg`, o Augusto põe pelo editor do tema).
+  - **Banner da home:** a v1 (`banner_home_*.jpg`) foi REPROVADA em 15/12. Refazer.
+  - **Briefing dos influenciadores:** `ruah/entregas/influenciadores/` (PDF + mensagem de WhatsApp, 3 roteiros de Reel). Falta: nomes, data do dia D, cupom.
+  - **Estoque:** não é problema (Augusto, 15/12). **Frete pelo CEP:** já está ok (Augusto, 15/12).
   - **Revisão em 17/12:** pausar criativo com ~R$ 30 gastos e nenhum carrinho.
   - **Windsor:** agora no plano grátis, só com a conta de anúncios conectada (sem Instagram).
 
