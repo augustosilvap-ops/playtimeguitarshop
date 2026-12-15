@@ -51,3 +51,36 @@ Criados (pausados) no mesmo conjunto:
 - **Regra aprendida:** a IA só pode ser usada com estampa de letra grande (We Carry) ou com o logo do peito. RUACH e Invisível Move de costas deformam o texto pequeno: não usar.
 - **Pessoas geradas por IA:** são de estilo de vida, nunca apresentadas como clientes ou depoimentos.
 - **Ativar junto:** D, E, F e G.
+
+## 15/12: diagnóstico e reestruturação (aprovado pelo Augusto: "Pode ajustar as campanhas no ads")
+**Diagnóstico.** Quem gastava era outra campanha, a 120250439780360301 "RUAH · Vendas · Natal na contramão" (com minúscula). Ela otimizava para visualização da página.
+- **Números de 09/12 a 15/12:** R$ 156,71 gastos, 828 cliques no link, 741 visualizações da página, 0 abriram uma peça e 0 carrinhos.
+- **Destino:** os 3 anúncios dela levavam para a home (useruah.com).
+- **Home:** sem nenhuma menção ao Natal e sem preço "de" (compare_at vazio nas 4 peças).
+- **Tamanho P:** esgotado nas 4 peças, mas o seletor continua mostrando.
+- **Nossa campanha:** nunca rodou, porque os anúncios estavam pausados.
+
+**O que foi feito via Windsor.**
+1. A campanha 120250439780360301 foi pausada.
+2. Não foi possível trocar a otimização do conjunto antigo (o Meta não deixa editar o evento depois de publicado). Ele foi pausado.
+3. **Conjunto novo:** 120250518830740301, "Brasil 18-35 · Advantage+ · Instagram · Carrinho".
+   - Otimiza para **Adicionar ao carrinho** (pixel), com R$ 30/dia até 24/12 às 23h59.
+   - Mesmo público do antigo.
+4. **Anúncios recriados** no conjunto novo, com os mesmos criativos e textos, e **ATIVOS**:
+
+   | Anúncio | ID |
+   |---|---|
+   | D | 120250518834180301 |
+   | E | 120250518834570301 |
+   | F | 120250518836100301 |
+   | G | 120250518836580301 |
+
+   - **Destino:** D, E e G levam à coleção colecao-001-carry; F leva à página de cada peça.
+5. A campanha 120250418574960301 foi ativada.
+
+**Pendente na Shopify (com o Augusto).**
+- Preço comparativo de R$ 149,90 nas 4 peças.
+- Banner do Natal na home.
+- Tamanho P: repor ou esconder.
+
+**Quando voltar para Compra.** Depois de umas 10 compras na semana, criar um conjunto otimizado para Compra.
