@@ -94,7 +94,7 @@ const cabeca = `<script>
       var d = document.documentElement, home = {% if template.name == 'index' %}true{% else %}false{% endif %};
       d.classList.add('js');
       try { if (sessionStorage.getItem('nix-passagem')) { d.classList.add('chegando', 'pronto'); sessionStorage.removeItem('nix-passagem'); } } catch (e) {}
-      if (!home) d.classList.add('pronto');
+      d.classList.add('pronto'); // sem tela de abertura
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
       if (matchMedia('(hover: none)').matches) d.classList.add('toque');
       if (!d.classList.contains('pronto') && !d.classList.contains('reduzido')) d.classList.add('abrindo');
@@ -110,10 +110,10 @@ escreve('layout/theme.liquid', `<!doctype html>
   <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
   {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
-  <meta name="theme-color" content="#e3ded3">
+  <meta name="theme-color" content="#3a3632">
   ${cabeca}
   <style>
-    html { background: {% if template.name == 'index' %}#e3ded3{% else %}#f3efe8{% endif %}; color: #15120f; }
+    html { background: {% if template.name == 'index' %}#3a3632{% else %}#f3efe8{% endif %}; color: #15120f; }
     html.chegando { background: #262524; }
     body { margin: 0; }
     html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
@@ -126,7 +126,6 @@ escreve('layout/theme.liquid', `<!doctype html>
 </head>
 <body class="{% if template.name == 'product' %}pag-produto{% else %}pag-{{ template.name }}{% endif %}">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  {%- if template.name == 'index' %}{% render 'ruah-abertura' %}{% endif %}
   {% render 'ruah-topo' %}
   {{ content_for_layout }}
   {% render 'ruah-rodape' %}

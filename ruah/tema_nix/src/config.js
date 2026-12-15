@@ -8,15 +8,16 @@ export const MARCA = {
 
 export const TAMANHOS = ['P', 'M', 'G', 'GG'];
 
-// As quatro camisetas da Coleção 001 no hero. Regra da marca: peça preta em fundo bone, peça clara em fundo preto.
+// As quatro camisetas da Coleção 001 no hero, sem modelo, sobre fundos escuros (pedido do Augusto em 15/12: sem o
+// bege no topo). As pretas ganham mais luz atrás para a silhueta aparecer.
 export const CORES = [
   {
     id: 'ruach',
     handle: 'ruach',
     titulo: 'Ruach',
     cor: 'Preta',
-    fundo: '#e3ded3',
-    tinta: '#15120f',
+    fundo: '#3a3632',
+    tinta: '#eeeae1',
     neve: 0.35,
     img: 'img/hero-ruach.webp',
     mini: 'img/mini-ruach.webp',
@@ -27,7 +28,7 @@ export const CORES = [
     handle: 'we-carry-the-spirit',
     titulo: 'We carry the spirit',
     cor: 'Off-white',
-    fundo: '#0e0e0e',
+    fundo: '#0d0d0d',
     tinta: '#eeeae1',
     neve: 0.7,
     img: 'img/hero-spirit.webp',
@@ -39,8 +40,8 @@ export const CORES = [
     handle: 'invisivel-move',
     titulo: 'Invisível move',
     cor: 'Preta',
-    fundo: '#b9a88c',
-    tinta: '#15120f',
+    fundo: '#2c2e30',
+    tinta: '#eeeae1',
     neve: 0.45,
     img: 'img/hero-invisivel.webp',
     mini: 'img/mini-invisivel.webp',
@@ -51,7 +52,7 @@ export const CORES = [
     handle: 'what-do-you-carry',
     titulo: 'What do you carry?',
     cor: 'Branca',
-    fundo: '#141414',
+    fundo: '#161412',
     tinta: '#eeeae1',
     neve: 0.7,
     img: 'img/hero-carry.webp',

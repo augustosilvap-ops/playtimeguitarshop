@@ -3,7 +3,6 @@
 // home), a passagem entre páginas e o rodapé. Os dados vêm do JSON que a seção ruah-produto.liquid escreve.
 import { gsap } from './motion/ease.js';
 import { criarRolagem, irPara } from './motion/rolagem.js';
-import { scrollbar } from './motion/scrollbar.js';
 import { sacola as criaSacola } from './motion/sacola.js';
 import { revelacoes } from './motion/revela.js';
 import { colecao } from './motion/colecao.js';
@@ -21,7 +20,6 @@ history.scrollRestoration = 'manual';
 
 consertaLinks();
 const lenis = criarRolagem();
-scrollbar({ lenis });
 const sacola = criaSacola();
 revelacoes();
 colecao({ sacola });

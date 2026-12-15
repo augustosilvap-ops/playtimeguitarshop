@@ -12,14 +12,10 @@ import { rajada as criaRajada } from './rajada.js';
 import { profundidade } from './profundidade.js';
 
 // o que muda junto com o fundo em cada cor
-const CLARO = { vidro: 'rgb(21 18 15 / 0.06)', ativo: 'rgb(255 255 255 / 0.55)', topo: 'rgb(21 18 15 / 0.07)', luz: 'rgb(255 255 255 / 0.5)', serra: 'rgb(0 0 0 / 0)', nevoa: 'rgb(238 234 225 / 0.7)', frente: 'rgb(238 234 225 / 0.4)', marca: 0.75 };
-const ESCURO = { vidro: 'rgb(238 234 225 / 0.07)', ativo: 'rgb(238 234 225 / 0.18)', topo: 'rgb(238 234 225 / 0.09)', luz: 'rgb(238 234 225 / 0.12)', serra: 'rgb(0 0 0 / 0)', nevoa: 'rgb(20 20 20 / 0.5)', frente: 'rgb(20 20 20 / 0.3)', marca: 0.07 };
-const VARS = {
-  ruach: CLARO,
-  spirit: ESCURO,
-  invisivel: { ...CLARO, nevoa: 'rgb(185 168 140 / 0.7)', frente: 'rgb(185 168 140 / 0.4)', marca: 0.35 },
-  carry: ESCURO,
-};
+const ESCURO = { vidro: 'rgb(238 234 225 / 0.07)', ativo: 'rgb(238 234 225 / 0.18)', topo: 'rgb(238 234 225 / 0.09)', luz: 'rgb(238 234 225 / 0.1)', serra: 'rgb(0 0 0 / 0)', nevoa: 'rgb(0 0 0 / 0)', frente: 'rgb(0 0 0 / 0)', marca: 0.06 };
+// camiseta preta: luz forte atrás, para a peça destacar do fundo escuro
+const LUZ = { ...ESCURO, luz: 'rgb(238 234 225 / 0.34)', marca: 0.09 };
+const VARS = { ruach: LUZ, spirit: ESCURO, invisivel: LUZ, carry: ESCURO };
 const PERSP = 700; // perspectiva das letras que viram
 
 export function hero({ sacola }) {

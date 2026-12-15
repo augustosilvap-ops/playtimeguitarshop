@@ -59,3 +59,40 @@
 .rodape__palavra { font-size: calc(var(--u) * 400); }
 @media (max-width: 899px) { .rodape__nome { --u: calc((100vw - 2 * var(--margem)) / 1180); } }
 .destaque__nome { color: #eeeae1; }
+
+/* ---- rolagem livre (v2): nada preso, nenhuma seção sobe por cima da outra ---- */
+:root { --cobre: 0px; }
+html.js { scrollbar-width: auto; }
+html.js::-webkit-scrollbar { display: initial; }
+.cobre { margin-top: 0; border-radius: 0; box-shadow: none; }
+.hero { height: 100svh; }
+.sobe { height: auto; padding: calc(var(--su) * 80) 0; }
+.sobe__palco { position: relative; height: min(88svh, 900px); }
+.solta { height: auto; }
+.solta__palco { position: relative; height: max(100svh, 760px); }
+.rolagem { display: none; }
+
+/* hero v2: a camiseta sozinha flutua devagar sobre o fundo escuro, com luz atrás */
+@keyframes ruah-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+.hero__modelo.is-ativa { animation: ruah-flutua 6s ease-in-out infinite; }
+html.reduzido .hero__modelo.is-ativa { animation: none; }
+.hero__luz { background: radial-gradient(ellipse 34% 46% at 50% 55%, var(--luz) 0%, transparent 70%); }
+.sobe__frase { z-index: 2; color: var(--branco); text-shadow: 0 2px 30px rgb(0 0 0 / 0.35); }
+.sobe__janela { inset: 0 var(--margem); }
+
+/* "We carry / the spirit": as frases ficam acima e abaixo da foto, nunca em cima das estampas */
+.sobe__palco { height: auto; display: flex; flex-direction: column; gap: calc(var(--su) * 18); padding: 0 var(--margem); overflow: visible; }
+.sobe__frase { position: relative; top: auto; left: auto; right: auto; transform: none; color: var(--tinta); text-shadow: none; font-size: clamp(44px, calc(var(--su) * 120), 132px); }
+.sobe__frase--b { justify-content: flex-end; }
+.sobe__janela { position: relative; inset: auto; width: 100%; aspect-ratio: 1600 / 1067; max-height: 78svh; }
+@media (max-width: 899px) {
+  .sobe__janela { aspect-ratio: 4 / 5; max-height: none; }
+  .sobe__img { object-position: 50% 30%; }
+  /* no celular os rótulos não cabem dos lados da peça: a ficha embaixo já diz o mesmo */
+  .solta .pinos { display: none; }
+}
+@media (max-width: 899px) {
+  .sobe__frase { font-size: 50px; }
+  .sobe__janela { aspect-ratio: 1600 / 1067; }
+  .sobe__img { object-position: 50% 50%; }
+}

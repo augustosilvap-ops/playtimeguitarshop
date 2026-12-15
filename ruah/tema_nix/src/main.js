@@ -1,8 +1,6 @@
 // RUAH (esqueleto Nix): monta a rolagem, a barra de rolagem própria, a sacola, o hero, o topo e a abertura (que solta o hero quando
 // as fotos da primeira tela chegaram).
 import { criarRolagem, irPara } from './motion/rolagem.js';
-import { scrollbar } from './motion/scrollbar.js';
-import { abertura } from './motion/abertura.js';
 import { hero } from './motion/hero.js';
 import { sacola } from './motion/sacola.js';
 import { topo } from './motion/topo.js';
@@ -27,7 +25,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('asse
 history.scrollRestoration = 'manual';
 
 const lenis = criarRolagem();
-scrollbar({ lenis });
 const s = sacola();
 const h = hero({ sacola: s });
 topo({ lenis });
@@ -42,7 +39,8 @@ ancoras({ hero: h });
 passagem();
 // chegando de outra página por um link para uma seção: vai direto até ela
 if (location.hash && document.querySelector(location.hash)) requestAnimationFrame(() => irPara(document.querySelector(location.hash).getBoundingClientRect().top + scrollY - 20, { imediato: true }));
-abertura({ entrada: h.entrada });
+// sem tela de abertura: o hero entra direto (mais rápido)
+h.entrada(document.documentElement.classList.contains('reduzido'));
 
 // fontes e fotos que chegam mudam a altura da página: remede as cenas presas
 let largura = innerWidth;
