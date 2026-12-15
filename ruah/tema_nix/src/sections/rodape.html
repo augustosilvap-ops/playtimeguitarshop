@@ -1,0 +1,39 @@
+<!-- Rodapé: lista de e-mail (a lista de clientes da própria Shopify, com a tag "newsletter"), links e contato; o nome
+     gigante RUAH sobe letra a letra quando o rodapé chega (motion/rodape.js). -->
+<footer class="rodape cobre" id="ajuda">
+  <div class="wrap rodape__topo">
+    <div class="rodape__news">
+      <h2 class="titulo titulo--rodape" data-revela>Saiba antes<br>de todo mundo.</h2>
+      <p class="rodape__texto">Um e-mail quando a próxima coleção estiver pronta. Sem promoção toda semana.</p>
+      {%- form 'customer', class: 'lista lista--clara', data-lista: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="sr" for="lista-rodape">Seu e-mail</label>
+        <input class="lista__campo" id="lista-rodape" name="contact[email]" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+        <button class="botao botao--escuro lista__botao" type="submit"><span class="botao__txt">{% if form.posted_successfully? %}Na lista ✓{% else %}Assinar{% endif %}</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+        <p class="lista__msg" data-msg aria-live="polite">{% if form.posted_successfully? %}Pronto: você está na lista.{% elsif form.errors %}Confira o e-mail: falta alguma coisa.{% endif %}</p>
+      {%- endform -%}
+    </div>
+    <nav class="rodape__col" aria-label="Loja">
+      <h3>Loja</h3>
+      <ul><li><a href="/collections/colecao-001-carry">Coleção 001 · Carry</a></li>{%- for p in collections['colecao-001-carry'].products limit: 4 -%}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{%- endfor -%}</ul>
+    </nav>
+    <nav class="rodape__col" aria-label="Ajuda">
+      <h3>Ajuda</h3>
+      <ul>{%- for pol in shop.policies -%}<li><a href="{{ pol.url }}">{{ pol.title }}</a></li>{%- endfor -%}<li><a href="/search">Buscar</a></li></ul>
+    </nav>
+    <div class="rodape__contato">
+      <p>{% if shop.email != blank %}<a href="mailto:{{ shop.email }}">{{ shop.email }}</a>{% endif %}</p>
+      <div class="redes">
+          <a class="rede" href="https://www.instagram.com/ruahwear_" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r="0.6" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="rodape__nome" data-nome-gigante>
+    <p class="rodape__palavra" aria-hidden="true"><span>R</span><span>U</span><span>A</span><span>H</span></p>
+  </div>
+  <div class="wrap rodape__pe">
+    <p>© {{ 'now' | date: '%Y' }} RUAH. Todos os direitos reservados.</p>
+    <nav aria-label="Políticas">{%- for pol in shop.policies limit: 3 -%}<a href="{{ pol.url }}">{{ pol.title }}</a>{%- endfor -%}</nav>
+    <p>We carry the spirit.</p>
+  </div>
+</footer>

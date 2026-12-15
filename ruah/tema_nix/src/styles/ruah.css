@@ -1,0 +1,61 @@
+/* RUAH sobre o esqueleto do Nix: o que muda de visual (paleta e fotos já vêm de tokens.css e das imagens). */
+
+/* hero: sem cordilheira; o nome quebra só entre palavras e encolhe quando é comprido */
+.hero__serra { display: none; }
+.hero__nome { display: inline-block; overflow: visible; }
+.hero__nome .pal { display: inline-block; overflow: hidden; padding: 0.12em 0.02em 0.06em; margin: -0.12em -0.02em -0.06em; white-space: nowrap; }
+.hero__nome.is-longo { font-size: 0.62em; line-height: 0.9; }
+@media (min-width: 900px) { .hero__titulo { max-width: calc(var(--u) * 760); } }
+.hero__nota s { opacity: 0.6; }
+.hero__nota strong { font-weight: 600; }
+.tam.is-esgotado { text-decoration: line-through; opacity: 0.4; }
+.op.is-esgotado { text-decoration: line-through; opacity: 0.4; }
+
+/* abertura: só o logo (sem contador) */
+.abertura__alt { display: none; }
+
+/* coleção: o destaque usa o logo RUAH como marca d'água */
+.destaque__marca { -webkit-mask-image: url('/img/marca-ruah.webp'); mask-image: url('/img/marca-ruah.webp'); aspect-ratio: 2052 / 692; background: rgb(238 234 225 / 0.14); }
+.card__preco s { opacity: 0.5; margin-right: 0.35em; font-weight: 400; }
+
+/* rodapé: o nome gigante sem as pessoas e sem a faixa de montanha */
+.rodape__serra { display: none; }
+.rodape .pessoa { display: none; }
+
+/* sacola: aviso de erro da Shopify (sem estoque etc.) */
+.sacola__aviso { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgb(185 168 140 / 0.18); font-size: 13px; }
+.sugestao__add { text-decoration: none; display: inline-grid; place-items: center; }
+
+/* páginas simples do tema (coleção, carrinho, páginas, busca, 404) */
+.pagina { padding: calc(var(--su) * 150) 0 calc(var(--su) * 120); min-height: 70svh; background: var(--papel); color: var(--tinta); }
+.pagina__titulo { font-family: var(--f-titulo); font-weight: 800; font-stretch: 80%; text-transform: uppercase; font-size: clamp(40px, calc(var(--su) * 96), 96px); line-height: 0.9; margin: 0 0 calc(var(--su) * 40); }
+.pagina__texto { max-width: 68ch; font-size: 16px; line-height: 1.6; }
+.pagina__texto a { color: inherit; }
+.pagina .grade { margin-top: 24px; }
+.carrinho__linha { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--linha); }
+.carrinho__linha img { width: 96px; height: 120px; object-fit: cover; border-radius: 10px; background: var(--papel-2); }
+.carrinho__total { display: flex; justify-content: space-between; align-items: center; margin: 24px 0; font-size: 18px; }
+.campo-busca { display: flex; gap: 8px; margin-bottom: 24px; }
+.campo-busca input { flex: 1; font-size: 16px; padding: 14px 16px; border-radius: 999px; border: 1px solid var(--linha); background: var(--branco); }
+.produto__comparar { opacity: 0.5; margin-right: 0.4em; font-weight: 400; }
+.produto__desc p { margin: 0 0 0.8em; }
+
+/* coleção: destaque (2 colunas) + as 4 camisetas numa linha só */
+@media (min-width: 900px) {
+  .grade--ruah { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grade--lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.card__info { grid-template-columns: 1fr; }
+.card__preco { white-space: nowrap; }
+@media (max-width: 899px) { .grade__item:nth-child(n + 6) { display: block; } }
+
+/* números: o texto fica embaixo da foto (a estampa não pode ser coberta) */
+.numero { aspect-ratio: auto; max-height: none; background: var(--grafite); }
+.numero::after { display: none; }
+.numero__img { position: relative; inset: auto; display: block; height: auto; aspect-ratio: 4 / 5; will-change: auto; }
+.numero__txt { position: static; padding: 16px 18px 20px; }
+
+/* rodapé: RUAH tem 4 letras (o Nix tinha 3) */
+.rodape__palavra { font-size: calc(var(--u) * 400); }
+@media (max-width: 899px) { .rodape__nome { --u: calc((100vw - 2 * var(--margem)) / 1180); } }
+.destaque__nome { color: #eeeae1; }

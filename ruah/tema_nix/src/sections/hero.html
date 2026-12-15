@@ -1,0 +1,61 @@
+<!-- Hero RUAH: as quatro camisetas da Coleção 001, de costas (a estampa é a peça). Camadas de trás para a frente: o
+     fundo da camiseta ativa, o círculo da camiseta nova (cresce da ficha na troca), a luz, o logo RUAH grande, o sopro
+     do fundo, a névoa do chão, a camiseta, a névoa da frente e as partículas desfocadas; por cima, a rajada (o sopro)
+     da troca e o grão (motion/hero.js, motion/profundidade.js). -->
+<section class="hero" id="hero" data-hero aria-label="Coleção 001 · Carry">
+  <div class="hero__fixo" data-hero-fixo>
+  <div class="hero__palco" data-palco>
+    <div class="hero__fundo"></div>
+    <div class="hero__tinta" data-tinta></div>
+    <div class="hero__cena" data-cena aria-hidden="true">
+      <div class="capa" data-prof="8"><div class="hero__luz"></div><div class="hero__serra"></div></div>
+      <div class="capa" data-prof="16"><div class="hero__marca"><img src="img/marca-ruah.webp" alt="" width="2052" height="692" decoding="async"></div></div>
+      <div class="capa capa--larga" data-prof="20"><canvas class="hero__neve" data-neve="fundo"></canvas></div>
+      <div class="capa capa--modelo" data-prof="26">
+        <div class="hero__nevoa hero__nevoa--atras"></div>
+        <div class="hero__modelos">
+          <img class="hero__modelo is-ativa" data-modelo="ruach" src="img/hero-ruach.webp" alt="" width="1024" height="1536" fetchpriority="high">
+          <img class="hero__modelo" data-modelo="spirit" src="img/hero-spirit.webp" alt="" width="1024" height="1536">
+          <img class="hero__modelo" data-modelo="invisivel" src="img/hero-invisivel.webp" alt="" width="1024" height="1536">
+          <img class="hero__modelo" data-modelo="carry" src="img/hero-carry.webp" alt="" width="1024" height="1536">
+        </div>
+      </div>
+      <div class="capa capa--larga" data-prof="46"><div class="hero__nevoa hero__nevoa--frente"></div><canvas class="hero__neve hero__neve--frente" data-neve="frente"></canvas></div>
+    </div>
+    <div class="hero__pe" aria-hidden="true"><div class="hero__pe-novo" data-pe-novo></div></div>
+    <canvas class="hero__rajada" data-rajada aria-hidden="true"></canvas>
+    <div class="hero__grao" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__info">
+    <p class="hero__olho" data-tinge data-entra><span data-tipo>Camiseta oversized · Preta</span><span>Coleção 001 · Carry</span></p>
+    <h1 class="hero__titulo" data-tinge><span class="sr">RUAH </span><span class="hero__nome" data-nome>Ruach</span></h1>
+    <div class="hero__tamanhos" role="radiogroup" aria-label="Tamanho" data-tinge data-entra data-tamanhos>
+      <span class="hero__rotulo" data-dica>Tamanho</span>
+      <button class="tam" type="button" role="radio" aria-checked="false" data-tam="P">P</button>
+      <button class="tam" type="button" role="radio" aria-checked="false" data-tam="M">M</button>
+      <button class="tam" type="button" role="radio" aria-checked="false" data-tam="G">G</button>
+      <button class="tam" type="button" role="radio" aria-checked="false" data-tam="GG">GG</button>
+    </div>
+    <button class="botao hero__add" type="button" data-entra data-adicionar>
+      <span class="botao__txt">Adicionar</span>
+      <span class="botao__preco" data-preco><span>%%PRECO:ruach%%</span></span>
+      <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>
+    </button>
+    <p class="hero__nota" data-tinge data-entra>
+      <span class="hero__amostras" aria-hidden="true"><img src="img/mini-spirit.webp" alt=""><img src="img/mini-invisivel.webp" alt=""><img src="img/mini-carry.webp" alt=""></span>
+      <span data-de>%%DE:ruach%%</span>
+    </p>
+    <a class="hero__detalhes" href="/products/ruach" data-tinge data-entra data-troca data-label="Ruach" data-detalhes>Ver detalhes da peça <span aria-hidden="true">→</span></a>
+  </div>
+
+  <ul class="hero__cores" role="radiogroup" aria-label="Estampa" data-cores>
+    <li><button class="ficha is-ativa" type="button" role="radio" aria-checked="true" data-cor="ruach" data-tinge><img class="ficha__img" src="img/mini-ruach.webp" alt="" width="176" height="176"><span class="ficha__txt"><span class="ficha__nome">Ruach</span><span class="ficha__preco">%%PRECO:ruach%%</span></span></button></li>
+    <li><button class="ficha" type="button" role="radio" aria-checked="false" data-cor="spirit" data-tinge><img class="ficha__img" src="img/mini-spirit.webp" alt="" width="176" height="176"><span class="ficha__txt"><span class="ficha__nome">We carry the spirit</span><span class="ficha__preco">%%PRECO:we-carry-the-spirit%%</span></span></button></li>
+    <li><button class="ficha" type="button" role="radio" aria-checked="false" data-cor="invisivel" data-tinge><img class="ficha__img" src="img/mini-invisivel.webp" alt="" width="176" height="176"><span class="ficha__txt"><span class="ficha__nome">Invisível move</span><span class="ficha__preco">%%PRECO:invisivel-move%%</span></span></button></li>
+    <li><button class="ficha" type="button" role="radio" aria-checked="false" data-cor="carry" data-tinge><img class="ficha__img" src="img/mini-carry.webp" alt="" width="176" height="176"><span class="ficha__txt"><span class="ficha__nome">What do you carry?</span><span class="ficha__preco">%%PRECO:what-do-you-carry%%</span></span></button></li>
+  </ul>
+
+  <p class="hero__linha" data-tinge data-entra data-linha>Oversized · 100% algodão · feita no Brasil<br>Estampa grande nas costas · versículo por dentro</p>
+  </div>
+</section>

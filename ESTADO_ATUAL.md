@@ -55,3 +55,10 @@ Para os outros projetos, troque o nome e o arquivo:
 - **Outras frentes:** `OUTRAS_FRENTES.md`
 
 Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
+
+
+## RUAH · tema de teste "Nix" (15/12)
+- Tema Shopify com o esqueleto e a animação do pacote Nix e o conteúdo da RUAH: `ruah/tema_nix/` (fonte) e `ruah/entregas/tema_nix/RUAH_tema_nix_teste.zip` (pronto para subir).
+- Hero com as 4 camisetas (troca com o sopro), sacola ligada ao carrinho real, páginas de produto com as fotos da Shopify, checkout da Shopify.
+- NÃO subido ainda: a Shopify pediu login de novo no conector. Subir como tema NÃO publicado (Loja virtual > Temas > Adicionar tema > Carregar zip).
+- Gerar de novo: `cd ruah/tema_nix && npm install && npm run tema`. Prévia local: `node scripts/previa.mjs <products.json>`.
