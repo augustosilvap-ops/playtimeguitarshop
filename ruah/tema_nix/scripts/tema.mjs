@@ -192,6 +192,7 @@ ${HANDLES.map((h) => `    when '${h}'\n      assign fundo = '${FUNDO[h]}'`).join
     </div>
     <aside class="produto__compra" data-entra-pdp>
       <p class="produto__preco">{% if product.compare_at_price > product.price %}<s class="produto__comparar">{{ product.compare_at_price | money }}</s>{% endif %}<span data-preco>{{ product.price | money }}</span></p>
+      <p class="produto__parc">Pix ou cartão em até 12x</p>
       {%- if cor -%}
       <div class="produto__grupo">
         <p class="produto__rot">Cor <span data-cor-nome>{{ cor }}</span></p>
@@ -204,12 +205,22 @@ ${HANDLES.map((h) => `    when '${h}'\n      assign fundo = '${FUNDO[h]}'`).join
           <button class="op{% unless v.available %} is-esgotado{% endunless %}" type="button" role="radio" aria-checked="false" data-tam="{{ tam | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ tam }}</button>
           {%- endfor -%}
         </div>
+        <details class="medidas">
+          <summary>Tabela de medidas</summary>
+          <table class="medidas__tabela">
+            <thead><tr><th scope="col">Tam.</th><th scope="col">Largura</th><th scope="col">Altura</th></tr></thead>
+            <tbody><tr><th scope="row">P</th><td>54 cm</td><td>72 cm</td></tr><tr><th scope="row">M</th><td>56 cm</td><td>74 cm</td></tr><tr><th scope="row">G</th><td>58 cm</td><td>76 cm</td></tr><tr><th scope="row">GG</th><td>61 cm</td><td>78 cm</td></tr></tbody>
+          </table>
+          <p class="medidas__nota">Medidas aproximadas da peça aberta.</p>
+        </details>
       </div>
       <button class="botao botao--escuro produto__add" type="button" data-adicionar><span class="botao__txt">Adicionar à sacola</span><span class="botao__preco" data-preco-botao>{{ product.price | money }}</span>${seta}</button>
       {%- if product.available %}<p class="produto__estoque"><span class="produto__luz" aria-hidden="true"></span>Disponível</p>{% else %}<p class="produto__estoque">Esgotado</p>{% endif %}
       <ul class="produto__garantias">
         <li>Frete e prazo calculados pelo CEP no checkout</li>
+        <li>Primeira troca de tamanho por nossa conta, em até 7 dias</li>
         <li>Vai no saquinho zip com a logo: não é lixo, é bolsa</li>
+        <li><a href="https://wa.me/5541988611035?text={{ 'Olá! Tenho uma dúvida sobre o tamanho da camiseta ' | append: product.title | url_encode }}" target="_blank" rel="noopener">Dúvida no tamanho? Fale com a gente no WhatsApp</a></li>
         {%- for pol in shop.policies -%}{%- if pol.url contains 'refund' -%}<li><a href="{{ pol.url }}">{{ pol.title }}</a></li>{%- endif -%}{%- endfor -%}
       </ul>
       <ol class="produto__indice" data-indice>
@@ -219,6 +230,10 @@ ${HANDLES.map((h) => `    when '${h}'\n      assign fundo = '${FUNDO[h]}'`).join
         {%- endfor -%}
       </ol>
     </aside>
+  </div>
+  <div class="produto__fixo" data-fixo aria-hidden="true">
+    <div class="produto__fixo-txt"><strong>{{ product.title }}</strong><span>{{ product.price | money }} · Pix ou 12x</span></div>
+    <button class="botao botao--escuro" type="button" tabindex="-1" data-fixo-add><span class="botao__txt">Comprar</span>${seta}</button>
   </div>
   <section class="secao relacionados" aria-labelledby="rel-titulo">
     <div class="wrap">
@@ -290,7 +305,7 @@ secaoSimples('ruah-carrinho', 'RUAH · carrinho', `    <h1 class="pagina__titulo
       </div>
       {%- endfor -%}
       <div class="carrinho__total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
-      <p>Frete e prazo calculados pelo CEP no checkout.</p>
+      <p>Frete e prazo calculados pelo CEP no checkout. Pix ou cartão em até 12x.</p>
       <p style="display:flex;gap:12px;flex-wrap:wrap">
         <button class="botao" type="submit" name="update"><span class="botao__txt">Atualizar</span></button>
         <button class="botao botao--escuro" type="submit" name="checkout"><span class="botao__txt">Finalizar compra</span>${seta}</button>

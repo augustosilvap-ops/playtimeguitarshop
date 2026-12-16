@@ -75,3 +75,10 @@ Contexto: 2 inícios de checkout em 16/12 e nenhuma venda. Auditoria feita pelo 
 6. Checkouts abandonados: contatar os 2 de 16/12 e conferir o e-mail automático de checkout abandonado.
 7. Imagem 2 do produto diz "Malha suedine premium" (afirmação não aprovada; aguarda aprovação).
 Não criar checkout de teste sem perguntar (infla a métrica de início de checkout).
+
+**Atualização 16/12 (Shopify reconectada):**
+- Causa real do frete: a Shopify tem frete fixo + grátis ≥ R$ 250/380, mas o app **Frenet** esconde essas opções e só mostra PAC/Jadlog/Sedex pagos. Augusto decidiu **não usar mais frete grátis**.
+- Os 2 checkouts de 16/12 não deixaram e-mail (saíram na 1ª tela); não há o que recuperar.
+- Conector sem permissão para políticas: Augusto troca à mão a Política de envio ("fixo por região" → calculado pela transportadora; tirar "produzida em até 48 horas").
+- Tema Nix v2 = "ruah-tema-nix-teste" (id 192225280280, não publicado). Adicionado: Pix/12x, tabela de medidas, 1ª troca de tamanho por nossa conta, WhatsApp de tamanho, barra fixa de compra no celular, linha de confiança na sacola. O Nix não promete frete grátis nem tem bloco de avaliações.
+- Tema publicado ("Animações e compra") ainda promete frete grátis (faixa do topo, selo e "Envio e trocas" do produto, barra da sacola): some quando o Nix for publicado.

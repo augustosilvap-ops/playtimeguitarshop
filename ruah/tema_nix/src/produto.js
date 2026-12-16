@@ -89,3 +89,26 @@ indice.forEach((a) => a.addEventListener('click', (e) => {
   const f = fotos()[Number(a.dataset.ir)];
   if (f) irPara(f.getBoundingClientRect().top + scrollY - 96, { dur: 1 });
 }));
+
+// BARRA FIXA (celular): aparece quando o botão principal sai da tela. Sem tamanho escolhido, volta até os tamanhos.
+const fixo = $('[data-fixo]');
+if (fixo) {
+  const grupoTam = $('[data-tams]');
+  let fixoVisivel = null, pedido = false;
+  const confere = () => {
+    pedido = false;
+    const mostra = botaoAdd.getBoundingClientRect().bottom < 0;
+    if (mostra === fixoVisivel) return;
+    fixoVisivel = mostra;
+    fixo.classList.toggle('is-visivel', mostra);
+    fixo.setAttribute('aria-hidden', String(!mostra));
+    fixo.querySelector('button').tabIndex = mostra ? 0 : -1;
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(confere); } }, { passive: true });
+  confere();
+  $('[data-fixo-add]').addEventListener('click', () => {
+    if (tamanho && dados.tamanhos[tamanho]?.disp) { botaoAdd.click(); return; }
+    irPara(grupoTam.getBoundingClientRect().top + scrollY - 140, { dur: 0.8 });
+    setTimeout(() => botaoAdd.click(), 450);
+  });
+}
