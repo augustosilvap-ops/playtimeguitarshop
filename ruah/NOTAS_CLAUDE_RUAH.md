@@ -25,3 +25,12 @@
   - Linha do tempo das camisetas v2: `ruah/src/reels/linha_do_tempo_v2.py`. O bruto vem espelhado → hflip.
   - 1.000 seguidores v2 (filmagem real em câmera lenta): `ruah/src/reels/mil_filme.py`. A v1 em motion foi REPROVADA ("cara de motion barato"); preferir filmagem real com cor de cinema.
 - Brutos de vídeo ficam fora do git (Drive do Augusto). Já baixados nesta máquina: `/home/user/ruah_brutos`, `/home/user/brutos_camisas`.
+
+## 16/12/2026 — Raio-X do site (ProfitizeBuild) e correções de SEO
+- Raio-X de useruah.com: nota 97 (SEO 95, Pixel 100, Privacidade 98; celular não mediu por timeout). Pontos: sem H1 na home, sem JSON-LD na home, sem CNPJ no rodapé.
+- Tema NÃO publicado **"RUAH — SEO Raio-X (prévia)"** (id 192239010072), cópia do tema no ar "RUAH — Animações e compra (prévia)":
+  - `sections/x-desfile.liquid`: o sobretítulo ("RUAH · Drop 001") virou o `<h1>` da home, com o mesmo visual.
+  - `snippets/ld-org.liquid` (só na home): JSON-LD Organization + WebSite com dados das configurações.
+  - `snippets/f-id.liquid`: linha de identificação no rodapé (razão social, CNPJ/CPF, cidade, e-mail, WhatsApp). Configurações novas em "Avisos e rodapé": `legal_name`, `legal_doc`, `legal_city`, `legal_email`.
+- PENDENTE: Augusto informar razão social e CNPJ (ou CPF) e publicar o tema.
+- Visto de passagem: o `layout/theme.liquid` (no tema ao vivo também) ainda tem o script da barra "Faltam R$ … para o frete grátis" (G=250), que contraria a decisão de 08/12.
