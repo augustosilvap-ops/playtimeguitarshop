@@ -82,3 +82,12 @@ Não criar checkout de teste sem perguntar (infla a métrica de início de check
 - Conector sem permissão para políticas: Augusto troca à mão a Política de envio ("fixo por região" → calculado pela transportadora; tirar "produzida em até 48 horas").
 - Tema Nix v2 = "ruah-tema-nix-teste" (id 192225280280, não publicado). Adicionado: Pix/12x, tabela de medidas, 1ª troca de tamanho por nossa conta, WhatsApp de tamanho, barra fixa de compra no celular, linha de confiança na sacola. O Nix não promete frete grátis nem tem bloco de avaliações.
 - Tema publicado ("Animações e compra") ainda promete frete grátis (faixa do topo, selo e "Envio e trocas" do produto, barra da sacola): some quando o Nix for publicado.
+
+## 16/12 (tarde): campanha e calculadora de frete
+- **Campanha (conjunto Carrinho):** 15/12 R$ 27 → 28 cliques, 4 carrinhos, 2 checkouts (anúncio E puxa quase tudo). 16/12 até a tarde: R$ 20 → 15 cliques, 0 carrinho. Botão de compra testado e funcionando. Revisão pela regra em 17/12 (R$ 60 gastos).
+- **Gargalo:** 3 checkouts em 15/12 e nenhuma compra. Provável susto com o frete no fim.
+- **Tema "RUAH — Frete no produto (prévia)"** (id 192269058328), cópia do "Animações e compra" (que voltou a ser o publicado):
+  - calculadora de frete na página do produto (estimativa por estado com cotações reais da Frenet de 16/12) e na sacola lateral e página da sacola (cotação real pelo CEP);
+  - tirada a promessa de frete grátis (selo "FRETE GRÁTIS a partir de R$ 250" virou "ENVIO para todo o Brasil"; barra "faltam R$ X para o frete grátis" da sacola removida).
+  - Aguardando o Augusto conferir e publicar. Prévias em `ruah/entregas/frete/`.
+- **Frete real (1 peça):** do mais barato, R$ 8,81 (Curitiba) a R$ 19,28 (Norte/Nordeste); Sedex de R$ 9,32 a R$ 54,53.
