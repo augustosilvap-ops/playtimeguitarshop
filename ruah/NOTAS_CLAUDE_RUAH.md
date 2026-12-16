@@ -34,3 +34,9 @@
   - `snippets/f-id.liquid`: linha de identificação no rodapé (razão social, CNPJ/CPF, cidade, e-mail, WhatsApp). Configurações novas em "Avisos e rodapé": `legal_name`, `legal_doc`, `legal_city`, `legal_email`.
 - PENDENTE: Augusto informar razão social e CNPJ (ou CPF) e publicar o tema.
 - Visto de passagem: o `layout/theme.liquid` (no tema ao vivo também) ainda tem o script da barra "Faltam R$ … para o frete grátis" (G=250), que contraria a decisão de 08/12.
+- 16/12 (pedido do Augusto): **paleta clara** no mesmo tema de prévia "RUAH — SEO Raio-X (prévia)". Fundo branco, texto preto, o resto em grafite neutro (sem bege, marrom ou taupe).
+  - Os tons quentes de CSS e seções viraram cinza neutro de mesmo brilho. `assets/ruah-claro.css` (carregado por último) troca as variáveis: o corpo do site fica claro, `.dk` fica preto puro e `.light` fica branco.
+  - Ficam brancos: cabeçalho (com `logo-preto.png` via `R.img.logoDark`), menu, barra inferior do celular e faixa de valores. Ficam pretos: barra de avisos, manifesto, chamada final, faixa "We carry the spirit" e rodapé.
+  - Vitrine da home: fundos por peça em #FFFFFF e fotos trocadas pelos recortes PNG sem fundo do desfile (acabou o retângulo branco). Desfile: bone → #FFFFFF, preto → #0A0A0A (peça clara continua em fundo preto).
+  - As fotos de produto têm fundo bege da própria foto (não alterado).
+- Ainda aparece "FRETE GRÁTIS a partir de R$ 250" no selo da página do produto (contraria 08/12).
