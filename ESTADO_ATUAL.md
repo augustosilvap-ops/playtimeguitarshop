@@ -62,3 +62,16 @@ Ao terminar, peça: *"atualize o ESTADO_ATUAL.md e faça o commit"*.
 - Hero com as 4 camisetas (troca com o sopro), sacola ligada ao carrinho real, páginas de produto com as fotos da Shopify, checkout da Shopify.
 - NÃO subido ainda: a Shopify pediu login de novo no conector. Subir como tema NÃO publicado (Loja virtual > Temas > Adicionar tema > Carregar zip).
 - Gerar de novo: `cd ruah/tema_nix && npm install && npm run tema`. Prévia local: `node scripts/previa.mjs <products.json>`.
+
+## RUAH · auditoria da loja para os influenciadores (16/12)
+Contexto: 2 inícios de checkout em 16/12 e nenhuma venda. Auditoria feita pelo lado do cliente (iPhone simulado + curl no carrinho). Carregamento < 2 s; visual ok.
+**Causa provável:** a página do produto promete "FRETE GRÁTIS a partir de R$ 250", mas o checkout cobra frete mesmo assim (SP: 3 camisetas/R$ 359,70 → PAC R$ 19,71, Sedex R$ 28,14). A política diz "fixo por região", mas o frete é calculado por transportadora.
+**Próximos passos (precisam do admin da Shopify; o conector pedia novo login):**
+1. Frete: ativar grátis de verdade (≥ R$ 250 S/SE/CO, ≥ R$ 380 N/NE) OU tirar a promessa da página do produto e da política. Augusto decide.
+2. Cupom por influenciador (nomes a receber).
+3. Tirar o bloco vazio "QUEM JÁ CARREGA / AVALIAÇÕES" da página do produto.
+4. Política de envio: tirar "produzida em até 48 horas" (o prazo é interno).
+5. Faixa honesta de prazo para o Natal (postagem em até 3 dias úteis + Sedex de 4–5 dias).
+6. Checkouts abandonados: contatar os 2 de 16/12 e conferir o e-mail automático de checkout abandonado.
+7. Imagem 2 do produto diz "Malha suedine premium" (afirmação não aprovada; aguarda aprovação).
+Não criar checkout de teste sem perguntar (infla a métrica de início de checkout).
