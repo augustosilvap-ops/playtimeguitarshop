@@ -163,77 +163,85 @@ ${HANDLES.map((h) => `    when '${h}'\n      assign fundo = '${FUNDO[h]}'`).join
       assign fundo = '#e3ded3'
   endcase
   assign cor = product.selected_or_first_available_variant.option1
+  assign desconto = 0
+  if product.compare_at_price > product.price
+    assign desconto = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor
+  endif
+  assign zap = 'Olá! Tenho uma dúvida sobre o tamanho da camiseta ' | append: product.title | url_encode
 -%}
 <main class="produto" id="conteudo" style="--fundo-foto:{{ fundo }}">
-  <div class="wrap produto__grade">
-    <aside class="produto__ficha" data-entra-pdp>
-      <nav class="migalha" aria-label="Você está em"><a href="/" data-troca data-label="RUAH">Início</a><span aria-hidden="true">/</span><a href="/collections/colecao-001-carry" data-troca data-label="Coleção 001">Coleção 001</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.title }}</span></nav>
-      <p class="rotulo produto__rotulo">Coleção 001 · Carry</p>
+  <div class="produto__grade">
+    <div class="produto__galeria">
+      <div class="produto__fotos" data-fotos>
+        {%- for img in product.images -%}
+        <figure class="foto" id="foto-{{ forloop.index }}" data-foto="{{ forloop.index0 }}">
+          {%- if forloop.first -%}{{ img | image_url: width: 1600 | image_tag: alt: img.alt, sizes: '(min-width: 900px) 30vw, 100vw', widths: '600,900,1200,1600', fetchpriority: 'high' }}{%- else -%}{{ img | image_url: width: 1600 | image_tag: alt: img.alt, sizes: '(min-width: 900px) 30vw, 100vw', widths: '600,900,1200,1600', loading: 'lazy' }}{%- endif -%}
+        </figure>
+        {%- endfor -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+      <div class="produto__pontos" aria-hidden="true">{%- for img in product.images -%}<span{% if forloop.first %} class="is-ativo"{% endif %}></span>{%- endfor -%}</div>
+      {%- endif -%}
+    </div>
+    <div class="produto__compra" data-entra-pdp>
+      <nav class="migalha" aria-label="Você está em"><a href="/" data-troca data-label="RUAH">Início</a><span aria-hidden="true">/</span><a href="/collections/colecao-001-carry" data-troca data-label="Coleção 001">Coleção 001</a></nav>
       <h1 class="produto__nome">{{ product.title }}</h1>
       <p class="produto__tipo">Camiseta oversized{% if cor %} · {{ cor }}{% endif %}</p>
-      {%- if product.description != blank %}<div class="produto__desc">{{ product.description }}</div>{% endif %}
-      <dl class="produto__ficha-lista">
-        <div><dt>Modelagem</dt><dd>Oversized</dd></div>
-        <div><dt>Tecido</dt><dd>100% algodão</dd></div>
-        <div><dt>Gola</dt><dd>Canelada</dd></div>
-        <div><dt>Estampa</dt><dd>DTF, grande nas costas</dd></div>
-        <div><dt>Por dentro</dt><dd>Etiqueta estampada e um versículo</dd></div>
-        <div><dt>Origem</dt><dd>Feita no Brasil</dd></div>
-      </dl>
-    </aside>
-    <div class="produto__fotos" data-fotos>
-      {%- for img in product.images -%}
-      {%- assign rot = img.src | split: '/' | last | split: '?' | first | split: '.' | first | split: '_-_' | last | replace: '_', ' ' | capitalize -%}
-      <figure class="foto" id="foto-{{ forloop.index }}" data-foto="{{ forloop.index0 }}">
-        {%- if forloop.first -%}{{ img | image_url: width: 1400 | image_tag: alt: img.alt, sizes: '(min-width: 900px) 40vw, 100vw', widths: '600,900,1200,1400', fetchpriority: 'high' }}{%- else -%}{{ img | image_url: width: 1400 | image_tag: alt: img.alt, sizes: '(min-width: 900px) 40vw, 100vw', widths: '600,900,1200,1400', loading: 'lazy' }}{%- endif -%}
-        <figcaption><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ rot }}</figcaption>
-      </figure>
-      {%- endfor -%}
-    </div>
-    <aside class="produto__compra" data-entra-pdp>
-      <p class="produto__preco">{% if product.compare_at_price > product.price %}<s class="produto__comparar">{{ product.compare_at_price | money }}</s>{% endif %}<span data-preco>{{ product.price | money }}</span></p>
-      <p class="produto__parc">Pix ou cartão em até 12x</p>
-      {%- if cor -%}
-      <div class="produto__grupo">
-        <p class="produto__rot">Cor <span data-cor-nome>{{ cor }}</span></p>
+      <div class="produto__preco">
+        <span class="produto__valor" data-preco>{{ product.price | money }}</span>
+        {%- if desconto > 0 %}<s class="produto__comparar">{{ product.compare_at_price | money }}</s><span class="produto__off">-{{ desconto }}%</span>{% endif %}
       </div>
-      {%- endif -%}
-      <div class="produto__grupo">
-        <p class="produto__rot" data-dica-tam>Tamanho</p>
+      <p class="produto__parc">Pix ou cartão em até 12x</p>
+      <div class="produto__tam">
+        <div class="produto__tam-topo">
+          <p class="produto__rot" data-dica-tam>Tamanho</p>
+          <a class="produto__link" href="#medidas" data-abre-medidas>Tabela de medidas</a>
+        </div>
         <div class="opcoes-tam" role="radiogroup" aria-label="Tamanho" data-tams>
           {%- for v in product.variants -%}{%- assign tam = v.options | last -%}
           <button class="op{% unless v.available %} is-esgotado{% endunless %}" type="button" role="radio" aria-checked="false" data-tam="{{ tam | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ tam }}</button>
           {%- endfor -%}
         </div>
-        <details class="medidas">
-          <summary>Tabela de medidas</summary>
+      </div>
+      <button class="botao botao--escuro produto__add" type="button" data-adicionar><span class="botao__txt">{% if product.available %}Adicionar à sacola{% else %}Esgotado{% endif %}</span><span class="botao__preco" data-preco-botao>{{ product.price | money }}</span></button>
+      <ul class="produto__selos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6M17.7 3v3.4h-3.4M6.3 21v-3.4h3.4"/></svg><span><b>Troca de tamanho por nossa conta</b>A primeira, em até 7 dias</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/></svg><span><b>Envio para todo o Brasil</b>Frete e prazo pelo CEP no checkout</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4zM4 11h16M8 15h3"/></svg><span><b>Pix ou cartão em até 12x</b>Pagamento seguro</span></li>
+      </ul>
+      <a class="produto__zap" href="https://wa.me/5541988611035?text={{ zap }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z"/></svg>Dúvida no tamanho? Fale com a gente</a>
+      <div class="produto__abas">
+        {%- if product.description != blank -%}
+        <details class="aba" open><summary>Sobre a estampa</summary><div class="aba__corpo produto__desc">{{ product.description }}</div></details>
+        {%- endif -%}
+        <details class="aba"><summary>Detalhes da peça</summary><div class="aba__corpo">
+          <dl class="produto__ficha-lista">
+            <div><dt>Modelagem</dt><dd>Oversized</dd></div>
+            <div><dt>Tecido</dt><dd>100% algodão</dd></div>
+            <div><dt>Gola</dt><dd>Canelada</dd></div>
+            <div><dt>Estampa</dt><dd>DTF, grande nas costas</dd></div>
+            <div><dt>Por dentro</dt><dd>Etiqueta estampada e um versículo</dd></div>
+            <div><dt>Embalagem</dt><dd>Saquinho zip com a logo: não é lixo, é bolsa</dd></div>
+            <div><dt>Origem</dt><dd>Feita no Brasil</dd></div>
+          </dl>
+        </div></details>
+        <details class="aba" id="medidas"><summary>Tabela de medidas</summary><div class="aba__corpo">
           <table class="medidas__tabela">
             <thead><tr><th scope="col">Tam.</th><th scope="col">Largura</th><th scope="col">Altura</th></tr></thead>
             <tbody><tr><th scope="row">P</th><td>54 cm</td><td>72 cm</td></tr><tr><th scope="row">M</th><td>56 cm</td><td>74 cm</td></tr><tr><th scope="row">G</th><td>58 cm</td><td>76 cm</td></tr><tr><th scope="row">GG</th><td>61 cm</td><td>78 cm</td></tr></tbody>
           </table>
           <p class="medidas__nota">Medidas aproximadas da peça aberta.</p>
-        </details>
+        </div></details>
+        <details class="aba"><summary>Envio e trocas</summary><div class="aba__corpo">
+          <p>Postamos de Curitiba/PR para todo o Brasil. O frete e o prazo aparecem no checkout, pelo seu CEP, e o código de rastreio chega por e-mail.</p>
+          <p>A primeira troca de tamanho é por nossa conta, em até 7 dias após o recebimento.{%- for pol in shop.policies -%}{%- if pol.url contains 'refund' -%} <a href="{{ pol.url }}">{{ pol.title }}</a>{%- endif -%}{%- endfor -%}</p>
+        </div></details>
       </div>
-      <button class="botao botao--escuro produto__add" type="button" data-adicionar><span class="botao__txt">Adicionar à sacola</span><span class="botao__preco" data-preco-botao>{{ product.price | money }}</span>${seta}</button>
-      {%- if product.available %}<p class="produto__estoque"><span class="produto__luz" aria-hidden="true"></span>Disponível</p>{% else %}<p class="produto__estoque">Esgotado</p>{% endif %}
-      <ul class="produto__garantias">
-        <li>Frete e prazo calculados pelo CEP no checkout</li>
-        <li>Primeira troca de tamanho por nossa conta, em até 7 dias</li>
-        <li>Vai no saquinho zip com a logo: não é lixo, é bolsa</li>
-        <li><a href="https://wa.me/5541988611035?text={{ 'Olá! Tenho uma dúvida sobre o tamanho da camiseta ' | append: product.title | url_encode }}" target="_blank" rel="noopener">Dúvida no tamanho? Fale com a gente no WhatsApp</a></li>
-        {%- for pol in shop.policies -%}{%- if pol.url contains 'refund' -%}<li><a href="{{ pol.url }}">{{ pol.title }}</a></li>{%- endif -%}{%- endfor -%}
-      </ul>
-      <ol class="produto__indice" data-indice>
-        {%- for img in product.images -%}
-        {%- assign rot = img.src | split: '/' | last | split: '?' | first | split: '.' | first | split: '_-_' | last | replace: '_', ' ' | capitalize -%}
-        <li><a href="#foto-{{ forloop.index }}" data-ir="{{ forloop.index0 }}"{% if forloop.first %} class="is-ativo"{% endif %}><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ rot }}</a></li>
-        {%- endfor -%}
-      </ol>
-    </aside>
+    </div>
   </div>
   <div class="produto__fixo" data-fixo aria-hidden="true">
     <div class="produto__fixo-txt"><strong>{{ product.title }}</strong><span>{{ product.price | money }} · Pix ou 12x</span></div>
-    <button class="botao botao--escuro" type="button" tabindex="-1" data-fixo-add><span class="botao__txt">Comprar</span>${seta}</button>
+    <button class="botao botao--escuro" type="button" tabindex="-1" data-fixo-add><span class="botao__txt">Comprar</span></button>
   </div>
   <section class="secao relacionados" aria-labelledby="rel-titulo">
     <div class="wrap">

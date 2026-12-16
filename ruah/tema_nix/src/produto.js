@@ -112,3 +112,20 @@ if (fixo) {
     setTimeout(() => botaoAdd.click(), 450);
   });
 }
+
+// GALERIA (celular): os pontos acompanham a foto à vista
+const galeria = $('[data-fotos]');
+const pontos = [...document.querySelectorAll('.produto__pontos span')];
+if (galeria && pontos.length) {
+  let pf = false;
+  galeria.addEventListener('scroll', () => {
+    if (pf) return; pf = true;
+    requestAnimationFrame(() => { pf = false; const i = Math.round(galeria.scrollLeft / galeria.clientWidth); pontos.forEach((p, k) => p.classList.toggle('is-ativo', k === i)); });
+  }, { passive: true });
+}
+// "Tabela de medidas" ao lado do tamanho abre a aba das medidas
+document.querySelector('[data-abre-medidas]')?.addEventListener('click', (e) => {
+  const d = $('#medidas'); if (!d) return;
+  e.preventDefault(); d.open = true;
+  irPara(d.getBoundingClientRect().top + scrollY - 90, { dur: 0.8 });
+});

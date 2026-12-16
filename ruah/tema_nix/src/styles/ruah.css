@@ -37,7 +37,6 @@
 .carrinho__total { display: flex; justify-content: space-between; align-items: center; margin: 24px 0; font-size: 18px; }
 .campo-busca { display: flex; gap: 8px; margin-bottom: 24px; }
 .campo-busca input { flex: 1; font-size: 16px; padding: 14px 16px; border-radius: 999px; border: 1px solid var(--linha); background: var(--branco); }
-.produto__comparar { opacity: 0.5; margin-right: 0.4em; font-weight: 400; }
 .produto__desc p { margin: 0 0 0.8em; }
 
 /* coleção: destaque (2 colunas) + as 4 camisetas numa linha só */
@@ -97,21 +96,13 @@ html.reduzido .hero__modelo.is-ativa { animation: none; }
   .sobe__img { object-position: 50% 50%; }
 }
 
-/* compra: tabela de medidas, 12x e barra fixa no celular */
-.medidas { margin-top: 12px; font-size: 13px; }
-.medidas summary { cursor: pointer; display: inline-flex; padding: 6px 0; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
-.medidas summary::-webkit-details-marker { display: none; }
-.medidas__tabela { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.medidas__tabela th, .medidas__tabela td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--linha); font-weight: 400; }
-.medidas__tabela thead th { color: var(--apagado); font-size: 12px; }
-.medidas__tabela tbody th { font-weight: 600; }
-.medidas__nota { margin-top: 8px; font-size: 12px; color: var(--apagado); }
-.produto__garantias a { text-decoration: underline; text-underline-offset: 3px; }
-.produto__fixo { display: none; }
+/* respiro menor entre as seções e rodapé compacto */
+.secao { padding: calc(80 * var(--su)) 0; }
+.rodape { border-top: 1px solid var(--linha); }
+.rodape__topo { padding-top: 56px; padding-bottom: 40px; }
+.titulo--rodape { font-size: clamp(28px, 3vw, 40px); }
+.rodape__pe { border-top: 1px solid var(--linha); }
 @media (max-width: 899px) {
-  .produto__fixo { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 18px; background: rgb(247 246 242 / 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgb(18 20 24 / 0.16), inset 0 0 0 1px rgb(18 20 24 / 0.08); translate: 0 140%; transition: translate 0.45s var(--c-out); }
-  .produto__fixo.is-visivel { translate: 0 0; }
-  .produto__fixo-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12.5px; color: var(--apagado); }
-  .produto__fixo-txt strong { color: var(--tinta); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .produto__fixo .botao { height: 48px; padding-inline: 18px; }
+  .secao { padding: 52px 0; }
+  .rodape__topo { padding-top: 40px; padding-bottom: 28px; gap: 28px 16px; }
 }
