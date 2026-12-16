@@ -40,3 +40,6 @@
   - Vitrine da home: fundos por peça em #FFFFFF e fotos trocadas pelos recortes PNG sem fundo do desfile (acabou o retângulo branco). Desfile: bone → #FFFFFF, preto → #0A0A0A (peça clara continua em fundo preto).
   - As fotos de produto têm fundo bege da própria foto (não alterado).
 - Ainda aparece "FRETE GRÁTIS a partir de R$ 250" no selo da página do produto (contraria 08/12).
+- 16/12: selo "FRETE GRÁTIS a partir de R$ 250" da página do produto trocado por "ENVIO · todo o Brasil", e o script da barra de frete grátis da sacola foi removido do `layout/theme.liquid`.
+- 16/12: **o Augusto pediu para publicar.** "RUAH — SEO Raio-X (prévia)" (id 192239010072) é o **tema no ar**. O tema anterior, "RUAH — Animações e compra (prévia)" (id 191794446616), continua na biblioteca, sem publicar, para voltar se precisar.
+- Pendente: razão social e CNPJ no rodapé (Configurações do tema › Avisos e rodapé); rodar o Raio-X de novo.
