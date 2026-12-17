@@ -91,3 +91,4 @@ Não criar checkout de teste sem perguntar (infla a métrica de início de check
   - tirada a promessa de frete grátis (selo "FRETE GRÁTIS a partir de R$ 250" virou "ENVIO para todo o Brasil"; barra "faltam R$ X para o frete grátis" da sacola removida).
   - Aguardando o Augusto conferir e publicar. Prévias em `ruah/entregas/frete/`.
 - **Frete real (1 peça):** do mais barato, R$ 8,81 (Curitiba) a R$ 19,28 (Norte/Nordeste); Sedex de R$ 9,32 a R$ 54,53.
+- **17/12:** Augusto publicou o "Frete no produto" (agora é o tema no ar). Nova cópia **"RUAH — Fundo branco (prévia)"** (id 192278987032): fundo do site branco (#FFFFFF) no lugar do creme; as fotos e os banners com fundo bone ficam como estão (regra: peça preta em fundo bone). Aguardando aprovação.
