@@ -101,3 +101,4 @@ Não criar checkout de teste sem perguntar (infla a métrica de início de check
 - Anúncios D, F e G pausados no conjunto 120250518830740301. Só o E segue ativo (R$ 30/dia).
 - Conjunto de remarketing (R$ 15/dia até 24/12) BLOQUEADO: a conta 2605987693207765 ainda não aceitou os Termos de Públicos Personalizados da Meta (erro 2663). O Augusto precisa aceitar em facebook.com/customaudiences/app/tos/?act=2605987693207765. Depois: criar os públicos "Visitou o site 30d" (PageView) e "Compradores 180d" (Purchase, para excluir), o conjunto e o anúncio com o vídeo do E e o texto do VOLTEI.
 - Variação do E (outro primeiro segundo): pendente.
+- Dados do E para o remarketing: video_id 1031897156634485, título "R$ 119,90 · por tempo limitado".
