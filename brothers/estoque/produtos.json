@@ -12,10 +12,13 @@
    "new-balance",
    "tam-43",
    "seminovo",
-   "conservacao-7-5"
+   "conservacao-7-5",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>New Balance 373</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 7,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157155465,
+  "usado": true
  },
  {
   "arquivo": "003-vert-v10-marrom-n42.jpg",
@@ -30,10 +33,13 @@
    "vert",
    "tam-42",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Vert V10 Marrom</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 42</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157155557,
+  "usado": true
  },
  {
   "arquivo": "004-mizuno-wave-dynasty-3-n43.jpg",
@@ -48,10 +54,13 @@
    "mizuno",
    "tam-43",
    "seminovo",
-   "conservacao-6-5"
+   "conservacao-6-5",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Mizuno Wave Dynasty 3</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 6,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 6,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157155622,
+  "usado": true
  },
  {
   "arquivo": "005-bota-timberland-n42.jpg",
@@ -66,10 +75,13 @@
    "timberland",
    "tam-42",
    "seminovo",
-   "conservacao-7-5"
+   "conservacao-7-5",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Bota Timberland</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 42</li>\n<li><strong>Conservação:</strong> 7,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157155724,
+  "usado": true
  },
  {
   "arquivo": "006-nike-air-jordan-4-aura-max-n43.jpg",
@@ -84,10 +96,13 @@
    "nike",
    "tam-43",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Air Jordan 4 Aura Max</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157155830,
+  "usado": true
  },
  {
   "arquivo": "007-nike-mid-panda-tex-n43.jpg",
@@ -102,10 +117,13 @@
    "nike",
    "tam-43",
    "seminovo",
-   "conservacao-8-5"
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Mid Panda Tex</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157155902,
+  "usado": true
  },
  {
   "arquivo": "008-nike-air-jordan-1-low-sky-j-orange-n37-5.jpg",
@@ -120,10 +138,13 @@
    "nike",
    "tam-37-5",
    "seminovo",
-   "conservacao-9-5"
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Nike Air Jordan 1 Low Sky J Orange</strong></p>\n<ul>\n<li>Numeração: 37,5</li>\n<li>Conservação: 9,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 37,5</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156014,
+  "usado": true
  },
  {
   "arquivo": "009-reebok-ztar-run-n43.jpg",
@@ -138,10 +159,13 @@
    "reebok",
    "tam-43",
    "seminovo",
-   "conservacao-7-0"
+   "conservacao-7-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Reebok Ztar Run</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 7,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 7,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156093,
+  "usado": true
  },
  {
   "arquivo": "010-new-balance-608-n42.jpg",
@@ -156,10 +180,13 @@
    "new-balance",
    "tam-42",
    "seminovo",
-   "conservacao-8-5"
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>New Balance 608</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 42</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156195,
+  "usado": true
  },
  {
   "arquivo": "011-reebok-nano-7-n42.jpg",
@@ -174,10 +201,13 @@
    "reebok",
    "tam-42",
    "seminovo",
-   "conservacao-7-5"
+   "conservacao-7-5",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Reebok Nano 7</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 42</li>\n<li><strong>Conservação:</strong> 7,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156284,
+  "usado": true
  },
  {
   "arquivo": "012-vert-v12-branco-n42.jpg",
@@ -192,10 +222,13 @@
    "vert",
    "tam-42",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Vert V12 Branco</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 42</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156358,
+  "usado": true
  },
  {
   "arquivo": "013-nike-court-vision-n42.jpg",
@@ -210,10 +243,13 @@
    "nike",
    "tam-42",
    "seminovo",
-   "conservacao-8-5"
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Court Vision</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 42</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156445,
+  "usado": true
  },
  {
   "arquivo": "014-nike-react-55-triple-black-n43.jpg",
@@ -228,10 +264,13 @@
    "nike",
    "tam-43",
    "seminovo",
-   "conservacao-7-5"
+   "conservacao-7-5",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Nike React 55 Triple Black</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 7,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156590,
+  "usado": true
  },
  {
   "arquivo": "015-vans-knu-skool-n34.jpg",
@@ -246,10 +285,13 @@
    "vans",
    "tam-34",
    "seminovo",
-   "conservacao-10"
+   "conservacao-10",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Vans Knu Skool</strong></p>\n<ul>\n<li>Numeração: 34</li>\n<li>Conservação: 10/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 34</li>\n<li><strong>Conservação:</strong> 10/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156663,
+  "usado": true
  },
  {
   "arquivo": "016-nike-dunk-high-6-0-liquid-lime-n34.jpg",
@@ -264,10 +306,13 @@
    "nike",
    "tam-34",
    "seminovo",
-   "conservacao-8-0"
+   "conservacao-8-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk High 6.0 Liquid Lime</strong></p>\n<ul>\n<li>Numeração: 34</li>\n<li>Conservação: 8,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 34</li>\n<li><strong>Conservação:</strong> 8,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156738,
+  "usado": true
  },
  {
   "arquivo": "017-nike-air-force-n35.jpg",
@@ -282,10 +327,13 @@
    "nike",
    "tam-35",
    "seminovo",
-   "conservacao-7-0"
+   "conservacao-7-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Nike Air Force</strong></p>\n<ul>\n<li>Numeração: 35</li>\n<li>Conservação: 7,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 35</li>\n<li><strong>Conservação:</strong> 7,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156787,
+  "usado": true
  },
  {
   "arquivo": "018-new-balance-300-n36.jpg",
@@ -300,10 +348,13 @@
    "new-balance",
    "tam-36",
    "seminovo",
-   "conservacao-8-0"
+   "conservacao-8-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>New Balance 300</strong></p>\n<ul>\n<li>Numeração: 36</li>\n<li>Conservação: 8,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 36</li>\n<li><strong>Conservação:</strong> 8,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156865,
+  "usado": true
  },
  {
   "arquivo": "019-nike-court-royale-slip-on-n36.jpg",
@@ -318,10 +369,13 @@
    "nike",
    "tam-36",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Court Royale Slip On</strong></p>\n<ul>\n<li>Numeração: 36</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 36</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156931,
+  "usado": true
  },
  {
   "arquivo": "020-nike-dunk-high-6-0-mint-n36.jpg",
@@ -336,10 +390,13 @@
    "nike",
    "tam-36",
    "seminovo",
-   "conservacao-7-5"
+   "conservacao-7-5",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk High 6.0 Mint</strong></p>\n<ul>\n<li>Numeração: 36</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 36</li>\n<li><strong>Conservação:</strong> 7,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157156982,
+  "usado": true
  },
  {
   "arquivo": "021-vans-era-graph-paper-n36-5.jpg",
@@ -354,10 +411,13 @@
    "vans",
    "tam-36-5",
    "seminovo",
-   "conservacao-7-0"
+   "conservacao-7-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Vans Era Graph Paper</strong></p>\n<ul>\n<li>Numeração: 36,5</li>\n<li>Conservação: 7,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 36,5</li>\n<li><strong>Conservação:</strong> 7,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157046,
+  "usado": true
  },
  {
   "arquivo": "022-puma-suede-bk-n37.jpg",
@@ -372,10 +432,13 @@
    "puma",
    "tam-37",
    "seminovo",
-   "conservacao-8-5"
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Puma Suede BK</strong></p>\n<ul>\n<li>Numeração: 37</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 37</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157163,
+  "usado": true
  },
  {
   "arquivo": "023-nike-dunk-high-xadrez-n37.jpg",
@@ -390,10 +453,13 @@
    "nike",
    "tam-37",
    "seminovo",
-   "conservacao-8-0"
+   "conservacao-8-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk High Xadrez</strong></p>\n<ul>\n<li>Numeração: 37</li>\n<li>Conservação: 8,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 37</li>\n<li><strong>Conservação:</strong> 8,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157218,
+  "usado": true
  },
  {
   "arquivo": "024-nike-sb-dunk-low-pro-wolf-grey-n38-5.jpg",
@@ -408,10 +474,13 @@
    "nike",
    "tam-38-5",
    "seminovo",
-   "conservacao-8-5"
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike SB Dunk Low Pro Wolf Grey</strong></p>\n<ul>\n<li>Numeração: 38,5</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 38,5</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157279,
+  "usado": true
  },
  {
   "arquivo": "025-nike-dunk-low-x-union-la-passport-n38.jpg",
@@ -426,10 +495,13 @@
    "nike",
    "tam-38",
    "seminovo",
-   "conservacao-8-5"
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk Low x Union LA Passport</strong></p>\n<ul>\n<li>Numeração: 38</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 38</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157335,
+  "usado": true
  },
  {
   "arquivo": "026-nike-dunk-low-se-heirloom-gold-n39-5.jpg",
@@ -444,10 +516,13 @@
    "nike",
    "tam-39-5",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk Low SE Heirloom Gold</strong></p>\n<ul>\n<li>Numeração: 39,5</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 39,5</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157479,
+  "usado": true
  },
  {
   "arquivo": "027-nike-court-vision-low-first-use-n40.jpg",
@@ -462,10 +537,13 @@
    "nike",
    "tam-40",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Court Vision Low First Use</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 40</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157526,
+  "usado": true
  },
  {
   "arquivo": "028-nike-dunk-low-se-if-lost-return-to-n41.jpg",
@@ -480,10 +558,13 @@
    "nike",
    "tam-41",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk Low SE If Lost Return To</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 41</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157596,
+  "usado": true
  },
  {
   "arquivo": "029-nike-lebron-soldier-xiii-lakers-n41.jpg",
@@ -498,10 +579,13 @@
    "nike",
    "tam-41",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike LeBron Soldier XIII Lakers</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 41</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157659,
+  "usado": true
  },
  {
   "arquivo": "030-nike-sb-dunk-low-iso-n43.jpg",
@@ -516,10 +600,13 @@
    "nike",
    "tam-43",
    "seminovo",
-   "conservacao-10"
+   "conservacao-10",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Nike SB Dunk Low ISO</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 10/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 10/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157740,
+  "usado": true
  },
  {
   "arquivo": "031-nike-sb-blazer-grant-taylor-n43.jpg",
@@ -534,10 +621,13 @@
    "nike",
    "tam-43",
    "seminovo",
-   "conservacao-9-0"
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike SB Blazer Grant Taylor</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157793,
+  "usado": true
  },
  {
   "arquivo": "032-adidas-skateboarding-matchcourt-mid-n34.jpg",
@@ -552,10 +642,13 @@
    "adidas",
    "tam-34",
    "seminovo",
-   "conservacao-9-5"
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Adidas Skateboarding Matchcourt Mid</strong></p>\n<ul>\n<li>Numeração: 34</li>\n<li>Conservação: 9,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Apenas marcas e desgastes de uso.</p>\n<ul>\n<li><strong>Numeração:</strong> 34</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 157157838,
+  "usado": true
  },
  {
   "arquivo": "pre-01-nike-air-jordan-1-acclimate-royal-toe-n40.jpg",
@@ -565,13 +658,18 @@
   "productType": "Tênis",
   "price": "999.00",
   "size": "40",
-  "conservacao": "",
+  "conservacao": "9,5",
   "tags": [
    "nike",
-   "tam-40"
+   "tam-40",
+   "seminovo",
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Nike Air Jordan 1 Acclimate Royal Toe</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em ótimo estado de conservação, modelo raro!</p>\n<ul>\n<li><strong>Numeração:</strong> 40</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150601830,
+  "usado": true
  },
  {
   "arquivo": "pre-02-nike-sb-dunk-high-pro-dream-team-2017-n40.jpg",
@@ -581,13 +679,18 @@
   "productType": "Tênis",
   "price": "799.00",
   "size": "40",
-  "conservacao": "",
+  "conservacao": "9,0",
   "tags": [
    "nike",
-   "tam-40"
+   "tam-40",
+   "seminovo",
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike SB Dunk High Pro Dream Team 2017</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em ótimo estado de conservação, modelo raro de 2017.</p>\n<ul>\n<li><strong>Numeração:</strong> 40</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150601736,
+  "usado": true
  },
  {
   "arquivo": "pre-03-nike-sb-dunk-high-pro-dream-team-2017-n38.jpg",
@@ -597,13 +700,18 @@
   "productType": "Tênis",
   "price": "799.00",
   "size": "38",
-  "conservacao": "",
+  "conservacao": "8,5",
   "tags": [
    "nike",
-   "tam-38"
+   "tam-38",
+   "seminovo",
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike SB Dunk High Pro Dream Team 2017</strong></p>\n<ul>\n<li>Numeração: 38</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação, modelo raro de 2017.</p>\n<ul>\n<li><strong>Numeração:</strong> 38</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151327406,
+  "usado": true
  },
  {
   "arquivo": "pre-04-nike-dunk-low-reverse-brazil-n44.jpg",
@@ -616,10 +724,14 @@
   "conservacao": "",
   "tags": [
    "nike",
-   "tam-44"
+   "tam-44",
+   "seminovo",
+   "conservacao-"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk Low Reverse Brazil</strong></p>\n<ul>\n<li>Numeração: 44</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<ul>\n<li><strong>Numeração:</strong> 44</li>\n<li><strong>Conservação:</strong> /10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151547828,
+  "usado": true
  },
  {
   "arquivo": "pre-05-nike-dunk-low-wolf-grey-pure-platinum-n43.jpg",
@@ -629,13 +741,18 @@
   "productType": "Tênis",
   "price": "799.00",
   "size": "43",
-  "conservacao": "",
+  "conservacao": "9,0",
   "tags": [
    "nike",
-   "tam-43"
+   "tam-43",
+   "seminovo",
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk Low Wolf Grey Pure Platinum</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em ótimo estado de conservação. Edição limitada.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151547760,
+  "usado": true
  },
  {
   "arquivo": "pre-06-nike-dunk-high-retro-se-jade-horizon-n43-5.jpg",
@@ -645,13 +762,18 @@
   "productType": "Tênis",
   "price": "899.00",
   "size": "43,5",
-  "conservacao": "",
+  "conservacao": "9,8",
   "tags": [
    "nike",
-   "tam-43-5"
+   "tam-43-5",
+   "seminovo",
+   "conservacao-9-8",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk High Retro SE Jade Horizon</strong></p>\n<ul>\n<li>Numeração: 43,5</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em estado de zero. Raríssimo de achar!</p>\n<ul>\n<li><strong>Numeração:</strong> 43,5</li>\n<li><strong>Conservação:</strong> 9,8/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151862018,
+  "usado": true
  },
  {
   "arquivo": "pre-07-nike-dunk-high-gs-phantom-stadium-green-n35.jpg",
@@ -661,13 +783,18 @@
   "productType": "Tênis",
   "price": "499.00",
   "size": "35",
-  "conservacao": "",
+  "conservacao": "9,5",
   "tags": [
    "nike",
-   "tam-35"
+   "tam-35",
+   "seminovo",
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Nike Dunk High GS Phantom Stadium Green</strong></p>\n<ul>\n<li>Numeração: 35</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em ótimo estado de conservação.</p>\n<ul>\n<li><strong>Numeração:</strong> 35</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151327945,
+  "usado": true
  },
  {
   "arquivo": "pre-08-adidas-nizza-high-military-green-n41.jpg",
@@ -677,13 +804,18 @@
   "productType": "Tênis",
   "price": "599.00",
   "size": "41",
-  "conservacao": "",
+  "conservacao": "9,5",
   "tags": [
    "adidas",
-   "tam-41"
+   "tam-41",
+   "seminovo",
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Adidas Nizza High Military Green</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em perfeito estado de conservação. Modelo bem raro de achar no Brasil!</p>\n<ul>\n<li><strong>Numeração:</strong> 41</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151327233,
+  "usado": true
  },
  {
   "arquivo": "pre-09-converse-weapon-pro-leather-military-n39.jpg",
@@ -693,13 +825,18 @@
   "productType": "Tênis",
   "price": "899.00",
   "size": "39",
-  "conservacao": "",
+  "conservacao": "9,0",
   "tags": [
    "converse",
-   "tam-39"
+   "tam-39",
+   "seminovo",
+   "conservacao-9-0",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Converse Weapon Pro Leather Military</strong></p>\n<ul>\n<li>Numeração: 39</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em ótimo estado de conservação, modelo raro de se encontrar até mesmo no exterior!</p>\n<ul>\n<li><strong>Numeração:</strong> 39</li>\n<li><strong>Conservação:</strong> 9,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150599804,
+  "usado": true
  },
  {
   "arquivo": "pre-10-converse-weapon-86-90-s-green-black-n39.jpg",
@@ -709,13 +846,18 @@
   "productType": "Tênis",
   "price": "899.00",
   "size": "39",
-  "conservacao": "",
+  "conservacao": "8,0",
   "tags": [
    "converse",
-   "tam-39"
+   "tam-39",
+   "seminovo",
+   "conservacao-8-0",
+   "nota-b"
   ],
-  "descriptionHtml": "<p><strong>Converse Weapon 86 90's Green Black</strong></p>\n<ul>\n<li>Numeração: 39</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis raro, na clássica cor dos celtics!</p>\n<ul>\n<li><strong>Numeração:</strong> 39</li>\n<li><strong>Conservação:</strong> 8,0/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150600994,
+  "usado": true
  },
  {
   "arquivo": "pre-11-converse-pro-leather-premium-hi-n41.jpg",
@@ -725,13 +867,18 @@
   "productType": "Tênis",
   "price": "449.00",
   "size": "41",
-  "conservacao": "",
+  "conservacao": "9,5",
   "tags": [
    "converse",
-   "tam-41"
+   "tam-41",
+   "seminovo",
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Converse Pro Leather Premium Hi</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em estado de novo! Difícil de se encontrar.</p>\n<ul>\n<li><strong>Numeração:</strong> 41</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150600043,
+  "usado": true
  },
  {
   "arquivo": "pre-12-converse-chuck-70-e260-n40.jpg",
@@ -741,13 +888,18 @@
   "productType": "Tênis",
   "price": "899.00",
   "size": "40",
-  "conservacao": "",
+  "conservacao": "9,5",
   "tags": [
    "converse",
-   "tam-40"
+   "tam-40",
+   "seminovo",
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Converse Chuck 70 E260</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em perfeito estado de conservação!</p>\n<ul>\n<li><strong>Numeração:</strong> 40</li>\n<li><strong>Conservação:</strong> 9,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150600399,
+  "usado": true
  },
  {
   "arquivo": "pre-13-vert-nova-ht-ow-n43.jpg",
@@ -762,10 +914,13 @@
    "vert",
    "tam-43",
    "seminovo",
-   "conservacao-9-8"
+   "conservacao-9-8",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Vert Nova HT OW</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 9,8/10</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em estado de zero. Usado só 2 vezes.</p>\n<ul>\n<li><strong>Numeração:</strong> 43</li>\n<li><strong>Conservação:</strong> 9,8/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151340541,
+  "usado": true
  },
  {
   "arquivo": "pre-14-puma-suede-vermelho-n40.jpg",
@@ -775,13 +930,18 @@
   "productType": "Tênis",
   "price": "249.00",
   "size": "40",
-  "conservacao": "",
+  "conservacao": "8,5",
   "tags": [
    "puma",
-   "tam-40"
+   "tam-40",
+   "seminovo",
+   "conservacao-8-5",
+   "nota-a"
   ],
-  "descriptionHtml": "<p><strong>Puma Suede Vermelho</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis em bom estado de conservação. Sem rasgados ou algo do tipo, apenas desgastes internos normais.</p>\n<ul>\n<li><strong>Numeração:</strong> 40</li>\n<li><strong>Conservação:</strong> 8,5/10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 151865115,
+  "usado": true
  },
  {
   "arquivo": "pre-15-vans-old-skool-pro-hairy-suede-n37.jpg",
@@ -791,12 +951,16 @@
   "productType": "Tênis",
   "price": "258.00",
   "size": "37",
-  "conservacao": "",
+  "conservacao": "10",
   "tags": [
    "vans",
-   "tam-37"
+   "tam-37",
+   "novo",
+   "nota-s"
   ],
-  "descriptionHtml": "<p><strong>Vans Old Skool Pro Hairy Suede</strong></p>\n<ul>\n<li>Numeração: 37</li>\n<li>Par único: só tem este</li>\n</ul>",
-  "status": "DRAFT"
+  "descriptionHtml": "<p>Tênis novo, na cor vermelha com detalhes em preto.</p>\n<p>Modelo raro de encontrar no Brasil.</p>\n<ul>\n<li><strong>Numeração:</strong> 37</li>\n<li><strong>Estado:</strong> novo</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "status": "DRAFT",
+  "enjoei_id": 150661178,
+  "usado": false
  }
 ]
