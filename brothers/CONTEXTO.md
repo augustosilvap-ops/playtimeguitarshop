@@ -22,3 +22,11 @@
 - Referência: Reels da ascenta.studio ("o futuro dos sites"): parede com prateleiras de LED; o par cresce num pedestal ao tocar.
 - Seção pronta: `brothers/tema/sections/brothers-parede-sneakers.liquid` (CSS/JS em `brothers/tema/previa_parede/`). Usa uma coleção (nota pelas tags nota-s/nota-a/nota-b/novo) ou blocos "Par" com foto recortada.
 - Loja sem produtos publicados em 08/12 (products.json vazio). Instalar em cópia NÃO publicada do tema; o conector Shopify precisa ser autorizado na loja da Brothers.
+
+## Estoque na Shopify (21/12/2026)
+- 46 pares criados na loja Brothers Supply como RASCUNHO, a partir das artes de stories + anúncios da Enjoei (@larsktandmuc).
+- Cada produto: título "Modelo · Nº", opção Tamanho, estoque 1 (não vende sem estoque), SKU BS-<id Enjoei>, 5 fotos da Enjoei (4 no AJ1 Low Sky J Orange).
+- Preço = o das artes (não o da Enjoei). Descrição com estado, numeração, conservação, kit (caixa nova, cadarço extra, anti crease) e envio.
+- Tags: marca, tam-XX, seminovo/novo, conservacao-X-X, nota-s/a/b (≥9,5 S; ≥8,5 A; resto B) — usadas pela Parede de sneakers.
+- Dados: `brothers/estoque/produtos.json`, `estoque_artes.csv`, `shopify_import_brothers.csv`.
+- Pendente: revisar e publicar; definir peso/frete; montar coleções.

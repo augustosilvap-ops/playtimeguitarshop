@@ -721,14 +721,15 @@
   "productType": "Tênis",
   "price": "699.00",
   "size": "44",
-  "conservacao": "",
+  "conservacao": "9,5",
   "tags": [
    "nike",
    "tam-44",
    "seminovo",
-   "conservacao-"
+   "conservacao-9-5",
+   "nota-s"
   ],
-  "descriptionHtml": "<ul>\n<li><strong>Numeração:</strong> 44</li>\n<li><strong>Conservação:</strong> /10</li>\n<li><strong>Par único:</strong> só tem este</li>\n</ul>\n<p>Todos os nossos tênis são higienizados e acompanham:</p>\n<ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul>\n<p>Enviamos para todo o Brasil.</p>",
+  "descriptionHtml": "<p>Tênis em ótimo estado de conservação. Edição limitada.</p><ul><li><strong>Numeração:</strong> 44</li><li><strong>Conservação:</strong> 9,5/10</li><li><strong>Par único:</strong> só tem este</li></ul><p>Todos os nossos tênis são higienizados e acompanham:</p><ul><li>Caixa nova</li><li>Cadarço extra</li><li>Anti crease</li></ul><p>Enviamos para todo o Brasil.</p>",
   "status": "DRAFT",
   "enjoei_id": 151547828,
   "usado": true
