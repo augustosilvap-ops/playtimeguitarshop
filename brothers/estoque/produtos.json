@@ -1,0 +1,802 @@
+[
+ {
+  "arquivo": "002-new-balance-373-n43.jpg",
+  "title": "New Balance 373 · Nº 43",
+  "handle": "new-balance-373-n43",
+  "vendor": "New Balance",
+  "productType": "Tênis",
+  "price": "199.00",
+  "size": "43",
+  "conservacao": "7,5",
+  "tags": [
+   "new-balance",
+   "tam-43",
+   "seminovo",
+   "conservacao-7-5"
+  ],
+  "descriptionHtml": "<p><strong>New Balance 373</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "003-vert-v10-marrom-n42.jpg",
+  "title": "Vert V10 Marrom · Nº 42",
+  "handle": "vert-v10-marrom-n42",
+  "vendor": "Vert",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "42",
+  "conservacao": "9,0",
+  "tags": [
+   "vert",
+   "tam-42",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Vert V10 Marrom</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "004-mizuno-wave-dynasty-3-n43.jpg",
+  "title": "Mizuno Wave Dynasty 3 · Nº 43",
+  "handle": "mizuno-wave-dynasty-3-n43",
+  "vendor": "Mizuno",
+  "productType": "Tênis",
+  "price": "99.00",
+  "size": "43",
+  "conservacao": "6,5",
+  "tags": [
+   "mizuno",
+   "tam-43",
+   "seminovo",
+   "conservacao-6-5"
+  ],
+  "descriptionHtml": "<p><strong>Mizuno Wave Dynasty 3</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 6,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "005-bota-timberland-n42.jpg",
+  "title": "Bota Timberland · Nº 42",
+  "handle": "bota-timberland-n42",
+  "vendor": "Timberland",
+  "productType": "Bota",
+  "price": "399.00",
+  "size": "42",
+  "conservacao": "7,5",
+  "tags": [
+   "timberland",
+   "tam-42",
+   "seminovo",
+   "conservacao-7-5"
+  ],
+  "descriptionHtml": "<p><strong>Bota Timberland</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "006-nike-air-jordan-4-aura-max-n43.jpg",
+  "title": "Nike Air Jordan 4 Aura Max · Nº 43",
+  "handle": "nike-air-jordan-4-aura-max-n43",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "599.00",
+  "size": "43",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-43",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Air Jordan 4 Aura Max</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "007-nike-mid-panda-tex-n43.jpg",
+  "title": "Nike Mid Panda Tex · Nº 43",
+  "handle": "nike-mid-panda-tex-n43",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "499.00",
+  "size": "43",
+  "conservacao": "8,5",
+  "tags": [
+   "nike",
+   "tam-43",
+   "seminovo",
+   "conservacao-8-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike Mid Panda Tex</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "008-nike-air-jordan-1-low-sky-j-orange-n37-5.jpg",
+  "title": "Nike Air Jordan 1 Low Sky J Orange · Nº 37,5",
+  "handle": "nike-air-jordan-1-low-sky-j-orange-n37-5",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "599.00",
+  "size": "37,5",
+  "conservacao": "9,5",
+  "tags": [
+   "nike",
+   "tam-37-5",
+   "seminovo",
+   "conservacao-9-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike Air Jordan 1 Low Sky J Orange</strong></p>\n<ul>\n<li>Numeração: 37,5</li>\n<li>Conservação: 9,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "009-reebok-ztar-run-n43.jpg",
+  "title": "Reebok Ztar Run · Nº 43",
+  "handle": "reebok-ztar-run-n43",
+  "vendor": "Reebok",
+  "productType": "Tênis",
+  "price": "199.00",
+  "size": "43",
+  "conservacao": "7,0",
+  "tags": [
+   "reebok",
+   "tam-43",
+   "seminovo",
+   "conservacao-7-0"
+  ],
+  "descriptionHtml": "<p><strong>Reebok Ztar Run</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 7,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "010-new-balance-608-n42.jpg",
+  "title": "New Balance 608 · Nº 42",
+  "handle": "new-balance-608-n42",
+  "vendor": "New Balance",
+  "productType": "Tênis",
+  "price": "499.00",
+  "size": "42",
+  "conservacao": "8,5",
+  "tags": [
+   "new-balance",
+   "tam-42",
+   "seminovo",
+   "conservacao-8-5"
+  ],
+  "descriptionHtml": "<p><strong>New Balance 608</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "011-reebok-nano-7-n42.jpg",
+  "title": "Reebok Nano 7 · Nº 42",
+  "handle": "reebok-nano-7-n42",
+  "vendor": "Reebok",
+  "productType": "Tênis",
+  "price": "249.00",
+  "size": "42",
+  "conservacao": "7,5",
+  "tags": [
+   "reebok",
+   "tam-42",
+   "seminovo",
+   "conservacao-7-5"
+  ],
+  "descriptionHtml": "<p><strong>Reebok Nano 7</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "012-vert-v12-branco-n42.jpg",
+  "title": "Vert V12 Branco · Nº 42",
+  "handle": "vert-v12-branco-n42",
+  "vendor": "Vert",
+  "productType": "Tênis",
+  "price": "299.00",
+  "size": "42",
+  "conservacao": "9,0",
+  "tags": [
+   "vert",
+   "tam-42",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Vert V12 Branco</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "013-nike-court-vision-n42.jpg",
+  "title": "Nike Court Vision · Nº 42",
+  "handle": "nike-court-vision-n42",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "199.00",
+  "size": "42",
+  "conservacao": "8,5",
+  "tags": [
+   "nike",
+   "tam-42",
+   "seminovo",
+   "conservacao-8-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike Court Vision</strong></p>\n<ul>\n<li>Numeração: 42</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "014-nike-react-55-triple-black-n43.jpg",
+  "title": "Nike React 55 Triple Black · Nº 43",
+  "handle": "nike-react-55-triple-black-n43",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "299.00",
+  "size": "43",
+  "conservacao": "7,5",
+  "tags": [
+   "nike",
+   "tam-43",
+   "seminovo",
+   "conservacao-7-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike React 55 Triple Black</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "015-vans-knu-skool-n34.jpg",
+  "title": "Vans Knu Skool · Nº 34",
+  "handle": "vans-knu-skool-n34",
+  "vendor": "Vans",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "34",
+  "conservacao": "10",
+  "tags": [
+   "vans",
+   "tam-34",
+   "seminovo",
+   "conservacao-10"
+  ],
+  "descriptionHtml": "<p><strong>Vans Knu Skool</strong></p>\n<ul>\n<li>Numeração: 34</li>\n<li>Conservação: 10/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "016-nike-dunk-high-6-0-liquid-lime-n34.jpg",
+  "title": "Nike Dunk High 6.0 Liquid Lime · Nº 34",
+  "handle": "nike-dunk-high-6-0-liquid-lime-n34",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "34",
+  "conservacao": "8,0",
+  "tags": [
+   "nike",
+   "tam-34",
+   "seminovo",
+   "conservacao-8-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk High 6.0 Liquid Lime</strong></p>\n<ul>\n<li>Numeração: 34</li>\n<li>Conservação: 8,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "017-nike-air-force-n35.jpg",
+  "title": "Nike Air Force · Nº 35",
+  "handle": "nike-air-force-n35",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "149.00",
+  "size": "35",
+  "conservacao": "7,0",
+  "tags": [
+   "nike",
+   "tam-35",
+   "seminovo",
+   "conservacao-7-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Air Force</strong></p>\n<ul>\n<li>Numeração: 35</li>\n<li>Conservação: 7,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "018-new-balance-300-n36.jpg",
+  "title": "New Balance 300 · Nº 36",
+  "handle": "new-balance-300-n36",
+  "vendor": "New Balance",
+  "productType": "Tênis",
+  "price": "199.00",
+  "size": "36",
+  "conservacao": "8,0",
+  "tags": [
+   "new-balance",
+   "tam-36",
+   "seminovo",
+   "conservacao-8-0"
+  ],
+  "descriptionHtml": "<p><strong>New Balance 300</strong></p>\n<ul>\n<li>Numeração: 36</li>\n<li>Conservação: 8,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "019-nike-court-royale-slip-on-n36.jpg",
+  "title": "Nike Court Royale Slip On · Nº 36",
+  "handle": "nike-court-royale-slip-on-n36",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "219.00",
+  "size": "36",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-36",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Court Royale Slip On</strong></p>\n<ul>\n<li>Numeração: 36</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "020-nike-dunk-high-6-0-mint-n36.jpg",
+  "title": "Nike Dunk High 6.0 Mint · Nº 36",
+  "handle": "nike-dunk-high-6-0-mint-n36",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "36",
+  "conservacao": "7,5",
+  "tags": [
+   "nike",
+   "tam-36",
+   "seminovo",
+   "conservacao-7-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk High 6.0 Mint</strong></p>\n<ul>\n<li>Numeração: 36</li>\n<li>Conservação: 7,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "021-vans-era-graph-paper-n36-5.jpg",
+  "title": "Vans Era Graph Paper · Nº 36,5",
+  "handle": "vans-era-graph-paper-n36-5",
+  "vendor": "Vans",
+  "productType": "Tênis",
+  "price": "199.00",
+  "size": "36,5",
+  "conservacao": "7,0",
+  "tags": [
+   "vans",
+   "tam-36-5",
+   "seminovo",
+   "conservacao-7-0"
+  ],
+  "descriptionHtml": "<p><strong>Vans Era Graph Paper</strong></p>\n<ul>\n<li>Numeração: 36,5</li>\n<li>Conservação: 7,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "022-puma-suede-bk-n37.jpg",
+  "title": "Puma Suede BK · Nº 37",
+  "handle": "puma-suede-bk-n37",
+  "vendor": "Puma",
+  "productType": "Tênis",
+  "price": "229.00",
+  "size": "37",
+  "conservacao": "8,5",
+  "tags": [
+   "puma",
+   "tam-37",
+   "seminovo",
+   "conservacao-8-5"
+  ],
+  "descriptionHtml": "<p><strong>Puma Suede BK</strong></p>\n<ul>\n<li>Numeração: 37</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "023-nike-dunk-high-xadrez-n37.jpg",
+  "title": "Nike Dunk High Xadrez · Nº 37",
+  "handle": "nike-dunk-high-xadrez-n37",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "37",
+  "conservacao": "8,0",
+  "tags": [
+   "nike",
+   "tam-37",
+   "seminovo",
+   "conservacao-8-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk High Xadrez</strong></p>\n<ul>\n<li>Numeração: 37</li>\n<li>Conservação: 8,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "024-nike-sb-dunk-low-pro-wolf-grey-n38-5.jpg",
+  "title": "Nike SB Dunk Low Pro Wolf Grey · Nº 38,5",
+  "handle": "nike-sb-dunk-low-pro-wolf-grey-n38-5",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "499.00",
+  "size": "38,5",
+  "conservacao": "8,5",
+  "tags": [
+   "nike",
+   "tam-38-5",
+   "seminovo",
+   "conservacao-8-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike SB Dunk Low Pro Wolf Grey</strong></p>\n<ul>\n<li>Numeração: 38,5</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "025-nike-dunk-low-x-union-la-passport-n38.jpg",
+  "title": "Nike Dunk Low x Union LA Passport · Nº 38",
+  "handle": "nike-dunk-low-x-union-la-passport-n38",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "699.00",
+  "size": "38",
+  "conservacao": "8,5",
+  "tags": [
+   "nike",
+   "tam-38",
+   "seminovo",
+   "conservacao-8-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk Low x Union LA Passport</strong></p>\n<ul>\n<li>Numeração: 38</li>\n<li>Conservação: 8,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "026-nike-dunk-low-se-heirloom-gold-n39-5.jpg",
+  "title": "Nike Dunk Low SE Heirloom Gold · Nº 39,5",
+  "handle": "nike-dunk-low-se-heirloom-gold-n39-5",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "1399.00",
+  "size": "39,5",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-39-5",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk Low SE Heirloom Gold</strong></p>\n<ul>\n<li>Numeração: 39,5</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "027-nike-court-vision-low-first-use-n40.jpg",
+  "title": "Nike Court Vision Low First Use · Nº 40",
+  "handle": "nike-court-vision-low-first-use-n40",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "40",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-40",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Court Vision Low First Use</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "028-nike-dunk-low-se-if-lost-return-to-n41.jpg",
+  "title": "Nike Dunk Low SE If Lost Return To · Nº 41",
+  "handle": "nike-dunk-low-se-if-lost-return-to-n41",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "799.00",
+  "size": "41",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-41",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk Low SE If Lost Return To</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "029-nike-lebron-soldier-xiii-lakers-n41.jpg",
+  "title": "Nike LeBron Soldier XIII Lakers · Nº 41",
+  "handle": "nike-lebron-soldier-xiii-lakers-n41",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "899.00",
+  "size": "41",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-41",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike LeBron Soldier XIII Lakers</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "030-nike-sb-dunk-low-iso-n43.jpg",
+  "title": "Nike SB Dunk Low ISO · Nº 43",
+  "handle": "nike-sb-dunk-low-iso-n43",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "699.00",
+  "size": "43",
+  "conservacao": "10",
+  "tags": [
+   "nike",
+   "tam-43",
+   "seminovo",
+   "conservacao-10"
+  ],
+  "descriptionHtml": "<p><strong>Nike SB Dunk Low ISO</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 10/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "031-nike-sb-blazer-grant-taylor-n43.jpg",
+  "title": "Nike SB Blazer Grant Taylor · Nº 43",
+  "handle": "nike-sb-blazer-grant-taylor-n43",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "349.00",
+  "size": "43",
+  "conservacao": "9,0",
+  "tags": [
+   "nike",
+   "tam-43",
+   "seminovo",
+   "conservacao-9-0"
+  ],
+  "descriptionHtml": "<p><strong>Nike SB Blazer Grant Taylor</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 9,0/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "032-adidas-skateboarding-matchcourt-mid-n34.jpg",
+  "title": "Adidas Skateboarding Matchcourt Mid · Nº 34",
+  "handle": "adidas-skateboarding-matchcourt-mid-n34",
+  "vendor": "Adidas",
+  "productType": "Tênis",
+  "price": "399.00",
+  "size": "34",
+  "conservacao": "9,5",
+  "tags": [
+   "adidas",
+   "tam-34",
+   "seminovo",
+   "conservacao-9-5"
+  ],
+  "descriptionHtml": "<p><strong>Adidas Skateboarding Matchcourt Mid</strong></p>\n<ul>\n<li>Numeração: 34</li>\n<li>Conservação: 9,5/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-01-nike-air-jordan-1-acclimate-royal-toe-n40.jpg",
+  "title": "Nike Air Jordan 1 Acclimate Royal Toe · Nº 40",
+  "handle": "nike-air-jordan-1-acclimate-royal-toe-n40",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "999.00",
+  "size": "40",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-40"
+  ],
+  "descriptionHtml": "<p><strong>Nike Air Jordan 1 Acclimate Royal Toe</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-02-nike-sb-dunk-high-pro-dream-team-2017-n40.jpg",
+  "title": "Nike SB Dunk High Pro Dream Team 2017 · Nº 40",
+  "handle": "nike-sb-dunk-high-pro-dream-team-2017-n40",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "799.00",
+  "size": "40",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-40"
+  ],
+  "descriptionHtml": "<p><strong>Nike SB Dunk High Pro Dream Team 2017</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-03-nike-sb-dunk-high-pro-dream-team-2017-n38.jpg",
+  "title": "Nike SB Dunk High Pro Dream Team 2017 · Nº 38",
+  "handle": "nike-sb-dunk-high-pro-dream-team-2017-n38",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "799.00",
+  "size": "38",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-38"
+  ],
+  "descriptionHtml": "<p><strong>Nike SB Dunk High Pro Dream Team 2017</strong></p>\n<ul>\n<li>Numeração: 38</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-04-nike-dunk-low-reverse-brazil-n44.jpg",
+  "title": "Nike Dunk Low Reverse Brazil · Nº 44",
+  "handle": "nike-dunk-low-reverse-brazil-n44",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "699.00",
+  "size": "44",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-44"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk Low Reverse Brazil</strong></p>\n<ul>\n<li>Numeração: 44</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-05-nike-dunk-low-wolf-grey-pure-platinum-n43.jpg",
+  "title": "Nike Dunk Low Wolf Grey Pure Platinum · Nº 43",
+  "handle": "nike-dunk-low-wolf-grey-pure-platinum-n43",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "799.00",
+  "size": "43",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-43"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk Low Wolf Grey Pure Platinum</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-06-nike-dunk-high-retro-se-jade-horizon-n43-5.jpg",
+  "title": "Nike Dunk High Retro SE Jade Horizon · Nº 43,5",
+  "handle": "nike-dunk-high-retro-se-jade-horizon-n43-5",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "899.00",
+  "size": "43,5",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-43-5"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk High Retro SE Jade Horizon</strong></p>\n<ul>\n<li>Numeração: 43,5</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-07-nike-dunk-high-gs-phantom-stadium-green-n35.jpg",
+  "title": "Nike Dunk High GS Phantom Stadium Green · Nº 35",
+  "handle": "nike-dunk-high-gs-phantom-stadium-green-n35",
+  "vendor": "Nike",
+  "productType": "Tênis",
+  "price": "499.00",
+  "size": "35",
+  "conservacao": "",
+  "tags": [
+   "nike",
+   "tam-35"
+  ],
+  "descriptionHtml": "<p><strong>Nike Dunk High GS Phantom Stadium Green</strong></p>\n<ul>\n<li>Numeração: 35</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-08-adidas-nizza-high-military-green-n41.jpg",
+  "title": "Adidas Nizza High Military Green · Nº 41",
+  "handle": "adidas-nizza-high-military-green-n41",
+  "vendor": "Adidas",
+  "productType": "Tênis",
+  "price": "599.00",
+  "size": "41",
+  "conservacao": "",
+  "tags": [
+   "adidas",
+   "tam-41"
+  ],
+  "descriptionHtml": "<p><strong>Adidas Nizza High Military Green</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-09-converse-weapon-pro-leather-military-n39.jpg",
+  "title": "Converse Weapon Pro Leather Military · Nº 39",
+  "handle": "converse-weapon-pro-leather-military-n39",
+  "vendor": "Converse",
+  "productType": "Tênis",
+  "price": "899.00",
+  "size": "39",
+  "conservacao": "",
+  "tags": [
+   "converse",
+   "tam-39"
+  ],
+  "descriptionHtml": "<p><strong>Converse Weapon Pro Leather Military</strong></p>\n<ul>\n<li>Numeração: 39</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-10-converse-weapon-86-90-s-green-black-n39.jpg",
+  "title": "Converse Weapon 86 90's Green Black · Nº 39",
+  "handle": "converse-weapon-86-90-s-green-black-n39",
+  "vendor": "Converse",
+  "productType": "Tênis",
+  "price": "899.00",
+  "size": "39",
+  "conservacao": "",
+  "tags": [
+   "converse",
+   "tam-39"
+  ],
+  "descriptionHtml": "<p><strong>Converse Weapon 86 90's Green Black</strong></p>\n<ul>\n<li>Numeração: 39</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-11-converse-pro-leather-premium-hi-n41.jpg",
+  "title": "Converse Pro Leather Premium Hi · Nº 41",
+  "handle": "converse-pro-leather-premium-hi-n41",
+  "vendor": "Converse",
+  "productType": "Tênis",
+  "price": "449.00",
+  "size": "41",
+  "conservacao": "",
+  "tags": [
+   "converse",
+   "tam-41"
+  ],
+  "descriptionHtml": "<p><strong>Converse Pro Leather Premium Hi</strong></p>\n<ul>\n<li>Numeração: 41</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-12-converse-chuck-70-e260-n40.jpg",
+  "title": "Converse Chuck 70 E260 · Nº 40",
+  "handle": "converse-chuck-70-e260-n40",
+  "vendor": "Converse",
+  "productType": "Tênis",
+  "price": "899.00",
+  "size": "40",
+  "conservacao": "",
+  "tags": [
+   "converse",
+   "tam-40"
+  ],
+  "descriptionHtml": "<p><strong>Converse Chuck 70 E260</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-13-vert-nova-ht-ow-n43.jpg",
+  "title": "Vert Nova HT OW · Nº 43",
+  "handle": "vert-nova-ht-ow-n43",
+  "vendor": "Vert",
+  "productType": "Tênis",
+  "price": "349.00",
+  "size": "43",
+  "conservacao": "9,8",
+  "tags": [
+   "vert",
+   "tam-43",
+   "seminovo",
+   "conservacao-9-8"
+  ],
+  "descriptionHtml": "<p><strong>Vert Nova HT OW</strong></p>\n<ul>\n<li>Numeração: 43</li>\n<li>Conservação: 9,8/10</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-14-puma-suede-vermelho-n40.jpg",
+  "title": "Puma Suede Vermelho · Nº 40",
+  "handle": "puma-suede-vermelho-n40",
+  "vendor": "Puma",
+  "productType": "Tênis",
+  "price": "249.00",
+  "size": "40",
+  "conservacao": "",
+  "tags": [
+   "puma",
+   "tam-40"
+  ],
+  "descriptionHtml": "<p><strong>Puma Suede Vermelho</strong></p>\n<ul>\n<li>Numeração: 40</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ },
+ {
+  "arquivo": "pre-15-vans-old-skool-pro-hairy-suede-n37.jpg",
+  "title": "Vans Old Skool Pro Hairy Suede · Nº 37",
+  "handle": "vans-old-skool-pro-hairy-suede-n37",
+  "vendor": "Vans",
+  "productType": "Tênis",
+  "price": "258.00",
+  "size": "37",
+  "conservacao": "",
+  "tags": [
+   "vans",
+   "tam-37"
+  ],
+  "descriptionHtml": "<p><strong>Vans Old Skool Pro Hairy Suede</strong></p>\n<ul>\n<li>Numeração: 37</li>\n<li>Par único: só tem este</li>\n</ul>",
+  "status": "DRAFT"
+ }
+]
