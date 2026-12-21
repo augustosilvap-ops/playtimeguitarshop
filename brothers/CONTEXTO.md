@@ -30,3 +30,9 @@
 - Tags: marca, tam-XX, seminovo/novo, conservacao-X-X, nota-s/a/b (≥9,5 S; ≥8,5 A; resto B) — usadas pela Parede de sneakers.
 - Dados: `brothers/estoque/produtos.json`, `estoque_artes.csv`, `shopify_import_brothers.csv`.
 - Pendente: revisar e publicar; definir peso/frete; montar coleções.
+
+### Coleções por marca e por nota (21/12/2026)
+Coleções automáticas criadas e publicadas na Loja virtual:
+- Por marca (regra: fornecedor igual a): Nike (25), Adidas (2), New Balance (3), Vans (3), Converse (4), Puma (2), Reebok (2), Vert (3). Mizuno e Timberland ficaram sem coleção (1 par cada).
+- Por nota (regra: tag): Nota S `nota-s` (13), Nota A `nota-a` (20), Nota B `nota-b` (13).
+- Ainda em aberto: o Vans novo (tag `novo`) não cai em "Novos", que usa a tag `importado`; a bota Timberland (tipo Bota) não cai em "Sneakers".
