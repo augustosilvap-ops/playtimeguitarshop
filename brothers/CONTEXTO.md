@@ -37,3 +37,9 @@ Coleções automáticas criadas e publicadas na Loja virtual:
 - Por nota (regra: tag): Nota S `nota-s` (13), Nota A `nota-a` (20), Nota B `nota-b` (13).
 - "Novos" (handle `novos-eua`) agora pega a tag `novo`: todo tênis novo, nacional ou importado. Ao cadastrar par novo, use a tag `novo`. A descrição da coleção também mudou: saiu "direto dos EUA".
 - "Sneakers" agora pega o tipo Tênis ou Bota: são 46 pares, contando a Timberland. A descrição também mudou para "Todos os tênis e botas da loja: novos e garimpos."
+
+### Produtos no ar e Parede instalada (21/12/2026)
+- Os 46 pares estão ACTIVE e publicados na Loja virtual. As coleções Sneakers, Garimpos e Novos também foram publicadas: antes não estavam, e por isso as vitrines apareciam vazias. Roupas, Bonés e Acessórios seguem sem publicar porque estão vazias.
+- A Parede foi instalada no tema NÃO publicado "Brothers Supply · parede de sneakers" (id 170570252543), que é uma cópia do tema no ar. Ela fica na home, logo depois da colagem "Good finds", com a coleção Sneakers, 20 pares, 5 por prateleira e o tipo de foto "foto".
+- No modo "foto" as caixas passaram a ser verticais (4/5) com object-fit cover, porque as fotos do Enjoei são verticais.
+- Pendente: publicar esse tema só com o OK do Augusto.

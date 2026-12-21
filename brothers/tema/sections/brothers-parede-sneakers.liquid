@@ -116,7 +116,9 @@
 .bsw-item:hover .bsw-tag,.bsw-item:focus-visible .bsw-tag{opacity:1;transform:none}
 .bsw-item:focus-visible{outline:2px solid var(--led);outline-offset:6px;border-radius:12px}
 .bsw-item.is-out .bsw-shoe{opacity:0}
-.bsw-photo .bsw-shoe{background:#f2efe9;border-radius:10px;padding:5%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+.bsw-photo .bsw-item{aspect-ratio:4/5}
+.bsw-photo .bsw-shoe{left:3%;top:0;width:94%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:8px;background:#f2efe9;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+.bsw-photo .bsw-item:hover .bsw-shoe,.bsw-photo .bsw-item:focus-visible .bsw-shoe{transform:translateY(-8px) rotate(-1.5deg)}
 
 /* visão de perto */
 .bsw-view{--led:#ffe8cf;--wall:#1b1918;position:fixed;inset:0;z-index:2147483000;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;color:var(--ink);font-family:inherit}
