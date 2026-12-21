@@ -35,4 +35,5 @@
 Coleções automáticas criadas e publicadas na Loja virtual:
 - Por marca (regra: fornecedor igual a): Nike (25), Adidas (2), New Balance (3), Vans (3), Converse (4), Puma (2), Reebok (2), Vert (3). Mizuno e Timberland ficaram sem coleção (1 par cada).
 - Por nota (regra: tag): Nota S `nota-s` (13), Nota A `nota-a` (20), Nota B `nota-b` (13).
-- Ainda em aberto: o Vans novo (tag `novo`) não cai em "Novos", que usa a tag `importado`; a bota Timberland (tipo Bota) não cai em "Sneakers".
+- "Novos" (handle `novos-eua`) agora pega a tag `novo`: todo tênis novo, nacional ou importado. Ao cadastrar par novo, use a tag `novo`. A descrição da coleção também mudou: saiu "direto dos EUA".
+- Ainda em aberto: a bota Timberland (tipo Bota) não cai em "Sneakers".
