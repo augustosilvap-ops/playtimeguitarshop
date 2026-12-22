@@ -94,3 +94,8 @@ Coleções automáticas criadas e publicadas na Loja virtual:
     - O tênis desenhado ou recortado não aparece mais quando há foto.
 - 22/12, correção: a foto da abertura usava a classe `.reveal`, que o tema já usa na animação de rolagem (theme.js). O estilo vazava para o banner e para outras seções e recortava as fotos. A classe agora se chama `.intro-rev`. Atenção ao criar classes novas: conferir antes se o nome já existe no tema.
 - 22/12: para rever a abertura, basta colocar `?abertura=1` no fim do endereço da página inicial. Isso ignora o "já viu" do navegador e a opção de reduzir animações.
+- 22/12, abertura nova (snippets/intro-door.liquid):
+  - Uma porta de aço de loja de rua, com "BROTHERS" em vermelho e "SUPPLY" em branco grafitados (fonte Permanent Marker), estrela da marca e "Good finds · Better stories".
+  - Sequência: a luz do poste pisca, o cadeado cai, a porta sobe com um tranco e a loja aparece. Dura cerca de 3 s.
+  - A caixa de tênis antiga continua no tema, como a opção "caixa" em Configurações > Experiência > Tipo de abertura.
+  - Quadros do teste: brothers/abertura_porta_quadros.jpg.
