@@ -64,3 +64,7 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - Saíram "mesma essência, novos horizontes", "curadoria dos EUA", "com história, qualidade e preço justo" e "o par que ninguém mais tem".
 - Placeholders ainda visíveis, que dependem do Augusto: frete grátis [VALOR], postagem [N] dias, [REGRAS DE TROCA], [FORMAS DE PAGAMENTO], [ANO] na história. O parcelamento foi escondido até ter o número.
 - Banners: o Augusto não gostou. Aguardando direção.
+- Banners (22/12): duas opções no tema de prévia, no lugar do topo antigo ("mundos" e "hero" ficaram desativados, não apagados).
+  - Opção 1, par em destaque: seção bs-banner-par, em templates/index.json, com o Jordan 1 Acclimate.
+  - Opção 2, vitrine com 4 achados: seção bs-banner-vitrine, em templates/index.vitrine.json; para ver, abrir a prévia com ?view=vitrine.
+  - Aguardando a escolha do Augusto.
