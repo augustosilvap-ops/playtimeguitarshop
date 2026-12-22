@@ -68,3 +68,8 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - Opção 1, par em destaque: seção bs-banner-par, em templates/index.json, com o Jordan 1 Acclimate.
   - Opção 2, vitrine com 4 achados: seção bs-banner-vitrine, em templates/index.vitrine.json; para ver, abrir a prévia com ?view=vitrine.
   - Escolhido: par em destaque (22/12). A vitrine saiu do tema; a seção bs-banner-vitrine ficou guardada.
+- 22/12, ajustes no banner e na ordem da home:
+  - O Augusto achou ruim o recorte do Jordan. As fotos de origem são pequenas (cerca de 630 px), escuras e com os dois pés sobrepostos.
+  - O banner passou a usar a foto real do par, sem recorte. O campo da imagem recortada ficou vazio, e assim a seção usa a foto principal do produto.
+  - "Achados com história" (used) agora vem logo depois do banner.
+  - Imagem da web: não foi usada. Ver os motivos na conversa (direitos e o seminovo precisa da foto real).
