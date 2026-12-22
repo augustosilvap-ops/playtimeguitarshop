@@ -93,3 +93,4 @@ Coleções automáticas criadas e publicadas na Loja virtual:
     - Configuração "Par que sai da caixa" (intro_product); vazia, usa o Puma Suede vermelho.
     - O tênis desenhado ou recortado não aparece mais quando há foto.
 - 22/12, correção: a foto da abertura usava a classe `.reveal`, que o tema já usa na animação de rolagem (theme.js). O estilo vazava para o banner e para outras seções e recortava as fotos. A classe agora se chama `.intro-rev`. Atenção ao criar classes novas: conferir antes se o nome já existe no tema.
+- 22/12: para rever a abertura, basta colocar `?abertura=1` no fim do endereço da página inicial. Isso ignora o "já viu" do navegador e a opção de reduzir animações.
