@@ -43,3 +43,11 @@ Coleções automáticas criadas e publicadas na Loja virtual:
 - A Parede foi instalada no tema NÃO publicado "Brothers Supply · parede de sneakers" (id 170570252543), que é uma cópia do tema no ar. Ela fica na home, logo depois da colagem "Good finds", com a coleção Sneakers, 20 pares, 5 por prateleira e o tipo de foto "foto".
 - No modo "foto" as caixas passaram a ser verticais (4/5) com object-fit cover, porque as fotos do Enjoei são verticais.
 - Pendente: publicar esse tema só com o OK do Augusto.
+
+### Parede com tênis recortados (22/12/2026)
+- O Augusto não gostou da Parede com fotos que têm fundo. Por isso os 20 pares foram recortados localmente com rembg (modelo isnet-general-use, sem custo).
+- Os PNGs estão em `brothers/estoque/recortes/` e nos Arquivos da Shopify com o nome `bsw-<handle>.png`.
+- A seção agora usa 20 blocos "Par", cada um com a imagem recortada, o produto (para nome, preço e link) e a nota. Se o bloco não tiver descrição, ela vem do produto.
+- Os pares ficaram maiores: caixa 1/.8, sapato ocupando 96%.
+- Tema de prévia: 170570252543. Publicar só com o OK do Augusto.
+- Ao vender um par da Parede, trocar o bloco por outro: recortar com `recortar.py` e subir o PNG.

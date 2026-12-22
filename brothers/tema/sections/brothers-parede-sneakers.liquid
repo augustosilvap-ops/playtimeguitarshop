@@ -61,6 +61,10 @@
           if price == blank and p != blank
             assign price = p.price | money
           endif
+          assign desc = block.settings.desc
+          if desc == blank and p != blank
+            assign desc = p.description | strip_html | truncate: 160
+          endif
           assign url = block.settings.link
           if url == blank and p != blank
             assign url = p.url
@@ -68,7 +72,7 @@
           assign code = forloop.index | prepend: '000' | slice: -4, 4 | prepend: 'ACHADO Nº '
         -%}
         {%- if m == 0 -%}<div class="bsw-shelf"><ul class="bsw-row">{%- endif -%}
-        <li {{ block.shopify_attributes }}><button class="bsw-item" type="button" data-img="{% if img != blank %}{{ img | image_url: width: 1400 }}{% endif %}" data-name="{{ name | escape }}" data-price="{{ price | escape }}" data-nota="{{ block.settings.nota }}" data-code="{{ code }}" data-url="{{ url }}" data-desc="{{ block.settings.desc | escape }}" aria-label="Ver de perto: {{ name | escape }}"><span class="bsw-glow"></span>{%- if img != blank -%}{{ img | image_url: width: 700 | image_tag: class: 'bsw-shoe', loading: 'lazy', alt: name, sizes: '(max-width: 520px) 60vw, (max-width: 900px) 40vw, 260px' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'bsw-shoe' }}{%- endif -%}<span class="bsw-tag"><b>{{ name | escape }}</b><span>{{ price | escape }}</span></span></button></li>
+        <li {{ block.shopify_attributes }}><button class="bsw-item" type="button" data-img="{% if img != blank %}{{ img | image_url: width: 1400 }}{% endif %}" data-name="{{ name | escape }}" data-price="{{ price | escape }}" data-nota="{{ block.settings.nota }}" data-code="{{ code }}" data-url="{{ url }}" data-desc="{{ desc | escape }}" aria-label="Ver de perto: {{ name | escape }}"><span class="bsw-glow"></span>{%- if img != blank -%}{{ img | image_url: width: 700 | image_tag: class: 'bsw-shoe', loading: 'lazy', alt: name, sizes: '(max-width: 520px) 60vw, (max-width: 900px) 40vw, 260px' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'bsw-shoe' }}{%- endif -%}<span class="bsw-tag"><b>{{ name | escape }}</b><span>{{ price | escape }}</span></span></button></li>
         {%- if m2 == 0 or forloop.last -%}</ul><div class="bsw-bar"></div></div>{%- endif -%}
       {%- endfor -%}
     {%- elsif request.design_mode -%}
@@ -103,8 +107,8 @@
 .bsw-bar::before{content:"";position:absolute;left:-6%;right:-6%;top:12px;height:90px;pointer-events:none;
   background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--led) 12%,transparent),transparent 75%);filter:blur(6px)}
 
-.bsw-item{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;aspect-ratio:1/.62;position:relative;-webkit-tap-highlight-color:transparent}
-.bsw-shoe{position:absolute;left:6%;top:8%;width:88%;height:90%;object-fit:contain;object-position:50% 100%;
+.bsw-item{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;aspect-ratio:1/.8;position:relative;-webkit-tap-highlight-color:transparent}
+.bsw-shoe{position:absolute;left:2%;top:4%;width:96%;height:96%;object-fit:contain;object-position:50% 100%;
   filter:drop-shadow(0 14px 10px rgba(0,0,0,.55)) drop-shadow(0 2px 2px rgba(0,0,0,.6));
   transform:translateY(0) rotate(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.9,.25,1.2),filter .35s}
 .bsw-glow{position:absolute;left:22%;right:22%;bottom:-2px;height:8px;border-radius:50%;background:var(--led);opacity:0;filter:blur(10px);transition:opacity .35s}
