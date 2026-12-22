@@ -51,3 +51,16 @@ Coleções automáticas criadas e publicadas na Loja virtual:
 - Os pares ficaram maiores: caixa 1/.8, sapato ocupando 96%.
 - Tema de prévia: 170570252543. Publicar só com o OK do Augusto.
 - Ao vender um par da Parede, trocar o bloco por outro: recortar com `recortar.py` e subir o PNG.
+
+### Ajustes pedidos em 22/12/2026 (tema de prévia 170570252543)
+- Parede: saiu da home a pedido do Augusto. O arquivo da seção continua no tema.
+- EUA: saiu de todo texto visível (selos, FAQ, rodapé, home, história). Os novos podem ser nacionais. Texto aprovado para a origem: "nunca usados, comprados de lojas e vendedores de confiança, aqui no Brasil e lá fora". O handle da coleção continua `novos-eua`; trocar quebraria o tema no ar.
+- Nota: o tema lia só o metacampo custom.estado. Agora usa também as tags nota-s/a/b.
+  - No card aparece o selo colorido "Seminovo · Nota X" (S vermelho, A azul, B cinza).
+  - Na página do produto aparece o quadro da nota.
+  - "Últimas unidades" virou "Par único" quando o estoque é 1.
+- "Passaporte" = Ficha do Achado na página do produto: escondida (show_ficha false). O cartão de embarque do carrinho ficou como estava.
+- Copy: o humanizer não estava instalado; a revisão foi feita à mão.
+  - Saíram "mesma essência, novos horizontes", "curadoria dos EUA", "com história, qualidade e preço justo" e "o par que ninguém mais tem".
+- Placeholders ainda visíveis, que dependem do Augusto: frete grátis [VALOR], postagem [N] dias, [REGRAS DE TROCA], [FORMAS DE PAGAMENTO], [ANO] na história. O parcelamento foi escondido até ter o número.
+- Banners: o Augusto não gostou. Aguardando direção.
