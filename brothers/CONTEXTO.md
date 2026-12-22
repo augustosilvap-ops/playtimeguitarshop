@@ -92,3 +92,4 @@ Coleções automáticas criadas e publicadas na Loja virtual:
     - Depois que a tampa abre, a foto real do par (cores originais) sobe da caixa como um card e abre na tela inteira. O logo aparece por cima; a abertura dura cerca de 4,3 s.
     - Configuração "Par que sai da caixa" (intro_product); vazia, usa o Puma Suede vermelho.
     - O tênis desenhado ou recortado não aparece mais quando há foto.
+- 22/12, correção: a foto da abertura usava a classe `.reveal`, que o tema já usa na animação de rolagem (theme.js). O estilo vazava para o banner e para outras seções e recortava as fotos. A classe agora se chama `.intro-rev`. Atenção ao criar classes novas: conferir antes se o nome já existe no tema.
