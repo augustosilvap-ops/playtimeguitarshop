@@ -73,3 +73,10 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - O banner passou a usar a foto real do par, sem recorte. O campo da imagem recortada ficou vazio, e assim a seção usa a foto principal do produto.
   - "Achados com história" (used) agora vem logo depois do banner.
   - Imagem da web: não foi usada. Ver os motivos na conversa (direitos e o seminovo precisa da foto real).
+- 22/12, banner que gira entre pares:
+  - O banner do topo alterna entre os pares disponíveis da coleção nota-s: até 6 pares, 6 s em cada um.
+  - Para quando o mouse está em cima. Tem setas, barrinhas de progresso e deslizar no celular.
+  - Os pares que giram e quantos são se escolhem no editor, na seção "Banner · par em destaque".
+- 22/12, lupa:
+  - Antes, a lupa aplicava sempre o filtro preto e branco com vermelho do kit, e por isso mudava a cor das fotos de produto.
+  - Agora o filtro só entra quando a foto embaixo já usa esse filtro (como a polaroid do "Garimpado à mão").
