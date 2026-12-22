@@ -80,3 +80,15 @@ Coleções automáticas criadas e publicadas na Loja virtual:
 - 22/12, lupa:
   - Antes, a lupa aplicava sempre o filtro preto e branco com vermelho do kit, e por isso mudava a cor das fotos de produto.
   - Agora o filtro só entra quando a foto embaixo já usa esse filtro (como a polaroid do "Garimpado à mão").
+- 22/12, frete, trocas, Vans e abertura:
+  - Frete: não haverá frete grátis; é calculado pelo CEP. Postagem em até 2 dias úteis. Pagamento: cartão de crédito e Pix.
+  - Faixa do topo: "Postagem em 2 dias úteis · Frete pelo CEP".
+  - FAQ de trocas (texto novo, para o Augusto aprovar):
+    - 7 dias de arrependimento (CDC), com valor integral devolvido e frete da devolução por nossa conta.
+    - Par único, então não há troca de número: devolve e escolhe outro par ou recebe o dinheiro.
+    - O par volta sem uso, com caixa e acessórios. O pedido é feito pela página de contato.
+  - Vans Old Skool Pro Hairy Suede: é novo. Tirei a tag nota-s; saiu da coleção Nota S e do banner.
+  - Abertura (snippets/intro-box.liquid):
+    - Depois que a tampa abre, a foto real do par (cores originais) sobe da caixa como um card e abre na tela inteira. O logo aparece por cima; a abertura dura cerca de 4,3 s.
+    - Configuração "Par que sai da caixa" (intro_product); vazia, usa o Puma Suede vermelho.
+    - O tênis desenhado ou recortado não aparece mais quando há foto.
