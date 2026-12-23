@@ -100,3 +100,4 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - A caixa de tênis antiga continua no tema, como a opção "caixa" em Configurações > Experiência > Tipo de abertura.
   - Quadros do teste: brothers/abertura_porta_quadros.jpg.
 - 23/12: abertura desligada a pedido do Augusto (enable_intro = false). O site abre direto. A porta e a caixa continuam guardadas no tema e voltam marcando a opção em Configurações > Experiência.
+- 23/12: o tema "Brothers Supply · parede de sneakers" (170570252543) foi publicado com o ok do Augusto e agora é o tema ao vivo. O anterior, "abertura com tênis real" (168442691839), ficou guardado sem publicar, para voltar se precisar.
