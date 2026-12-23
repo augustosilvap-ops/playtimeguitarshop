@@ -108,3 +108,7 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - Formato 1080x1350 (4:5). As fotos de origem têm 675 px de largura, então foram ampliadas.
   - O zip para baixar não entra no git (brothers/instagram_46_carrosseis.zip).
   - Nada foi postado. Postagem pelo Windsor só com confirmação específica do Augusto.
+- 23/12, destaques do Instagram em brothers/instagram_destaques/ (1080x1920):
+  - Capas: escudo com check (Autenticidade), lupa com S (Avaliação) e monograma BS (Os Brothers).
+  - Dois stories para cada destaque. Os textos vêm do site.
+  - Frase nova, para o Augusto aprovar: "chama no direct que a gente manda mais fotos".
