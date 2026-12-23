@@ -99,3 +99,4 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - Sequência: a luz do poste pisca, o cadeado cai, a porta sobe com um tranco e a loja aparece. Dura cerca de 3 s.
   - A caixa de tênis antiga continua no tema, como a opção "caixa" em Configurações > Experiência > Tipo de abertura.
   - Quadros do teste: brothers/abertura_porta_quadros.jpg.
+- 23/12: abertura desligada a pedido do Augusto (enable_intro = false). O site abre direto. A porta e a caixa continuam guardadas no tema e voltam marcando a opção em Configurações > Experiência.
