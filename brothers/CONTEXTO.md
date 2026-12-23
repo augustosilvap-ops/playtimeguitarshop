@@ -101,3 +101,10 @@ Coleções automáticas criadas e publicadas na Loja virtual:
   - Quadros do teste: brothers/abertura_porta_quadros.jpg.
 - 23/12: abertura desligada a pedido do Augusto (enable_intro = false). O site abre direto. A porta e a caixa continuam guardadas no tema e voltam marcando a opção em Configurações > Experiência.
 - 23/12: o tema "Brothers Supply · parede de sneakers" (170570252543) foi publicado com o ok do Augusto e agora é o tema ao vivo. O anterior, "abertura com tênis real" (168442691839), ficou guardado sem publicar, para voltar se precisar.
+- 23/12, Instagram: 46 carrosséis em brothers/instagram/, uma pasta por par.
+  - Cada pasta tem: capa com nome, número e selo da nota ou NOVO (sem preço, a pedido do Augusto), as fotos reais, um slide final "link na bio" e legenda.txt.
+  - Todas as legendas juntas estão em instagram/LEGENDAS.md.
+  - Ordem: novos, nota S, nota A e nota B, do mais caro ao mais barato.
+  - Formato 1080x1350 (4:5). As fotos de origem têm 675 px de largura, então foram ampliadas.
+  - O zip para baixar não entra no git (brothers/instagram_46_carrosseis.zip).
+  - Nada foi postado. Postagem pelo Windsor só com confirmação específica do Augusto.
