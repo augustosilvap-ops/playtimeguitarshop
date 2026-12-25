@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cz;font-weight:900;src:url('../../fontes/cinzel900.ttf')}
+@font-face{font-family:CG;font-style:italic;font-weight:300;src:url('../../fontes/cg300i.ttf')}
+@font-face{font-family:CG;font-weight:300;src:url('../../fontes/cg300n.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;--fg:#ECE6DA;--bg:#0A0A0A;--gold:#C9A86A;background:var(--bg);color:var(--fg)}
+.p.bone{--fg:#121212;--bg:#E9E2D4;--gold:#8C6A2E}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 66% 34%,rgba(236,220,180,.16),transparent 46%)}
+.bone .glow{background:radial-gradient(circle at 66% 34%,rgba(255,255,255,.7),transparent 50%)}
+.big{position:absolute;top:118px;left:0;right:0;text-align:center;font:900 318px/1 Cz;letter-spacing:-.01em;color:var(--fg);opacity:.11}
+.bone .big{opacity:.09}
+canvas{position:absolute;inset:0}
+.model{position:absolute;bottom:0;right:-95px;height:1130px}
+.frame{position:absolute;inset:40px;border:1px solid var(--fg);opacity:.22}
+.top{position:absolute;top:78px;left:86px;right:86px;display:flex;justify-content:space-between;font:500 14px/1 Inter;letter-spacing:.42em;opacity:.7}
+.col{position:absolute;left:86px;bottom:96px;width:280px}
+.star{width:34px;height:34px;color:var(--gold);margin-bottom:30px}
+h1{font:italic 300 100px/.9 CG;letter-spacing:-.01em}
+.rule{width:64px;height:1px;background:var(--gold);margin:38px 0 30px}
+.v{font:italic 300 28px/1.32 CG;opacity:.9}
+.ref{margin-top:18px;font:500 12px/1 Inter;letter-spacing:.38em;color:var(--gold)}
+.logo{margin-top:64px;height:40px;display:block}
+.tag{margin-top:16px;font:500 12px/1 Inter;letter-spacing:.46em;opacity:.7}
+</style></head><body>
+<div class="p" id="p">
+<div class="glow"></div><canvas id="c" width="1080" height="1350"></canvas>
+<div class="big">NATAL</div>
+<img class="model" id="m" src="../recortes/02_2_modelo_costas.png">
+<div class="frame"></div>
+<div class="top"><span>RUAH · NATAL</span><span>MMXXVI</span></div>
+<div class="col">
+<svg class="star" viewBox="0 0 100 100"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z" fill="currentColor"/></svg>
+<h1>Feliz<br>Natal.</h1>
+<div class="rule"></div>
+<div class="v">Que o mesmo sopro que deu vida aos ossos secos encha a sua casa.</div>
+<img class="logo" id="logo" src="../../marca/logos/logo-bone.png">
+<div class="tag">WE CARRY THE SPIRIT</div>
+</div></div>
+<script>
+const bone=location.hash=='#bone',P=document.getElementById('p');
+if(bone){P.classList.add('bone');m.src='../recortes/03_2_modelo_costas.png';logo.src='../../marca/logos/logo-preto.png'}
+// poeira de luz + grão
+const c=document.getElementById('c'),x=c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const col=bone?'40,30,10':'236,225,200';
+for(let i=0;i<240;i++){const X=r()*1080,Y=r()*900,R=r()*1.6+.3,a=r()*.5*(1-Y/1000);x.fillStyle=`rgba(${col},${a})`;x.beginPath();x.arc(X,Y,R,0,7);x.fill()}
+const g=x.getImageData(0,0,1080,1350);for(let i=0;i<g.data.length;i+=4){const n=(r()-.5)*(bone?14:18);g.data[i]+=n;g.data[i+1]+=n;g.data[i+2]+=n;g.data[i+3]=Math.max(g.data[i+3],bone?10:14)}x.putImageData(g,0,0);
+</script></body></html>
