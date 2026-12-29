@@ -8,6 +8,7 @@
 | Caos Insano BR (GTA 6) | `gta6/LEIA_PRIMEIRO.md` |
 | Nexus (central e site) | `nexus/LEIA_PRIMEIRO.md` |
 | Mercado Livre, Pequeninos do Reino, Sales360Pro, Brothers Supply | `OUTRAS_FRENTES.md` |
+| Arena Jovem (culto de jovens) | `arena-jovem/LEIA_PRIMEIRO.md` |
 | O que está em andamento | `ESTADO_ATUAL.md` |
 
 ## Regras que valem sempre
