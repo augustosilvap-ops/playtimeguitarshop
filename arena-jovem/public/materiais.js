@@ -26,7 +26,7 @@ const doZip = k => D.geral.filter(a => a.startsWith(k + '-')).map(a => `m/geral/
 const tam = l => { const t = [l].flat().reduce((a, u) => a + (ARQ[u] || 0), 0); return t ? t < 1e6 ? Math.max(1, Math.round(t / 1e3)) + ' KB' : (t / 1e6).toFixed(t < 1e7 ? 1 : 0).replace('.', ',') + ' MB' : '' };
 const tipo = u => ({ pdf: 'PDF', mp4: 'Vídeo', mp3: 'MP3', pptx: 'PowerPoint', txt: 'Texto', zip: 'ZIP' })[u.split('.').pop()];
 const nomeU = u => u.startsWith(B) ? u.split('/').pop() : nomeArq(u);
-const link = (u, t, cl = 'bt') => `<a class="${cl}" href="${u}" download="${nomeU(u)}" data-arq="${u}">${t}</a>`;
+const link = (u, t, cl = 'bt') => !NOART && NUVEM[u] ? `<a class="${cl}" href="https://drive.google.com/uc?export=download&id=${NUVEM[u]}" ${ext} data-arq="${u}">${t}</a>` : `<a class="${cl}" href="${u}" download="${nomeU(u)}" data-arq="${u}">${t}</a>`;
 function item(x) {
   const l = x.u || doZip(x.z), q = x.z ? `ZIP com ${l.length} imagens` : tipo(x.u), v = x.c && x.c !== 'reel';
   return `<div class="mat ${v ? 'vid' : ''}" data-b="${esc(chave(x.t + ' ' + x.d + ' ' + q))}">${v ? `<button class="ver" data-vv="${x.u}" aria-label="Assistir ${esc(x.t)}"><img src="m/video/${x.c}.jpg" alt="" loading="lazy" width="640" height="360"></button>` : ''}<div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><small>${q}, ${tam(l)}</small></div><div class="ac">${x.u ? link(x.u, 'Baixar') : `<button data-zip="${x.z}">Baixar</button>`}${x.z ? `<a class="bt sec" href="#kit-${x.z}">Ver</a>` : /mp4$/.test(x.u) && !v ? `<button class="sec" data-vv="${x.u}">Assistir</button>` : ''}</div></div>`;
@@ -34,15 +34,15 @@ function item(x) {
 const chave = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const docs = s => [[link(doc.estudo(s.n), 'Estudo em PDF', 'bt sec'), doc.estudo(s.n)], [link(doc.slides(s.n), 'Slides', 'bt sec'), doc.slides(s.n)], [link(doc.celula(s.n), 'Folha da célula', 'bt sec'), doc.celula(s.n)], [`<button class="sec" data-pal="${s.n}">Artes em ZIP</button>`, artesDe(s)]];
 function ligaMat(el) {
-  $$('[data-arq]', el).forEach(a => a.onclick = e => { if (NOART) { e.preventDefault(); baixar([a.dataset.arq], a.download, a) } else aviso('Baixando. Confira a pasta de downloads.') });
+  $$('[data-arq]', el).forEach(a => a.onclick = e => { if (NOART) { e.preventDefault(); baixar([a.dataset.arq], a.download, a) } else aviso(NUVEM[a.dataset.arq] ? 'O vídeo baixa pelo Google Drive.' : 'Baixando. Confira a pasta de downloads.') });
   $$('[data-zip]', el).forEach(b => b.onclick = () => baixar(doZip(b.dataset.zip), `Arena_Jovem_${b.dataset.zip}.zip`, b));
   $$('[data-pal]', el).forEach(b => b.onclick = () => baixar(artesDe(D.ser[b.dataset.pal - 1]), `Arena_Jovem_Palavra_${d2(b.dataset.pal)}_Artes.zip`, b));
   $$('[data-vv]', el).forEach(b => b.onclick = () => assistir(b.dataset.vv));
 }
 async function assistir(u) {
-  const d = document.createElement('dialog'); d.innerHTML = `<video controls autoplay playsinline ${/fundos/.test(u) ? 'loop muted' : ''}></video><div class="lin">${link(u, 'Baixar')}<button class="sec" data-f>Fechar</button></div>`; document.body.append(d); ligaMat(d);
+  const d = document.createElement('dialog'); const nv = !NOART && NUVEM[u]; d.innerHTML = `${nv ? `<iframe class="nv ${/Reel/.test(u) ? 'alto' : ''}" src="https://drive.google.com/file/d/${nv}/preview" allow="autoplay; fullscreen" allowfullscreen title="Vídeo"></iframe>` : `<video controls autoplay playsinline ${/fundos/.test(u) ? 'loop muted' : ''}></video>`}<div class="lin">${link(u, 'Baixar')}<button class="sec" data-f>Fechar</button></div>`; document.body.append(d); ligaMat(d);
   $('[data-f]', d).onclick = () => d.close(); d.onclick = e => e.target === d && d.close(); d.onclose = () => d.remove(); d.showModal();
-  const v = $('video', d); if (window.PARTES?.[u]) try { v.src = URL.createObjectURL(await pegar(u)) } catch { aviso('Não consegui abrir o vídeo.') } else v.src = u;
+  const v = $('video', d); if (!v) return; if (window.PARTES?.[u]) try { v.src = URL.createObjectURL(await pegar(u)) } catch { aviso('Não consegui abrir o vídeo.') } else v.src = u;
 }
 let filtro = 'tudo';
 function materiais(g) {

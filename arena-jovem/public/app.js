@@ -6,7 +6,7 @@ let sair = null, avT;
 
 /* ---------- dados do pregador ---------- */
 // S.ser[n] = { rot:[{k,min,txt}], prep:[ids], lido:[referências], data:'AAAA-MM-DD', alvo:min, t:última mudança }
-const CH = 'arena-preparo-v1', guarda = (k, v) => { try { return v === undefined ? JSON.parse(localStorage.getItem(k)) : localStorage.setItem(k, JSON.stringify(v)) } catch { return null } };
+const CH = SERIE.guarda, guarda = (k, v) => { try { return v === undefined ? JSON.parse(localStorage.getItem(k)) : localStorage.setItem(k, JSON.stringify(v)) } catch { return null } };
 const S = { ser: {}, fz: 22, ...guarda(CH) };
 const P = n => S.ser[n] ??= { prep: [], lido: [], data: '', alvo: 45, t: 0 };
 let nuvem = null, estado = 'Salvo neste aparelho.'; const fila = {};
@@ -58,13 +58,14 @@ async function entregar(blob, nome) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
 }
 const pegar = async u => { const r = await fetch(u); if (!r.ok) throw 0; return r.blob() };
-async function baixar(lista, nome, bt) {
-  const t = bt.textContent; bt.disabled = true;
+async function baixar(lista, nome, bt, nm = nomeArq) {
+  const t = bt.textContent; let ok = false; bt.disabled = true;
   try {
     if (lista.length === 1) { bt.textContent = 'Baixando…'; await entregar(await pegar(lista[0]), nome || nomeArq(lista[0])) }
-    else { const fs = []; for (const u of lista) { bt.textContent = `Juntando ${fs.length + 1} de ${lista.length}`; fs.push([nomeArq(u), new Uint8Array(await (await pegar(u)).arrayBuffer())]) } await entregar(zip(fs), nome) }
+    else { const fs = []; for (const u of lista) { bt.textContent = `Juntando ${fs.length + 1} de ${lista.length}`; fs.push([nm(u), new Uint8Array(await (await pegar(u)).arrayBuffer())]) } await entregar(zip(fs), nome) }
+    ok = true;
   } catch { aviso('Não consegui baixar. Confira a internet e tente de novo.') }
-  bt.disabled = false; bt.textContent = t;
+  bt.disabled = false; bt.textContent = t; return ok;
 }
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n });
 function zip(fs, tipo = 'application/zip') {                                                          // ZIP sem compressão: as imagens já são comprimidas
@@ -79,26 +80,26 @@ function zip(fs, tipo = 'application/zip') {                                    
 }
 
 /* ---------- telas ---------- */
-const NAV = [['inicio', 'Palavras'], ['materiais', 'Materiais'], ['kit', 'Artes do culto']];
+const NAV = [['inicio', 'Palavras'], ...(AGENDA.inicio ? [['agenda', 'Agenda']] : []), ['celula', 'Células'], ['materiais', 'Materiais'], ['kit', 'Artes']];
 const tit = s => `<h1>${s.lin.map(esc).join('<br>')}</h1>`;
 const biblia = r => 'https://www.google.com/search?q=' + encodeURIComponent(r + ' bíblia');
 const ext = 'target="_blank" rel="noopener"', cap = f => f[0] + f.slice(1).toLowerCase();
 
 function inicio() {
   const px = Object.keys(S.ser).map(Number).filter(n => comecou(n) && !(falta(P(n).data) < 0)).sort((a, b) => (falta(P(a).data) ?? 1e4) - (falta(P(b).data) ?? 1e4) || P(b).t - P(a).t)[0], s = D.ser[px - 1];
-  app.innerHTML = `<section class="heroi"><h1>Prepare a Palavra</h1><div>${s ? `<p style="font-size:20px"><b>${esc(s.nome)}</b><br>${quando(P(px).data) ? esc(quando(P(px).data).replace(/^./, c => c.toUpperCase())) + '. ' : ''}${feitos(px)} de ${PASSOS.length} passos do preparo.</p><div class="lin"><a class="bt" href="#p${px}-montar">Continuar o roteiro</a><a class="bt sec" href="#pregar${px}">Pregar pelo celular</a></div>` : '<p style="font-size:20px;max-width:58ch">A área de quem prega na Arena Jovem. Estudos, roteiros, slides, vídeos e artes da série Uma Geração com Propósito, abertos para baixar.</p><div class="lin"><button data-ir>Escolher a palavra</button><a class="bt sec" href="#materiais">Baixar materiais</a></div>'}</div></section>
-    <section class="faixa papel"><div class="duas ini"><div><h2>Vai pregar?</h2><ol class="pas"><li><span><b>Estude.</b> Contexto, palavras originais e textos de referência.</span></li><li><span><b>Monte o seu roteiro.</b> Ele já vem começado. Você reescreve do seu jeito e ajusta o tempo.</span></li><li><span><b>Ensaie.</b> Em voz alta, com cronômetro em cada parte.</span></li><li><span><b>Pregue.</b> Roteiro no celular, slides no telão.</span></li></ol></div><div><h2>Mais usados</h2><div class="mats um">${[MAT[0][2][0], MAT[1][2][0], MAT[1][2][2], MAT[0][2][1]].map(x => item({ ...x, c: '' })).join('')}</div><a class="bt sec" style="margin-top:16px" href="#materiais">Ver todos os materiais</a></div></div></section><div id="lista"></div>`
+  app.innerHTML = `<section class="heroi"><h1>Prepare a Palavra</h1><div>${s ? `<p style="font-size:20px"><b>${esc(s.nome)}</b><br>${quando(P(px).data) ? esc(quando(P(px).data).replace(/^./, c => c.toUpperCase())) + '. ' : ''}${feitos(px)} de ${PASSOS.length} passos do preparo.</p><div class="lin"><a class="bt" href="#p${px}-montar">Continuar o roteiro</a><a class="bt sec" href="#pregar${px}">Pregar pelo celular</a></div>` : '<p style="font-size:20px;max-width:58ch">A área de quem prega na Arena Jovem. Estudos, roteiros, slides, vídeos e artes da série ' + SERIE.nome + ', abertos para baixar.</p><div class="lin"><button data-ir>Escolher a palavra</button><a class="bt sec" href="#materiais">Baixar materiais</a></div>'}</div></section>
+    ${semana()}<section class="faixa papel"><div class="duas ini"><div><h2>Vai pregar?</h2><ol class="pas"><li><span><b>Estude.</b> Contexto, palavras originais e textos de referência.</span></li><li><span><b>Monte o seu roteiro.</b> Ele já vem começado. Você reescreve do seu jeito e ajusta o tempo.</span></li><li><span><b>Ensaie.</b> Em voz alta, com cronômetro em cada parte.</span></li><li><span><b>Pregue.</b> Roteiro no celular, slides no telão.</span></li></ol></div><div><h2>Mais usados</h2><div class="mats um">${[MAT[0][2][0], MAT[1][2][0], MAT[1][2][2], MAT[0][2][1]].map(x => item({ ...x, c: '' })).join('')}</div><a class="bt sec" style="margin-top:16px" href="#materiais">Ver todos os materiais</a></div></div></section><div id="lista"></div>`
     + D.fases.map((f, i) => { const l = D.ser.filter(s => s.fase === i); return `<section class="faixa ${i % 2 ? 'papel' : ''} fx"><div class="fase-cab"><h2>${esc(f.nome)}</h2><p>${esc(f.verdade[0].toUpperCase() + f.verdade.slice(1))}</p><p><b>A pergunta que esta fase responde:</b> ${esc(f.pergunta)}</p></div>
-      <div class="murais" style="--c:${l.length > 4 ? 6 : 4}">${l.map(s => `<a class="cartaz" ${status(s.n) ? `data-st="${status(s.n)}"` : ''} href="#p${s.n}" style="background-image:url(m/capa/${s.n}.jpg)"><span class="no an">${s.n}</span><h3>${esc(s.nome)}</h3><small>${esc(s.ref)}</small></a>`).join('')}</div></section>` }).join('');
-  ligaMat(app); const b = $('[data-ir]'); if (b) b.onclick = () => $('#lista').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      <div class="murais" style="--c:${l.length > 4 ? 6 : 4}">${l.map(s => `<a class="cartaz" ${status(s.n) ? `data-st="${status(s.n)}"` : ''} href="#p${s.n}" style="background-image:url(m/capa/${s.n}.jpg)"><span class="no an">${s.n}</span><h3>${esc(s.nome)}</h3><small>${esc(s.ref)}</small></a>`).join('')}</div></section>` }).join('') + outras();
+  ligaMat(app); ligaKit(app); const b = $('[data-ir]'); if (b) b.onclick = () => $('#lista').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 
 const ABAS = [['', 'Estudar'], ['ideias', 'Ideias'], ['montar', 'Montar'], ['dinamica', 'Dinâmica'], ['midia', 'Música e vídeo'], ['artes', 'Materiais']];
 function palavra(n, aba = '') {
   const s = D.ser[n - 1]; if (!ABAS.some(a => a[0] === aba)) aba = '';
-  app.innerHTML = `<section class="capa ${aba ? 'curta' : ''}" style="background-image:url(m/capa/${n}.jpg)"><small>${esc(cap(D.fases[s.fase].nome))}, palavra ${n} de 18</small>${aba ? `<h1>${s.lin.map(esc).join(' ')}</h1>` : `${tit(s)}<p>${esc(s.tema)}</p><div><a class="ref" href="${biblia(s.ref)}" ${ext}>Ler ${esc(s.ref)}</a></div>`}</section>
+  app.innerHTML = `<section class="capa ${aba ? 'curta' : ''}" style="background-image:url(m/capa/${n}.jpg)"><small>${esc(cap(D.fases[s.fase].nome))}, palavra ${n} de ${D.ser.length}</small>${aba ? `<h1>${s.lin.map(esc).join(' ')}</h1>` : `${tit(s)}<p>${esc(s.tema)}</p><div><a class="ref" href="${biblia(s.ref)}" ${ext}>Ler ${esc(s.ref)}</a></div>`}</section>
   <nav class="abas" aria-label="Partes do preparo">${ABAS.map(a => `<a href="#p${n}${a[0] ? '-' + a[0] : ''}" ${a[0] === aba ? 'aria-current="page"' : ''}>${a[1]}</a>`).join('')}</nav><section class="faixa" id="corpo"></section>
-  <section class="faixa papel" style="padding-block:26px"><div class="lin" style="justify-content:space-between">${n > 1 ? `<a class="bt sec" href="#p${n - 1}">Palavra ${n - 1}</a>` : '<span></span>'}${n < 18 ? `<a class="bt sec" href="#p${n + 1}">Palavra ${n + 1}</a>` : ''}</div></section>`;
+  <section class="faixa papel" style="padding-block:26px"><div class="lin" style="justify-content:space-between">${n > 1 ? `<a class="bt sec" href="#p${n - 1}">Palavra ${n - 1}</a>` : '<span></span>'}${n < D.ser.length ? `<a class="bt sec" href="#p${n + 1}">Palavra ${n + 1}</a>` : ''}</div></section>`;
   const v = $('.abas [aria-current]'); if (v) v.parentNode.scrollLeft = v.offsetLeft - innerWidth / 2 + v.offsetWidth / 2;
   ({ '': abaEstudar, ideias: abaIdeias, dinamica: abaDin, midia: abaMidia, artes: abaArtes, montar: abaMontar })[aba]($('#corpo'), s);
 }
@@ -151,14 +152,14 @@ function abaMidia(el, s) {
   el.innerHTML = `<h2>Louvor desta palavra</h2><p style="margin:12px auto 18px">Músicas de artistas abrem no canal oficial. Para tocar sem internet, use o modo offline do seu aplicativo de música.</p><div class="midia">${s.mus.map(m => linkYT(m)).join('')}</div><h2 style="margin-top:46px;margin-bottom:18px">Vídeo de apoio</h2><div class="midia">${s.vid.map(m => linkYT(m, 1)).join('')}</div><h2 style="margin-top:46px">Trilhas da série</h2><p style="margin:12px auto 18px">Feitas para a Arena Jovem, livres para baixar e usar no culto.</p>${trilhas()}`; ligaDl(el);
 }
 function ligaDl(el) { $$('[data-dl]', el).forEach(b => b.onclick = () => baixar([b.dataset.dl], '', b)); $$('[data-ver]', el).forEach(b => b.onclick = () => ampliar(b.dataset.ver)) }
-function ampliar(u) { const d = document.createElement('dialog'); d.innerHTML = `<img data-arte="${u}" alt=""><div class="lin"><button data-dl="${u}">Baixar</button><button class="sec" data-f>Fechar</button></div>`; document.body.append(d); ligaDl(d); $('[data-f]', d).onclick = () => d.close(); d.onclick = e => e.target === d && d.close(); d.onclose = () => d.remove(); d.showModal() }
+function ampliar(u) { const d = document.createElement('dialog'); d.innerHTML = `<img data-arte="${u}" alt=""><div class="lin"><button data-dl="${u}">Baixar</button>${NOART ? '' : `<button class="sec" data-mandar="${u}">Mandar no WhatsApp</button>`}<button class="sec" data-f>Fechar</button></div>`; document.body.append(d); ligaDl(d); ligaKit(d); $('[data-f]', d).onclick = () => d.close(); d.onclick = e => e.target === d && d.close(); d.onclose = () => d.remove(); d.showModal() }
 const ACENTO = { oracao: 'oração', ate: 'até', sabado: 'sábado', nao: 'não', versiculo: 'versículo', geracao: 'geração', proposito: 'propósito', serie: 'série', e: 'é' };
 const rot = a => { const t = a.replace(/^(telao|post|story|momento|serie|fase|fim)-/, '').replace(/^(convite|serie|interacao|carrossel)-\d+-/, '').replace(/^\d+-/, '').replace(/-/g, ' ').replace(/\w+/g, w => ACENTO[w] || w).replace('bem vindo ao', 'bem-vindo ao'); return { titulo: 'Título', leitura: 'Leitura', desafio: 'Desafio', 'frase final': 'Frase final', convite: 'Convite', frase: 'Frase' }[t] || t[0].toUpperCase() + t.slice(1) };
 const grade = (dir, l, alta) => `<div class="artes ${alta ? 'alta' : ''}">${l.map(a => `<div class="arte"><button class="ver" data-ver="m/${dir}/${a}.jpg" aria-label="Ampliar ${esc(rot(a))}"><img data-arte="m/${dir}/${a}.jpg" alt="${esc(rot(a))}" style="aspect-ratio:${a.startsWith('post') ? '4/5' : a.startsWith('story') ? '9/16' : '16/9'}"></button><button class="sec" data-dl="m/${dir}/${a}.jpg">Baixar ${esc(rot(a).toLowerCase())}</button></div>`).join('')}</div>`;
 function abaArtes(el, s) {
   const t = s.art.filter(a => a.startsWith('telao')).sort((a, b) => ORD(a) - ORD(b)), o = s.art.filter(a => !a.startsWith('telao'));
   const dc = docs(s), Q = [['Estudo completo', 'Texto, contexto, dinâmica e ideias para pregar. 5 páginas em PDF'], ['Slides da palavra', 'PowerPoint com as artes na ordem e o texto nas anotações'], ['Folha da célula', 'Uma página para imprimir'], ['Artes', `ZIP com ${s.art.length} imagens para telão, feed e stories`]];
-  el.innerHTML = `<h2 style="margin-bottom:18px">Baixar desta palavra</h2><div class="mats" style="margin-bottom:50px">${Q.map(([a, b], i) => `<div class="mat"><div><h3>${a}</h3><p>${b}.</p><small>${tam(dc[i][1])}</small></div><div class="ac">${i < 3 ? link(dc[i][1], 'Baixar') : `<button data-pal="${s.n}">Baixar</button>`}</div></div>`).join('')}<div class="mat"><div><h3>Seu roteiro</h3><p>Em Word, com o que você já escreveu.</p></div><div class="ac"><button id="wd2">Baixar</button></div></div></div><h2 style="margin-bottom:22px">Telão</h2>${grade('p' + s.n, t)}<h2 style="margin:46px auto 22px">Feed e stories</h2>${grade('p' + s.n, o, 1)}`; ligaDl(el); ligaMat(el); $('#wd2').onclick = e => word(s, e.target);
+  el.innerHTML = `${kitCaixa(s)}<h2 style="margin-bottom:18px">Baixar separado</h2><div class="mats" style="margin-bottom:50px">${Q.map(([a, b], i) => `<div class="mat"><div><h3>${a}</h3><p>${b}.</p><small>${tam(dc[i][1])}</small></div><div class="ac">${i < 3 ? link(dc[i][1], 'Baixar') + zapBt(zapDoc(s, a, dc[i][1])) : `<button data-pal="${s.n}">Baixar</button>`}</div></div>`).join('')}<div class="mat"><div><h3>Seu roteiro</h3><p>Em Word, com o que você já escreveu.</p></div><div class="ac"><button id="wd2">Baixar</button></div></div></div><h2 style="margin-bottom:22px">Telão</h2>${grade('p' + s.n, t)}<h2 style="margin:46px auto 22px">Feed e stories</h2>${grade('p' + s.n, o, 1)}`; ligaDl(el); ligaMat(el); ligaKit(el); $('#wd2').onclick = e => word(s, e.target);
 }
 const ORD = a => /titulo/.test(a) ? 0 : /leitura/.test(a) ? 1 : /ponto/.test(a) ? 1 + +a.slice(-1) : /desafio/.test(a) ? 8 : 9;
 function kit(k0) {
@@ -174,6 +175,7 @@ function rota() {
   const h = location.hash.slice(1) || 'inicio'; let m, atual = 'inicio';
   if ((m = h.match(/^p(\d+)(?:-(\w+))?$/)) && D.ser[m[1] - 1]) palavra(+m[1], m[2]);
   else if ((m = h.match(/^(apresentar|pregar|ensaiar)(\d+)$/)) && D.ser[m[2] - 1]) m[1] === 'apresentar' ? apresentar(D.ser[m[2] - 1]) : pulpito(D.ser[m[2] - 1], m[1] === 'ensaiar');
+  else if (h === 'agenda' && temAgenda()) { agenda(); atual = 'agenda' } else if ((m = h.match(/^celula(\d+)?$/)) && (!m[1] || D.ser[m[1] - 1])) { m[1] ? celula(+m[1]) : celulas(); atual = 'celula' }
   else if (m = h.match(/^kit(?:-(\w+))?$/)) { kit(m[1]); atual = 'kit' } else if (m = h.match(/^materiais(?:-(\w+))?$/)) { materiais(m[1]); atual = 'materiais' } else inicio();
   $('#nav').innerHTML = NAV.map(([k, t]) => `<a href="#${k}" ${k === atual ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 }

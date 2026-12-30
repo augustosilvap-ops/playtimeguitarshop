@@ -18,5 +18,5 @@ open(B+'previa.js','w').write('window.PARTES = '+json.dumps(partes)+''';
   const junta = async u => new Blob(await Promise.all(Array.from({ length: PARTES[u] }, async (_, i) => { const r = await f0(u.replace('.mp4', `_parte${i + 1}.mp4`)); if (!r.ok) throw 0; return r.blob() })), { type: 'video/mp4' });
   window.fetch = async (u, o) => typeof u === 'string' && PARTES[u] ? new Response(await junta(u)) : typeof u === 'string' && re.test(u) ? new Response(await arte(u)) : f0(u, o); }
 ''')
-s=re.sub(r'<meta (property="og|name="twitter)[^>]*>\n|<link rel="manifest"[^>]*>\n','',open(B+'index.html').read()).replace('<script src="dados.js">','<script src="previa.js"></script>\n<script src="dados.js">');open(B+'index.html','w').write(s)
+s=re.sub(r'<meta (property="og|name="twitter)[^>]*>\n|<link rel="manifest"[^>]*>\n','',open(B+'index.html').read()).replace('<script src="agenda.js">','<script src="previa.js"></script>\n<script src="agenda.js">');open(B+'index.html','w').write(s)
 print(sum(os.path.getsize(os.path.join(r,f)) for r,_,F in os.walk(B) for f in F)/2**20,'MiB',max(os.path.getsize(f) for f in glob.glob(B+'m/*'))/2**20)
