@@ -1,14 +1,21 @@
 # Arena Jovem: preparo da palavra (série "Uma Geração com Propósito")
 
 Ferramenta para **quem vai pregar** as 18 palavras. Sem jogo, pontos ou ranking: o Augusto pediu para tirar (30/12/2026).
-Vive como artefato do Claude: https://claude.ai/artifact/E5d7G1GkXD6fGL2o51XwkU
+Desde 30/12/2026 é uma **área de membros aberta**: sem senha, com biblioteca de materiais para baixar (pedido do Augusto).
+Prévia privada no artefato do Claude: https://claude.ai/artifact/E5d7G1GkXD6fGL2o51XwkU
+Site público: ainda não publicado. A criação de projeto novo na Netlify voltou 403; depende de o Augusto indicar em qual projeto publicar.
 
 - `public/dados.js`: conteúdo da série (texto, pontos, contexto, palavras originais, dinâmica, músicas, vídeos, artes).
 - `public/ideias.js`: abertura, ilustração e aplicação por ponto, cuidado ao pregar, apelo e oração. Pode editar à mão.
 - `public/perguntas.js`: perguntas sobre o texto, com resposta.
 - `public/app.js`: navegação, dados do pregador, abas Estudar, Ideias, Dinâmica, Música e vídeo, Artes e o Kit do culto.
 - `public/roteiro.js`: montar o roteiro, ensaiar, pregar pelo celular, telão e Word.
-- `montar_artefato.py PASTA`: gera a versão que vai para o artefato (artes em pacotes, por causa do limite de arquivos).
+- `public/materiais.js`: página Materiais (busca e filtros), lista `MAT` do que se baixa e o "Levar para outro aparelho".
+- `public/baixar/`: livro (104 páginas), estudo em PDF, slides e folha da célula de cada palavra. `videos/` e `fundos/` ficam **fora do git** (cerca de 230 MB); depois de publicado, o próprio site guarda as cópias.
+- `montar_site.py VIDEOS SAIDA URL`: monta a pasta da hospedagem e atualiza `arquivos.js` (tamanhos).
+- `montar_artefato.py SITE_MONTADO SAIDA`: gera a versão do artefato (artes em pacotes e vídeos em partes, por causa dos limites).
+- `ferramentas/`: scripts que geraram os PDFs e slides. Usam arquivos da sessão original, servem de referência.
+- Netlify grátis: 300 créditos por mês para todos os sites da conta, 20 por GB baixado. Se acabar, todos pausam até virar o mês. Por isso os vídeos são comprimidos.
 - O roteiro é privado de cada pessoa: fica no aparelho e, com conta do Claude, na área dela (`data/users/<id>`). O artefato declara `downloads`, `db` e `user`.
 - Músicas de artistas são apenas links. Para baixar, só as trilhas feitas para a série.
 - Identidade: preto, vermelho e osso, nome Arena Jovem, movimentos Ganhar, Consolidar, Discipular e Enviar.
