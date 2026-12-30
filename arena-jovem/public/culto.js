@@ -1,12 +1,12 @@
 // Agenda, palavra da semana, kit do sábado, página do líder de célula, WhatsApp e outras séries.
 const ISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const CAL = (() => {                                                        // data de cada palavra, pulando os sábados sem série
+const CAL = (() => {                                                        // data de cada palavra, pulando os Arenões, até a última escala confirmada
   const c = {}; if (!dia(AGENDA.inicio)) return c; const d = dia(AGENDA.inicio);
-  for (const s of D.ser) { while (AGENDA.pula.includes(ISO(d))) d.setDate(d.getDate() + 7); c[s.n] = AGENDA.datas[s.n] || ISO(d); d.setDate(d.getDate() + 7) }
+  for (const s of D.ser) { while (AGENDA.especial[ISO(d)]) d.setDate(d.getDate() + 7); const x = AGENDA.datas[s.n] || ISO(d); if (x <= AGENDA.ate) c[s.n] = x; d.setDate(d.getDate() + 7) }
   return c;
 })();
-const temAgenda = () => !!CAL[1];
-const daSemana = () => D.ser.filter(s => falta(CAL[s.n]) >= 0).sort((a, b) => falta(CAL[a.n]) - falta(CAL[b.n]))[0];   // a próxima; no dia do culto ainda é a de hoje
+const temAgenda = () => !!CAL[1], quemPrega = n => AGENDA.escala[CAL[n]]?.[0] || '';
+const daSemana = () => D.ser.filter(s => CAL[s.n] && falta(CAL[s.n]) >= 0).sort((a, b) => falta(CAL[a.n]) - falta(CAL[b.n]))[0];   // a próxima; no dia do culto ainda é a de hoje
 const curta = d => dia(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
 
 /* WhatsApp: só no site público, porque os links do artefato não abrem para outras pessoas */
@@ -36,17 +36,24 @@ const kitCaixa = s => `<div class="kit"><div><h2>Kit do sábado</h2><p>Slides, e
 
 /* início: palavra da semana e outras séries */
 function semana() {
-  const s = daSemana(); if (!s) return ''; const f = falta(CAL[s.n]), q = AGENDA.quem[s.n];
-  return `<section class="faixa sem"><div class="semq"><a class="cartaz" href="#p${s.n}" aria-hidden="true" tabindex="-1" style="background-image:url(m/capa/${s.n}.jpg)"><span class="no an">${s.n}</span></a><div><h2>${f < 7 ? 'Palavra da semana' : 'Próxima palavra'}</h2><p class="big">${esc(s.nome)}</p><p>${esc(s.ref)}. ${esc(quando(CAL[s.n]).replace(/^./, c => c.toUpperCase()))}${AGENDA.hora ? ', às ' + esc(AGENDA.hora) : ''}.${q ? ` Quem prega: <b>${esc(q)}</b>.` : ''}</p><div class="lin"><a class="bt" href="#p${s.n}">Abrir a palavra</a>${kitBt(s, 'Kit do sábado', 'sec')}<a class="bt sec" href="#celula${s.n}">Célula</a></div></div></div></section>`;
+  const s = daSemana(); if (!s) return ''; const f = falta(CAL[s.n]), q = quemPrega(s.n), ar = Object.keys(AGENDA.especial).find(d => falta(d) >= 0 && falta(d) < 7);
+  return `<section class="faixa sem"><div class="semq"><a class="cartaz" href="#p${s.n}" aria-hidden="true" tabindex="-1" style="background-image:url(m/capa/${s.n}.jpg)"><span class="no an">${s.n}</span></a><div><h2>${f < 7 ? 'Palavra da semana' : 'Próxima palavra'}</h2><p class="big">${esc(s.nome)}</p><p>${esc(s.ref)}. ${esc(quando(CAL[s.n]).replace(/^./, c => c.toUpperCase()))}${AGENDA.hora ? ', às ' + esc(AGENDA.hora) : ''}.${q ? ` Quem prega: <b>${esc(q)}</b>.` : ''}</p>${ar ? `<p>Neste sábado, ${esc(curta(ar))}: <b>${esc(AGENDA.especial[ar])}</b>.</p>` : ''}<div class="lin"><a class="bt" href="#p${s.n}">Abrir a palavra</a>${kitBt(s, 'Kit do sábado', 'sec')}<a class="bt sec" href="#celula${s.n}">Célula</a><a class="bt sec" href="#agenda">Escala do dia</a></div></div></div></section>`;
 }
 const outras = () => SERIES.length < 2 ? '' : `<section class="faixa papel"><h2 style="margin-bottom:18px">Outras séries</h2><div class="mats">${SERIES.filter(s => !s.atual).map(s => `<div class="mat"><div><h3>${esc(s.nome)}</h3>${s.quando ? `<p>${esc(s.quando)}</p>` : ''}</div><div class="ac"><a class="bt sec" href="${esc(s.url)}">Abrir</a></div></div>`).join('')}</div></section>`;
 
-/* agenda */
+/* agenda: um bloco por mês, com a escala de cada sábado */
+const AREAS = ['Palavra', 'Gerência de palco', 'Funções de culto', 'Kids e estacionamento', 'Cantina', 'Projeção e transmissão'];
 function agenda() {
-  const w = daSemana(), linha = s => { const d = CAL[s.n], q = AGENDA.quem[s.n]; return `<a class="dt ${s === w ? 'ag' : ''} ${falta(d) < 0 ? 'foi' : ''}" href="#p${s.n}"><b class="an">${esc(curta(d))}</b><span><strong>${s.n}. ${esc(s.nome)}</strong><small>${esc(s.ref)}</small></span><i>${s === w ? 'Próxima' + (q ? ': ' : '') : ''}${esc(q || '')}</i></a>` };
-  const zp = `*Agenda da série ${SERIE.nome}*\n\n${D.ser.map(s => `${dia(CAL[s.n]).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}: ${s.nome}${AGENDA.quem[s.n] ? ` (${AGENDA.quem[s.n]})` : ''}`).join('\n')}\n\n${BASE}#agenda`;
-  app.innerHTML = `<section class="faixa cab-mat"><h1>Agenda</h1><p class="sub">De ${esc(curta(CAL[1]))} a ${esc(curta(CAL[D.ser.length]))}, ${D.ser.length} palavras${AGENDA.hora ? ', sempre às ' + esc(AGENDA.hora) : ''}.</p><div class="lin">${zapBt(zp, 'Mandar no WhatsApp')}</div></section>`
-    + D.fases.map((f, i) => `<section class="faixa ${i % 2 ? '' : 'papel'}"><h2 style="margin-bottom:18px">${esc(f.nome)}</h2>${D.ser.filter(s => s.fase === i).map(linha).join('')}</section>`).join('');
+  const w = daSemana(), porDia = Object.fromEntries(D.ser.filter(s => CAL[s.n]).map(s => [CAL[s.n], s])), dias = [...Object.keys(porDia), ...Object.keys(AGENDA.especial)].sort();
+  const nd = d => dia(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), meses = [...new Set(dias.map(d => d.slice(0, 7)))], resto = D.ser.filter(s => !CAL[s.n]);
+  const bloco = d => {
+    const s = porDia[d], e = AGENDA.escala[d], c = falta(d) < 0 ? 'foi' : ''; if (!s) return `<div class="dt esp ${c}"><b class="an">${nd(d)}</b><span><strong>${esc(AGENDA.especial[d])}</strong><small>Sem palavra da série</small></span></div>`;
+    return `<div class="dt ${s === w ? 'ag' : ''} ${c}"><b class="an">${nd(d)}</b><a href="#p${s.n}"><strong>${s.n}. ${esc(s.nome)}</strong><small>${esc(s.ref)}</small></a>${s === w ? '<i>Próxima</i>' : ''}${e ? `<dl>${e.map((x, i) => `<div><dt>${AREAS[i]}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>` : ''}</div>`;
+  };
+  const zp = `*Agenda da série ${SERIE.nome}*\n\n${dias.map(d => `${nd(d)}: ${porDia[d] ? porDia[d].nome + (quemPrega(porDia[d].n) ? `\nPalavra: ${quemPrega(porDia[d].n)}` : '') : AGENDA.especial[d]}`).join('\n\n')}\n\nEscala completa:\n${BASE}#agenda`;
+  app.innerHTML = `<section class="faixa cab-mat"><h1>Agenda</h1><p class="sub">A série começa em ${esc(curta(CAL[1]))}. Aqui estão a palavra e a escala de cada sábado${AGENDA.hora ? ', às ' + esc(AGENDA.hora) : ''}.</p><div class="lin">${zapBt(zp, 'Mandar no WhatsApp')}</div></section>`
+    + meses.map((m, i) => `<section class="faixa ${i % 2 ? '' : 'papel'}"><h2 style="margin-bottom:18px">${dia(m + '-01').toLocaleDateString('pt-BR', { month: 'long' })}</h2>${dias.filter(d => d.startsWith(m)).map(bloco).join('')}</section>`).join('')
+    + (resto.length ? `<section class="faixa ${meses.length % 2 ? '' : 'papel'}"><h2 style="margin-bottom:12px">Próximas palavras</h2><p style="margin-bottom:18px">As datas entram quando sair a próxima escala.</p>${resto.map(s => `<a class="nm cel" href="#p${s.n}"><b class="an">${s.n}</b><span><strong>${esc(s.nome)}</strong><small>${esc(s.ref)}</small></span></a>`).join('')}</section>` : '');
 }
 
 /* líder de célula */

@@ -8,7 +8,7 @@ let sair = null, avT;
 // S.ser[n] = { rot:[{k,min,txt}], prep:[ids], lido:[referências], data:'AAAA-MM-DD', alvo:min, t:última mudança }
 const CH = SERIE.guarda, guarda = (k, v) => { try { return v === undefined ? JSON.parse(localStorage.getItem(k)) : localStorage.setItem(k, JSON.stringify(v)) } catch { return null } };
 const S = { ser: {}, fz: 22, ...guarda(CH) };
-const P = n => S.ser[n] ??= { prep: [], lido: [], data: '', alvo: 45, t: 0 };
+const P = n => S.ser[n] ??= { prep: [], lido: [], data: CAL[n] || '', alvo: 45, t: 0 };
 let nuvem = null, estado = 'Salvo neste aparelho.'; const fila = {};
 function salvar(n) { if (n) { P(n).t = Date.now(); subir(n) } guarda(CH, S) }
 const dizer = t => { estado = t; $$('[data-sinc]').forEach(e => e.textContent = t) };
@@ -57,11 +57,15 @@ async function entregar(blob, nome) {
   if (NOART) { const d = await dlP; if (!d) return aviso('Aqui não dá para baixar. Abra como dono da página.'); try { await d.save({ filename: nome, data: blob }) } catch { aviso('O download não foi feito.') } return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
 }
-const pegar = async u => { const r = await fetch(u); if (!r.ok) throw 0; return r.blob() };
+// Vídeo grande pode vir em partes (PARTES), por causa do limite por arquivo da hospedagem: aqui elas viram um arquivo só.
+const pegar = async (u, anda) => {
+  const um = async x => { const r = await fetch(x); if (!r.ok) throw 0; return r.blob() }, n = window.PARTES?.[u]; if (!n) return um(u);
+  const l = []; for (let i = 1; i <= n; i++) { anda?.(i, n); l.push(await um(u.replace('.mp4', `_parte${i}.mp4`))) } return new Blob(l, { type: 'video/mp4' });
+};
 async function baixar(lista, nome, bt, nm = nomeArq) {
   const t = bt.textContent; let ok = false; bt.disabled = true;
   try {
-    if (lista.length === 1) { bt.textContent = 'Baixando…'; await entregar(await pegar(lista[0]), nome || nomeArq(lista[0])) }
+    if (lista.length === 1) { bt.textContent = 'Baixando…'; await entregar(await pegar(lista[0], (i, n) => bt.textContent = `Baixando ${i} de ${n}`), nome || nomeArq(lista[0])) }
     else { const fs = []; for (const u of lista) { bt.textContent = `Juntando ${fs.length + 1} de ${lista.length}`; fs.push([nm(u), new Uint8Array(await (await pegar(u)).arrayBuffer())]) } await entregar(zip(fs), nome) }
     ok = true;
   } catch { aviso('Não consegui baixar. Confira a internet e tente de novo.') }

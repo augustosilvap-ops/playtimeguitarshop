@@ -12,8 +12,16 @@ for r,_,F in os.walk(O):
 js='const ARQ = '+json.dumps(t,separators=(',',':'))+';\n'
 for d in(A,O):open(os.path.join(d,'arquivos.js'),'w').write(js)
 i=os.path.join(O,'index.html');s=open(i).read().replace('URL_DO_SITE',U.rstrip('/'));open(i,'w').write(s)
-open(os.path.join(O,'_headers'),'w').write('/m/*\n  Cache-Control: public, max-age=2592000\n/baixar/*\n  Cache-Control: public, max-age=2592000\n/*\n  X-Content-Type-Options: nosniff\n')
+open(os.path.join(O,'_headers'),'w').write('/m/*\n  Cache-Control: public, max-age=604800\n/baixar/*\n  Cache-Control: public, max-age=86400\n/*\n  X-Content-Type-Options: nosniff\n')
 # vídeos que ficam no Drive (NUVEM, em agenda.js) não vão para a hospedagem
 n=re.search(r'const NUVEM = (\{.*?\});',open(os.path.join(A,'agenda.js')).read(),re.S);L=[] if '--completo' in sys.argv else re.findall(r"'(baixar/[^']+)'",n[1])
 for f in L:os.remove(os.path.join(O,f));t.pop(f)
+# --partes: a Cloudflare aceita até 25 MiB por arquivo; os maiores vão divididos e a página junta na hora de baixar
+if '--partes' in sys.argv:
+    LIM=24<<20;pt={}
+    for k,n in t.items():
+        if n<=LIM:continue
+        b=open(os.path.join(O,k),'rb').read();q=[b[x:x+LIM] for x in range(0,n,LIM)];pt[k]=len(q);os.remove(os.path.join(O,k))
+        for x,c in enumerate(q):open(os.path.join(O,k.replace('.mp4',f'_parte{x+1}.mp4')),'wb').write(c)
+    open(os.path.join(O,'arquivos.js'),'a').write('window.PARTES = '+json.dumps(pt)+';\n')
 print(len(t),'arquivos',round(sum(t.values())/1e6),'MB, maior',max(t.items(),key=lambda x:x[1]))

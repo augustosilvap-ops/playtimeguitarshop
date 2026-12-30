@@ -34,7 +34,7 @@ function item(x) {
 const chave = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const docs = s => [[link(doc.estudo(s.n), 'Estudo em PDF', 'bt sec'), doc.estudo(s.n)], [link(doc.slides(s.n), 'Slides', 'bt sec'), doc.slides(s.n)], [link(doc.celula(s.n), 'Folha da célula', 'bt sec'), doc.celula(s.n)], [`<button class="sec" data-pal="${s.n}">Artes em ZIP</button>`, artesDe(s)]];
 function ligaMat(el) {
-  $$('[data-arq]', el).forEach(a => a.onclick = e => { if (NOART) { e.preventDefault(); baixar([a.dataset.arq], a.download, a) } else aviso(NUVEM[a.dataset.arq] ? 'O vídeo baixa pelo Google Drive.' : 'Baixando. Confira a pasta de downloads.') });
+  $$('[data-arq]', el).forEach(a => a.onclick = e => { if (NOART || window.PARTES?.[a.dataset.arq]) { e.preventDefault(); baixar([a.dataset.arq], a.download, a) } else aviso(NUVEM[a.dataset.arq] ? 'O vídeo baixa pelo Google Drive.' : 'Baixando. Confira a pasta de downloads.') });
   $$('[data-zip]', el).forEach(b => b.onclick = () => baixar(doZip(b.dataset.zip), `Arena_Jovem_${b.dataset.zip}.zip`, b));
   $$('[data-pal]', el).forEach(b => b.onclick = () => baixar(artesDe(D.ser[b.dataset.pal - 1]), `Arena_Jovem_Palavra_${d2(b.dataset.pal)}_Artes.zip`, b));
   $$('[data-vv]', el).forEach(b => b.onclick = () => assistir(b.dataset.vv));
