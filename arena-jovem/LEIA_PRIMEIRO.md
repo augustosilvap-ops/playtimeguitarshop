@@ -3,7 +3,7 @@
 Ferramenta para **quem vai pregar** as 18 palavras. Sem jogo, pontos ou ranking: o Augusto pediu para tirar (30/12/2026).
 Desde 30/12/2026 é uma **área de membros aberta**: sem senha, com biblioteca de materiais para baixar (pedido do Augusto).
 Prévia privada no artefato do Claude: https://claude.ai/artifact/E5d7G1GkXD6fGL2o51XwkU
-Site público: em 30/12/2026 o Augusto pediu para publicar na **Cloudflare** (a conexão da Netlify só lia: criar, renomear e publicar foram recusados). Ainda **não publicado**; nome pretendido: `arena-jovem` (arena-jovem.pages.dev). Montar com `--partes`, porque a Cloudflare aceita até 25 MiB por arquivo. Caminhos: conector da Cloudflare, ou ele subir o ZIP do site montado no painel.
+Site público: **https://arena-jovem.pages.dev** (Cloudflare Pages, projeto `arena-jovem`, no ar desde 30/12/2026). Atualizar: `python3 montar_site.py PASTA_DOS_VIDEOS SAIDA https://arena-jovem.pages.dev --partes --sem-nomes`, testar, e seguir os três passos escritos em `publicar_cloudflare.py`. `--partes`: limite de 25 MiB por arquivo. `--sem-nomes`: a escala pública sai só com as equipes, até o Augusto dizer se os nomes das pessoas podem aparecer. `publicado.json` guarda o que subiu na primeira publicação: não apagar.
 
 - `public/dados.js`: conteúdo da série (texto, pontos, contexto, palavras originais, dinâmica, músicas, vídeos, artes).
 - `public/ideias.js`: abertura, ilustração e aplicação por ponto, cuidado ao pregar, apelo e oração. Pode editar à mão.

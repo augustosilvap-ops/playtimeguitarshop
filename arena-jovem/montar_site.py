@@ -13,6 +13,9 @@ js='const ARQ = '+json.dumps(t,separators=(',',':'))+';\n'
 for d in(A,O):open(os.path.join(d,'arquivos.js'),'w').write(js)
 i=os.path.join(O,'index.html');s=open(i).read().replace('URL_DO_SITE',U.rstrip('/'));open(i,'w').write(s)
 open(os.path.join(O,'_headers'),'w').write('/m/*\n  Cache-Control: public, max-age=604800\n/baixar/*\n  Cache-Control: public, max-age=86400\n/*\n  X-Content-Type-Options: nosniff\n')
+# --sem-nomes: a escala sai só com o nome das equipes, sem o das pessoas
+if '--sem-nomes' in sys.argv:
+    g=os.path.join(O,'agenda.js');s=open(g).read();x,y=s.split('escala: {',1);e,z=y.split('\n  }',1);open(g,'w').write(x+'escala: {'+re.sub(r" \([^)]*\)'","'",e)+'\n  }'+z)
 # vídeos que ficam no Drive (NUVEM, em agenda.js) não vão para a hospedagem
 n=re.search(r'const NUVEM = (\{.*?\});',open(os.path.join(A,'agenda.js')).read(),re.S);L=[] if '--completo' in sys.argv else re.findall(r"'(baixar/[^']+)'",n[1])
 for f in L:os.remove(os.path.join(O,f));t.pop(f)
