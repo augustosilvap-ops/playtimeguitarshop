@@ -15,7 +15,8 @@ const MAT = [
     ...[['multidao', 'Multidão'], ['biblia', 'Bíblia'], ['aguas', 'Águas'], ['tunel', 'Túnel'], ['fumaca', 'Fumaça'], ['back_to_basic', 'Back to Basic']].map(([f, t]) => ({ t: 'Fundo ' + t, d: 'Sem som, 10 segundos, repete sem corte. Para letra de música.', u: fu(f), c: 'f_' + f }))]],
   ['som', 'Trilhas', TRI.map(t => ({ t: t[1], d: t[2][0].toUpperCase() + t[2].slice(1) + '.', u: `m/som/${t[0]}.mp3` }))],
   ['artes', 'Artes do culto', [
-    { t: 'Momentos do culto', d: 'Boas-vindas, louvor, palavra, oração, oferta, avisos, apelo e batismo.', z: 'momento' }, { t: 'Arte principal da série', d: 'Fundo, logo da Arena e Back to Basic.', z: 'serie' },
+    { t: 'Logo do Arena', d: 'Branco e preto, em vetor (SVG) e em PNG sem fundo.', u: B + 'logo/Arena_Jovem_Logo.zip' },
+    { t: 'Momentos do culto', d: 'Boas-vindas, louvor, palavra, oração, oferta, avisos, apelo e batismo.', z: 'momento' }, { t: 'Arte principal da série', d: 'Arte da série, logo e Back to Basic.', z: 'serie' },
     { t: 'Aberturas de fase', d: 'Ganhar, Consolidar, Discipular e Enviar, com a pergunta de cada uma.', z: 'fase' }, { t: 'Declaração final', d: 'Telas para a última palavra da série.', z: 'fim' }]],
   ['redes', 'Redes sociais', [
     { t: 'Reel de apresentação', d: 'Vertical, 41 segundos, pronto para postar.', u: vd('Reel_apresentacao'), c: 'reel' }, { t: 'Posts e carrossel da série', d: 'Para o feed.', z: 'post' }, { t: 'Stories da série', d: 'Convites, enquetes e fases.', z: 'story' },
@@ -23,7 +24,7 @@ const MAT = [
 ];
 const doZip = k => D.geral.filter(a => a.startsWith(k + '-')).map(a => `m/geral/${a}.jpg`), artesDe = s => s.art.map(a => `m/p${s.n}/${a}.jpg`);
 const tam = l => { const t = [l].flat().reduce((a, u) => a + (ARQ[u] || 0), 0); return t ? t < 1e6 ? Math.max(1, Math.round(t / 1e3)) + ' KB' : (t / 1e6).toFixed(t < 1e7 ? 1 : 0).replace('.', ',') + ' MB' : '' };
-const tipo = u => ({ pdf: 'PDF', mp4: 'Vídeo', mp3: 'MP3', pptx: 'PowerPoint', txt: 'Texto' })[u.split('.').pop()];
+const tipo = u => ({ pdf: 'PDF', mp4: 'Vídeo', mp3: 'MP3', pptx: 'PowerPoint', txt: 'Texto', zip: 'ZIP' })[u.split('.').pop()];
 const nomeU = u => u.startsWith(B) ? u.split('/').pop() : nomeArq(u);
 const link = (u, t, cl = 'bt') => `<a class="${cl}" href="${u}" download="${nomeU(u)}" data-arq="${u}">${t}</a>`;
 function item(x) {
@@ -46,7 +47,7 @@ async function assistir(u) {
 let filtro = 'tudo';
 function materiais(g) {
   filtro = MAT.some(m => m[0] === g) || g === 'palavra' ? g : 'tudo'; const F = [['tudo', 'Tudo'], ['palavra', 'Por palavra'], ...MAT.map(m => [m[0], m[1]])];
-  app.innerHTML = `<section class="faixa cab-mat"><h1><i class="g">M</i>ateriais</h1><p class="sub">Tudo aberto, sem senha. Baixe o que precisar e use no seu culto e na sua célula.</p>
+  app.innerHTML = `<section class="faixa cab-mat"><h1>Materiais</h1><p class="sub">Tudo aberto, sem senha. Baixe o que precisar e use no seu culto e na sua célula.</p>
     <label class="busca">Procurar<input type="search" id="bq" placeholder="Exemplo: samaritana, contagem, stories" autocomplete="off"></label><div class="lin fil" role="group" aria-label="Filtrar materiais">${F.map(([k, t]) => `<button class="chip" data-g="${k}" aria-pressed="${k === filtro}">${t}</button>`).join('')}</div></section>
     <p class="nada faixa" hidden></p>
     <section class="faixa papel gr" data-s="palavra"><h2>Por palavra</h2>${D.ser.map(s => `<div class="lp" data-b="${esc(chave(`${s.nome} ${s.ref} ${D.fases[s.fase].nome} ${s.tema} ${s.obj} ${s.pontos.flat().join(' ')} ${s.din.nome} palavra ${s.n} estudo slides powerpoint folha celula artes`))}"><a class="nm" href="#p${s.n}"><b class="an">${s.n}</b><span><strong>${esc(s.nome)}</strong><small>${esc(s.ref)}</small></span></a><div class="qt">${docs(s).map(x => x[0]).join('')}</div></div>`).join('')}</section>`

@@ -19,4 +19,6 @@ Site público: ainda não publicado. A criação de projeto novo na Netlify volt
 - Netlify grátis: 300 créditos por mês para todos os sites da conta, 20 por GB baixado. Se acabar, todos pausam até virar o mês. Por isso os vídeos são comprimidos.
 - O roteiro é privado de cada pessoa: fica no aparelho e, com conta do Claude, na área dela (`data/users/<id>`). O artefato declara `downloads`, `db` e `user`.
 - Músicas de artistas são apenas links. Para baixar, só as trilhas feitas para a série.
+- **Logo (30/12/2026):** palavra "arena" vetorizada a partir do arquivo enviado pelo Augusto, sempre **branca**, com "JOVEM" espaçado embaixo. Vetor em `public/baixar/logo/Arena_Jovem_Logo.zip`; no cabeçalho do site está embutido como SVG.
+- **Títulos em uma fonte só (Anton).** O Augusto não quer a primeira letra diferente; nada de letra gótica.
 - Identidade: preto, vermelho e osso, nome Arena Jovem, movimentos Ganhar, Consolidar, Discipular e Enviar.

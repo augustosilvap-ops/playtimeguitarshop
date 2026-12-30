@@ -80,7 +80,7 @@ function slides(s) {                                                        // o
     if (x.tp === 'per') return [{ h: `<small ${pq}>Converse com quem está do seu lado</small><h2 style="text-transform:none">${esc(x.per)}</h2>` }];
     if (x.tp === 'din') return [{ h: `<small ${pq}>Dinâmica</small><h1>${esc(s.din.nome)}</h1>` }, { h: `<h2 style="margin-bottom:24px">${esc(s.din.nome)}</h2><div data-crono="${b.min}"></div>` }];
     if (x.tp === 'yt') return [{ h: `<h2>${esc(s.vid[0][1])}</h2><p style="font-size:clamp(18px,1.8vw,30px);margin:16px 0">${esc(s.vid[0][2])}</p><a class="bt" style="align-self:flex-start;font-size:26px" href="https://youtu.be/${s.vid[0][0]}" ${ext}>Abrir o vídeo no YouTube</a>` }];
-    return [{ h: b.txt.trim() ? `<h2 style="text-transform:none">${esc(nomeB(s, b))}</h2>` : `<h1><i class="g">A</i>rena Jovem</h1>` }];
+    return [{ h: b.txt.trim() ? `<h2 style="text-transform:none">${esc(nomeB(s, b))}</h2>` : `<h1>Arena Jovem</h1>` }];
   });
 }
 function apresentar(s) {
