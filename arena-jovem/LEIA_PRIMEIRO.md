@@ -3,7 +3,7 @@
 Ferramenta para **quem vai pregar** as 18 palavras. Sem jogo, pontos ou ranking: o Augusto pediu para tirar (30/12/2026).
 Desde 30/12/2026 é uma **área de membros aberta**: sem senha, com biblioteca de materiais para baixar (pedido do Augusto).
 Prévia privada no artefato do Claude: https://claude.ai/artifact/E5d7G1GkXD6fGL2o51XwkU
-Site público: ainda não publicado. A criação de projeto novo na Netlify voltou 403; depende de o Augusto indicar em qual projeto publicar.
+Site público: aprovado pelo Augusto em 30/12/2026, ainda **não publicado**. Vai no projeto da Netlify hoje chamado `cerulean-stardust-5fe869` (id `a586a585-7cbe-4cfe-aeea-abf2ad94a922`, estava vazio). A conexão não consegue trocar o nome do projeto; o Augusto troca no painel. Vídeos grandes vão para a pasta "Arena Jovem - Vídeos da série" no Drive dele.
 
 - `public/dados.js`: conteúdo da série (texto, pontos, contexto, palavras originais, dinâmica, músicas, vídeos, artes).
 - `public/ideias.js`: abertura, ilustração e aplicação por ponto, cuidado ao pregar, apelo e oração. Pode editar à mão.
@@ -11,8 +11,12 @@ Site público: ainda não publicado. A criação de projeto novo na Netlify volt
 - `public/app.js`: navegação, dados do pregador, abas Estudar, Ideias, Dinâmica, Música e vídeo, Artes e o Kit do culto.
 - `public/roteiro.js`: montar o roteiro, ensaiar, pregar pelo celular, telão e Word.
 - `public/materiais.js`: página Materiais (busca e filtros), lista `MAT` do que se baixa e o "Levar para outro aparelho".
+- `public/agenda.js`: **datas e escala da série** (`AGENDA`; sem data de início, a agenda e a palavra da semana ficam escondidas), lista de séries (`SERIES`) e vídeos que ficam no Drive (`NUVEM`).
+- `public/culto.js`: agenda, palavra da semana, kit do sábado (ZIP), página de células, botões de WhatsApp (só no site público) e outras séries.
+- **Série nova:** copiar `public/` para outra pasta, trocar `dados.js`, `ideias.js`, `perguntas.js`, artes e materiais; em `agenda.js`, dar um `guarda` próprio e pôr as duas séries em `SERIES`, com `atual: true` só na da pasta. O início passa a mostrar "Outras séries".
+- O Augusto **não quis** registro de público, decisões e gravação depois do culto (30/12/2026).
 - `public/baixar/`: livro (104 páginas), estudo em PDF, slides e folha da célula de cada palavra. `videos/` e `fundos/` ficam **fora do git** (cerca de 230 MB); depois de publicado, o próprio site guarda as cópias.
-- `montar_site.py VIDEOS SAIDA URL`: monta a pasta da hospedagem e atualiza `arquivos.js` (tamanhos).
+- `montar_site.py VIDEOS SAIDA URL [--completo]`: monta a pasta da hospedagem, sem os vídeos que estão em `NUVEM` (`--completo` inclui todos, para o artefato), e atualiza `arquivos.js` (tamanhos).
 - `montar_artefato.py SITE_MONTADO SAIDA`: gera a versão do artefato (artes em pacotes e vídeos em partes, por causa dos limites).
 - O artefato aceita no máximo 256 MB: nele o loop e a contagem vão em 720p; no site, em Full HD. Link público do artefato não entrega downloads a quem não tem conta, por isso a área aberta precisa de um site.
 - `ferramentas/`: scripts que geraram os PDFs e slides. Usam arquivos da sessão original, servem de referência.
