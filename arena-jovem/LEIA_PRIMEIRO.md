@@ -14,6 +14,7 @@ Site público: ainda não publicado. A criação de projeto novo na Netlify volt
 - `public/baixar/`: livro (104 páginas), estudo em PDF, slides e folha da célula de cada palavra. `videos/` e `fundos/` ficam **fora do git** (cerca de 230 MB); depois de publicado, o próprio site guarda as cópias.
 - `montar_site.py VIDEOS SAIDA URL`: monta a pasta da hospedagem e atualiza `arquivos.js` (tamanhos).
 - `montar_artefato.py SITE_MONTADO SAIDA`: gera a versão do artefato (artes em pacotes e vídeos em partes, por causa dos limites).
+- O artefato aceita no máximo 256 MB: nele o loop e a contagem vão em 720p; no site, em Full HD. Link público do artefato não entrega downloads a quem não tem conta, por isso a área aberta precisa de um site.
 - `ferramentas/`: scripts que geraram os PDFs e slides. Usam arquivos da sessão original, servem de referência.
 - Netlify grátis: 300 créditos por mês para todos os sites da conta, 20 por GB baixado. Se acabar, todos pausam até virar o mês. Por isso os vídeos são comprimidos.
 - O roteiro é privado de cada pessoa: fica no aparelho e, com conta do Claude, na área dela (`data/users/<id>`). O artefato declara `downloads`, `db` e `user`.
