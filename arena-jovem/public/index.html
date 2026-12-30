@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Arena Jovem</title>
-<meta name="claude:search" content="App da série de pregações Uma Geração com Propósito, do culto Arena Jovem. A pessoa percorre uma jornada de 18 palavras com quiz, missões, leituras, jogo de palavras originais e selos. A liderança monta o roteiro da pregação, apresenta no telão, conduz quiz ao vivo por equipes no estilo Kahoot e baixa artes e trilhas. Visual escuro, vermelho e osso, com letra gótica.">
+<title>Arena Jovem: Preparo da Palavra</title>
+<meta name="claude:search" content="Ferramenta de preparo para quem prega a série Uma Geração com Propósito, do culto Arena Jovem. Para cada uma das 18 palavras há estudo do texto, contexto, palavras originais, ilustrações, aplicações, apelo e oração. O pregador monta o roteiro com tempo, ensaia com cronômetro, prega pelo celular, apresenta no telão, baixa em Word e pega artes, músicas, vídeos e dinâmicas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0708">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;700&family=Manufacturing+Consent&display=swap">
@@ -11,17 +11,15 @@
 </head>
 <body>
 <header id="topo">
-  <a class="marca" href="#inicio" aria-label="Arena Jovem, início"><img src="m/capa/arena.png" alt="Arena" width="86" height="35"><span>JOVEM</span></a>
+  <a class="marca" href="#inicio" aria-label="Arena Jovem, todas as palavras"><img src="m/capa/arena.png" alt="Arena" width="86" height="35"><span>JOVEM</span></a>
   <nav id="nav" aria-label="Principal"></nav>
-  <button id="lider" class="chip" aria-pressed="false">Modo líder</button>
 </header>
-<main id="app" tabindex="-1"><p class="carga">Abrindo a jornada…</p></main>
+<main id="app" tabindex="-1"><p class="carga">Abrindo as palavras…</p></main>
 <div id="aviso" role="status" aria-live="polite"></div>
-<script src="qr.js"></script>
 <script src="dados.js"></script>
-<script src="quiz.js"></script>
+<script src="ideias.js"></script>
+<script src="perguntas.js"></script>
 <script src="app.js"></script>
-<script src="aovivo.js"></script>
 <script src="roteiro.js"></script>
 <script>iniciar()</script>
 </body>
