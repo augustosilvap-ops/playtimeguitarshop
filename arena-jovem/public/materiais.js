@@ -39,10 +39,12 @@ function ligaMat(el) {
   $$('[data-pal]', el).forEach(b => b.onclick = () => baixar(artesDe(D.ser[b.dataset.pal - 1]), `Arena_Jovem_Palavra_${d2(b.dataset.pal)}_Artes.zip`, b));
   $$('[data-vv]', el).forEach(b => b.onclick = () => assistir(b.dataset.vv));
 }
+// Assistir no site usa a cópia leve; só o botão Baixar puxa o arquivo grande (poupa o limite da hospedagem).
+const leve = u => { const l = /Abertura/.test(u) ? 'm/abertura.mp4' : u.replace('baixar/videos/Arena_Jovem_', 'm/ver/'); return !NOART && ARQ[l] ? l : u };
 async function assistir(u) {
   const d = document.createElement('dialog'); const nv = !NOART && NUVEM[u]; d.innerHTML = `${nv ? `<iframe class="nv ${/Reel/.test(u) ? 'alto' : ''}" src="https://drive.google.com/file/d/${nv}/preview" allow="autoplay; fullscreen" allowfullscreen title="Vídeo"></iframe>` : `<video controls autoplay playsinline ${/fundos/.test(u) ? 'loop muted' : ''}></video>`}<div class="lin">${link(u, 'Baixar')}<button class="sec" data-f>Fechar</button></div>`; document.body.append(d); ligaMat(d);
   $('[data-f]', d).onclick = () => d.close(); d.onclick = e => e.target === d && d.close(); d.onclose = () => d.remove(); d.showModal();
-  const v = $('video', d); if (!v) return; if (window.PARTES?.[u]) try { v.src = URL.createObjectURL(await pegar(u)) } catch { aviso('Não consegui abrir o vídeo.') } else v.src = u;
+  const v = $('video', d); if (!v) return; if (window.PARTES?.[u]) try { v.src = URL.createObjectURL(await pegar(u)) } catch { aviso('Não consegui abrir o vídeo.') } else v.src = leve(u);
 }
 let filtro = 'tudo';
 function materiais(g) {
