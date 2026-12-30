@@ -20,5 +20,5 @@ Site público: ainda não publicado. A criação de projeto novo na Netlify volt
 - O roteiro é privado de cada pessoa: fica no aparelho e, com conta do Claude, na área dela (`data/users/<id>`). O artefato declara `downloads`, `db` e `user`.
 - Músicas de artistas são apenas links. Para baixar, só as trilhas feitas para a série.
 - **Logo (30/12/2026):** palavra "arena" vetorizada a partir do arquivo enviado pelo Augusto, sempre **branca**, com "JOVEM" espaçado embaixo. Vetor em `public/baixar/logo/Arena_Jovem_Logo.zip`; no cabeçalho do site está embutido como SVG.
-- **Títulos em uma fonte só (Anton).** O Augusto não quer a primeira letra diferente; nada de letra gótica.
+- **Títulos:** no site/artefato, uma fonte só (Anton), sem primeira letra diferente. Nas peças da série (artes, vídeos, livro) a primeira letra **gótica fica**, como na arte principal do Augusto (ele confirmou em 30/12/2026).
 - Identidade: preto, vermelho e osso, nome Arena Jovem, movimentos Ganhar, Consolidar, Discipular e Enviar.
